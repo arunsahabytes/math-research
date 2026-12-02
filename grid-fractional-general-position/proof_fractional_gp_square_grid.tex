@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The Fractional General Position Number of Square Grids},pdfauthor={Arun Saha},pdfkeywords={general position, fractional isometric path number, grid graphs, linear programming duality}}
+\usepackage{bookmark}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\gpf}{gp_f}
+
+\title{The Fractional General Position Number of Square Grids}
+\author{Arun Saha\\ \small Independent researcher\\ \small \texttt{arunsaha.work@gmail.com} \quad ORCID: \href{https://orcid.org/0009-0005-2346-4371}{0009-0005-2346-4371}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact fractional general position number $\gpf(P_n \mathbin{\square} P_n)$ and fractional isometric path number $\rho_f(P_n \mathbin{\square} P_n) = \frac{1}{2}\gpf(P_n \mathbin{\square} P_n)$ of the $n \times n$ square grid for every integer $n \ge 3$. This shows that the lower bounds of Fitzpatrick, Janssen, and Nowakowski (\emph{Australas.\ J.\ Combin.}~34, 2006) are exact, settling Conjecture~5.38 of the survey of Chandran, Klav\v{z}ar, and Tuite (\texttt{arXiv:2501.19385}) and the corresponding open problem listed there. Our proof constructs an explicit, closed-form directed flow on $P_n \mathbin{\square} P_n$ derived from a discrete harmonic potential on a centered octagon, whose discrete step-$2$ differences telescope to a simple rational function. Discrete concavity of the resulting layer-to-layer edge flows reduces flow realizability to elementary endpoint checks.
+\end{abstract}
+
+\section{Introduction and Main Result}
+
+Let $G = P_n \mathbin{\square} P_n$ denote the $n \times n$ square grid with vertex set $V(G) = \{0,1,\dots,n-1\}^2$, where $(i,j)$ is adjacent to $(i\pm 1,j)$ and $(i,j\pm 1)$ whenever those vertices lie in $V(G)$. A \emph{fractional isometric path cover} of $G$ assigns a nonnegative weight $y_P \ge 0$ to each isometric (shortest) path $P$ in $G$ such that $\sum_{P \ni v} y_P \ge 1$ for every $v \in V(G)$; the minimum of $\sum_P y_P$ over all such covers is the \emph{fractional isometric path number} $\rho_f(G)$, introduced by Fitzpatrick, Janssen, and Nowakowski~\cite{FJN2006}. Dually, a \emph{fractional general position function} assigns weights $w: V(G) \to [0,\infty)$ such that $\sum_{v \in P} w(v) \le 2$ for every isometric path $P$, and the maximum of $\sum_{v \in V(G)} w(v)$ is the \emph{fractional general position number} $\gpf(G) = 2\,\rho_f(G)$; see~\cite{CKT2026}.
+
+In~\cite{FJN2006}, Fitzpatrick, Janssen, and Nowakowski proved two lower bounds on $\rho_f(P_n \mathbin{\square} P_n)$ (\cite[Lemmas~2.1 and~2.2]{FJN2006}, restated as Theorems~5.36 and~5.37 in~\cite{CKT2026}), together with a more complicated upper bound, and showed by explicit flows that the lower bounds are tight for $n \le 7$. As reported in~\cite{CKT2026}, Ir\v{s}i\v{c} Chenoweth, Erskine, Klav\v{z}ar, Rus, Tian, and Tuite~\cite{ICEKRTT}, using the symmetry of the grid, showed that the lower bound is tight for $n \le 10$. Chandran, Klav\v{z}ar, and Tuite then conjectured that it is tight for all $n$~\cite[Conjecture~5.38]{CKT2026}, and listed the determination of the fractional general position number of Cartesian grids among the open problems of their survey.
+
+We first observe that the two branches of the odd-$n$ bound in~\cite[Theorem~5.37]{CKT2026} unify into a single expression: setting $t = 2k$ in the first branch gives $(n^2 + 1 - 8k^2)/(n - 2k) = (n^2 + 1 - 2t^2)/(n - t)$, and setting $t = 2k+1$ in the second branch gives $(n^2 - 1 - 8(k^2+k))/(n - 2k - 1) = (n^2 + 1 - 2t^2)/(n - t)$. With the ranges of $k$ stated in~\cite{CKT2026}, the values of $t$ covered are exactly $0 \le t \le \frac{n+1}{2}$. The endpoint $t = \frac{n+1}{2}$ never attains the maximum, since $F(t) := \frac{n^2+1-2t^2}{n-t}$ satisfies $F(\frac{n+1}{2}) = n-1 < n+1 = F(\frac{n-1}{2})$; so the maximum may be taken over $0 \le t \le \frac{n-1}{2}$. Our main result proves Conjecture~5.38 for all $n \ge 3$.
+
+\begin{theorem}\label{thm:main}
+For every integer $n \ge 3$, the fractional general position number of the square grid $P_n \mathbin{\square} P_n$ is given by:
+\begin{align}
+\gpf(P_n \mathbin{\square} P_n) &= \max_{0 \le t \le n/2} \frac{n^2 - 2t(t+1)}{n - t - \tfrac{1}{2}} &&\text{for even } n \ge 4, \label{eq:even}\\
+\gpf(P_n \mathbin{\square} P_n) &= \max_{0 \le t \le (n-1)/2} \frac{n^2 + 1 - 2t^2}{n - t} &&\text{for odd } n \ge 3. \label{eq:odd}
+\end{align}
+Equivalently, $\rho_f(P_n \mathbin{\square} P_n) = \frac{1}{2}\gpf(P_n \mathbin{\square} P_n)$, and in particular
+\[
+\lim_{n \to \infty} \frac{\gpf(P_n \mathbin{\square} P_n)}{n} = 4 - 2\sqrt{2}, \qquad
+\lim_{n \to \infty} \frac{\rho_f(P_n \mathbin{\square} P_n)}{n} = 2 - \sqrt{2}.
+\]
+\end{theorem}
+
+\section{Dual Flow Framework and General Lemmas}
+
+Because the lower bounds in~\eqref{eq:even} and~\eqref{eq:odd} are already established in~\cite[Lemmas~2.1 and~2.2]{FJN2006} (and~\cite[Theorems~5.36 and~5.37]{CKT2026}), it suffices to prove the matching upper bounds.
+
+\begin{lemma}[Rotational Flow Upper Bound]\label{lem:duality}
+Let $f_1$ be a nonnegative directed flow of value $V$ from $(0,0)$ to $(n-1,n-1)$ in $P_n \mathbin{\square} P_n$ using only east edges $(i,j)\to(i+1,j)$ and north edges $(i,j)\to(i,j+1)$, and let $c_1(i,j)$ denote the total flow passing through vertex $(i,j)$. If
+\begin{equation}\label{eq:cov}
+c_1(i,j) + c_1(j, n-1-i) \ge 1 \qquad \text{for all } (i,j) \in \{0,\dots,n-1\}^2,
+\end{equation}
+then $\rho_f(P_n \mathbin{\square} P_n) \le 2V$ and $\gpf(P_n \mathbin{\square} P_n) \le 4V$.
+\end{lemma}
+
+\begin{proof}
+The east--north orientation of $P_n \mathbin{\square} P_n$ is acyclic, and every directed path from $(0,0)$ to $(n-1,n-1)$ has length $2n-2$ and is therefore an isometric path. By standard flow decomposition, $f_1$ decomposes into a nonnegative weighted collection $\mathcal{P}_1$ of isometric paths of total weight $V$ covering each vertex $(i,j)$ with weight $c_1(i,j)$. Applying the $90^\circ$ rotation $(i,j) \mapsto (j, n-1-i)$ produces a second collection $\mathcal{P}_2$ of isometric paths of total weight $V$ covering $(i,j)$ with weight $c_2(i,j) = c_1(j, n-1-i)$. By~\eqref{eq:cov}, $\mathcal{P}_1 \cup \mathcal{P}_2$ is a fractional isometric path cover of total weight $2V$, so $\rho_f(P_n \mathbin{\square} P_n) \le 2V$ and $\gpf(P_n \mathbin{\square} P_n) = 2\,\rho_f(P_n \mathbin{\square} P_n) \le 4V$.
+\end{proof}
+
+It is convenient to pass to \emph{centered diagonal coordinates}
+\[
+X = i + j - (n-1), \qquad Y = i - j,
+\]
+so that $V(G) = \{(X,Y) \in \mathbb{Z}^2 : |X| + |Y| \le n-1,\; X + Y \equiv n-1 \pmod 2\}$. In these coordinates:
+\begin{itemize}
+\item An east step $(i,j) \to (i+1,j)$ maps $(X,Y) \mapsto (X+1, Y+1)$; a north step $(i,j) \to (i,j+1)$ maps $(X,Y) \mapsto (X+1, Y-1)$.
+\item The $90^\circ$ rotation $(i,j) \mapsto (j, n-1-i)$ maps $(X,Y) \mapsto (-Y, X)$, so for any vertex function $c_1(X,Y)$ that depends only on $(|X|,|Y|)$, the coverage condition~\eqref{eq:cov} becomes
+\begin{equation}\label{eq:cov-xy}
+c_1(|X|,|Y|) + c_1(|Y|,|X|) \ge 1.
+\end{equation}
+\item If $c_1(X,Y) = c_1(|X|,|Y|)$ is realized by nonnegative directed edge flows between layers $X$ and $X+1$ for every $0 \le X \le n-2$, then reflecting those edge flows across $X=0$ (reversing edge directions) automatically realizes $c_1$ on all layers $-(n-1) \le X \le 0$ with exact flow conservation at $X = 0$.
+\end{itemize}
+
+For each $0 \le X \le n-1$, let $\mathcal{Y}(X) = \{Y \in \mathbb{Z} : |Y| \le n-1-X,\; X+Y \equiv n-1 \pmod 2\}$ be the set of $Y$-coordinates in layer $X$. Given symmetric vertex weights $c_1(X,Y) = c_1(X,-Y) \ge 0$ satisfying $\sum_{Y \in \mathcal{Y}(X)} c_1(X,Y) = V$ for all $X$, define the cumulative prefix sums
+\[
+P_X(y) = \sum_{\substack{Y' \in \mathcal{Y}(X) \\ Y' \le y}} c_1(X, Y').
+\]
+
+\begin{lemma}[1D Layer Realizability and Discrete Concavity]\label{lem:concave}
+Fix $0 \le X \le n-2$. Define for each $Y \in \mathcal{Y}(X)$ the east and north edge flows
+\[
+e^+(X,Y) = P_X(Y) - P_{X+1}(Y-1), \qquad e^-(X,Y) = P_{X+1}(Y-1) - P_X(Y-2),
+\]
+where $e^+(X,Y)$ flows to $(X+1,Y+1)$ and $e^-(X,Y)$ flows to $(X+1,Y-1)$. Then:
+\begin{enumerate}
+\item[(a)] For every $Y \in \mathcal{Y}(X)$, $e^+(X,Y) + e^-(X,Y) = c_1(X,Y)$; for every $Y' \in \mathcal{Y}(X+1)$, $e^+(X,Y'-1) + e^-(X,Y'+1) = c_1(X+1,Y')$; and $e^+(X,n-1-X) = e^-(X,-(n-1-X)) = 0$.
+\item[(b)] By $Y$-symmetry, $e^+(X,-Y) = e^-(X,Y)$, so all edge flows from layer $X$ to layer $X+1$ are nonnegative if and only if $e^+(X,Y) \ge 0$ and $e^-(X,Y) \ge 0$ for all $Y \in \mathcal{Y}(X)$ with $Y \ge 0$.
+\item[(c)] Suppose on an interval $Y \in \{Y_0, Y_0+2, \dots, Y_1\} \subseteq \mathcal{Y}(X)$ with $Y_0 \ge 0$ we have $c_1(X,Y) = a_X - \Phi(Y)$ and $c_1(X+1, Y+1) = a_{X+1} - \Phi(Y+1)$ (for $Y < Y_1$), where $\Delta_2 \Phi(y) := \Phi(y+2) - \Phi(y)$ is non-decreasing in $y$ (step~$1$). Then both $e^+(X,Y)$ and $e^-(X,Y)$ are discrete concave in $Y \in \{Y_0, Y_0+2, \dots, Y_1\}$, and hence achieve their minima at the endpoints $Y \in \{Y_0, Y_1\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(a) is immediate from telescoping: $e^+(X,Y) + e^-(X,Y) = P_X(Y) - P_X(Y-2) = c_1(X,Y)$, and $e^+(X,Y'-1) + e^-(X,Y'+1) = P_{X+1}(Y') - P_{X+1}(Y'-2) = c_1(X+1,Y')$. At the boundary $Y = n-1-X$, $P_X(n-1-X) = V = P_{X+1}(n-2-X)$, so $e^+(X,n-1-X) = 0$.
+
+For~(b), symmetry $c_1(X, -Y) = c_1(X, Y)$ gives $P_X(-Y) = V - P_X(Y-2)$ and $P_{X+1}(-Y-1) = V - P_{X+1}(Y-1)$, whence $e^+(X,-Y) = P_{X+1}(Y-1) - P_X(Y-2) = e^-(X,Y)$.
+
+For~(c), for $Y \in \{Y_0, \dots, Y_1-2\}$,
+\begin{align*}
+e^+(X,Y) - e^+(X,Y+2) &= c_1(X+1,Y+1) - c_1(X,Y+2) \\
+&= (a_{X+1}-a_X) + \Phi(Y+2) - \Phi(Y+1),\\
+e^-(X,Y+2) - e^-(X,Y) &= c_1(X+1,Y+1) - c_1(X,Y) \\
+&= (a_{X+1}-a_X) + \Phi(Y) - \Phi(Y+1).
+\end{align*}
+Incrementing $Y$ by $2$ changes the first right-hand side by $\Delta_2\Phi(Y+2) - \Delta_2\Phi(Y+1) \ge 0$ and the second by $\Delta_2\Phi(Y) - \Delta_2\Phi(Y+1) \le 0$. Thus $e^+(X,Y)$ and $e^-(X,Y)$ are both discrete concave in $Y$.
+\end{proof}
+
+\begin{lemma}[Corner Triangles]\label{lem:corners}
+Let $0 \le t_{\min} \le n-1$ and $R_{\max} = n-1-t_{\min}$. Suppose $c_1(R_{\max}, Y) = \frac{V}{t_{\min}+1}$ for all $Y \in \mathcal{Y}(R_{\max})$, and define $c_1(X,Y) = \frac{V}{n-X}$ for all $R_{\max} < X \le n-1$ and $Y \in \mathcal{Y}(X)$. Then:
+\begin{enumerate}
+\item[(a)] Nonnegative edge flows realize $c_1$ across all layers $R_{\max} \le X \le n-1$.
+\item[(b)] If $V \ge t_{\min}$, then $c_1(|X|,|Y|) + c_1(|Y|,|X|) \ge 1$ holds for every vertex $(X,Y)$ with $\max(|X|,|Y|) > R_{\max}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each $R_{\max} \le X \le n-2$, let $m = n - X = |\mathcal{Y}(X)|$, so $|\mathcal{Y}(X+1)| = m-1$. Indexing $\mathcal{Y}(X) = \{y_0 < y_1 < \dots < y_{m-1}\}$, we have $P_X(y_r) = \frac{r+1}{m}V$ and $P_{X+1}(y_r - 1) = \frac{r}{m-1}V$. Thus
+\[
+e^+(X, y_r) = \frac{m-1-r}{m(m-1)}V \ge 0, \qquad e^-(X, y_r) = \frac{r}{m(m-1)}V \ge 0,
+\]
+proving~(a). For~(b), let $M = \max(|X|,|Y|) > R_{\max}$. Then $c_1(|X|,|Y|) + c_1(|Y|,|X|) \ge c_1(M, \min(|X|,|Y|)) = \frac{V}{n - M} \ge \frac{V}{t_{\min}} \ge 1$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} for Even \texorpdfstring{$n \ge 4$}{n >= 4}}
+
+Let $n \ge 4$ be even, and let $t \in \{0,1,\dots,n/2\}$ maximize $g(t) = \frac{n^2 - 2t(t+1)}{n - t - 1/2}$. Set $V = \frac{1}{4}g(t)$ and $R = n - 1 - t$.
+
+\begin{lemma}\label{lem:even-params}
+We have $1 \le t \le \frac{n}{2} - 1$ and $t \le V \le t+1$.
+\end{lemma}
+
+\begin{proof}
+Since $g(1) - g(0) = \frac{n^2 - 4n + 2}{(n-3/2)(n-1/2)} > 0$ for all $n \ge 4$, we have $t \ge 1$; and since $g(n/2) = \frac{n(n-2)}{n-1} < n < \frac{n^2}{n-1/2} = g(0)$, we have $t \le \frac{n}{2} - 1$. Direct algebra gives
+\begin{align*}
+g(t) - g(t-1) &= \frac{n^2 - 2t(t+1) - 4t(n - t - \tfrac{1}{2})}{(n - t - \tfrac{1}{2})(n - t + \tfrac{1}{2})} = \frac{4(V - t)}{n - t + \tfrac{1}{2}},\\
+g(t) - g(t+1) &= \frac{4(t+1)(n - t - \tfrac{1}{2}) - (n^2 - 2t(t+1))}{(n - t - \tfrac{1}{2})(n - t - \tfrac{3}{2})} = \frac{4(t + 1 - V)}{n - t - \tfrac{3}{2}}.
+\end{align*}
+Optimality of $t$ therefore forces $t \le V \le t+1$.
+\end{proof}
+
+Define the centered octagon $A_R = \{(X,Y) \in V(G) : |X| \le R,\; |Y| \le R\}$. Since $n$ is even, $X$ and $Y$ have opposite parity for every $(X,Y) \in A_R$. For $x \in \{0,1,\dots,R\}$, let $\mathcal{Y}_R(x) = \{Y \in \mathcal{Y}(x) : |Y| \le R\}$ and $m(x) = |\mathcal{Y}_R(x)|$. Note that for $x \ge t$, $n - 1 - x \le R$, so $\mathcal{Y}_R(x) = \mathcal{Y}(x)$ and $m(x) = n - x$. Consider the separable ansatz
+\begin{equation}\label{eq:even-ansatz}
+c_1(X,Y) = \frac{1}{2} + \phi(|X|) - \phi(|Y|) \qquad \text{for } (X,Y) \in A_R,
+\end{equation}
+and $c_1(X,Y) = 0$ for $|X| \le R < |Y|$. On $A_R$, coverage~\eqref{eq:cov-xy} holds identically: $c_1(|X|,|Y|) + c_1(|Y|,|X|) = 1$.
+
+The layer-sum requirement $\sum_{Y \in \mathcal{Y}_R(x)} c_1(x,Y) = V$ for $x \in \{0,\dots,R\}$ is the linear system
+\begin{equation}\label{eq:even-lap}
+m(x)\,\phi(x) - \sum_{Y \in \mathcal{Y}_R(x)} \phi(|Y|) = V - \frac{1}{2}m(x), \qquad x = 0,1,\dots,R.
+\end{equation}
+With multiplicity $\mu(0) = 1$ and $\mu(x) = 2$ for $x \ge 1$, the matrix $\operatorname{diag}(\mu(x))\bigl(m(x)\delta_{x,y} - \text{mult}(x,y)\bigr)$ is the symmetric graph Laplacian of a connected bipartite graph on $\{0,\dots,R\}$. Summing $\mu(x)$ times~\eqref{eq:even-lap} over $x = 0,\dots,R$ yields
+\[
+(2R+1)V - \frac{1}{2}|A_R| = (2n - 2t - 1)V - \frac{1}{2}\bigl(n^2 - 2t(t+1)\bigr) = 0,
+\]
+since $|A_R| = n^2 - 4\binom{t+1}{2} = n^2 - 2t(t+1)$. Hence~\eqref{eq:even-lap} has a unique solution $\phi$ normalized by $\phi(0) = 0$.
+
+\begin{lemma}[Closed-Form Potential Differences for Even $n$]\label{lem:even-closed}
+Let $\delta = \frac{1}{2}\bigl(V - t - \frac{1}{2}\bigr) \in [-\frac{1}{4}, \frac{1}{4}]$. Then:
+\begin{enumerate}
+\item[(a)] $\phi(x) = \phi(0)$ for all even $x \le t+1$, and $\phi(x) = \phi(1)$ for all odd $x \le t+1$.
+\item[(b)] For every $x \in \{t, t+1, \dots, R\}$, $D(x) := \phi(n-1-x) - \phi(x)$ is given by
+\begin{equation}\label{eq:even-D}
+D(x) = \frac{\frac{n-1}{2}\bigl(\frac{n-1}{2} - x\bigr) + (-1)^{x-t}\delta}{(x+1)(n-x)}.
+\end{equation}
+\item[(c)] $D(x)$ is strictly decreasing on $\{t,\dots,R\}$, with $-\frac{1}{2} \le D(R) \le D(x) \le D(t) = \frac{V}{t+1} - \frac{1}{2} \le \frac{1}{2}$.
+\item[(d)] $\Delta_2\phi(x) := \phi(x+2) - \phi(x)$ vanishes for $x < t$, equals $\frac{1 - 2D(x)}{n - 2 - x} \ge 0$ for $t \le x \le R-2$, and is non-decreasing on $\{0,1,\dots,R-2\}$.
+\item[(e)] $0 \le c_1(X,Y) \le 1$ for all $(X,Y) \in A_R$, and $c_1(R,Y) = \frac{V}{t+1}$ for all $Y \in \mathcal{Y}(R)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), if $x \le t+1$ has the same parity as $t$, then $\max_{Y \in \mathcal{Y}_R(x)} |Y| = R$ (since $x \le t \implies n-1-x \ge R$); if $x \le t+1$ has the opposite parity to $t$, then $R$ has the same parity as $x$, so $\max_{Y \in \mathcal{Y}_R(x)} |Y| = R-1 = n-1-(t+1)$. Thus $\mathcal{Y}_R(x)$ depends only on $x \bmod 2$ for $x \le t+1$, and~\eqref{eq:even-lap} forces $\phi(x) = \phi(x \bmod 2)$ for all $x \le t+1$.
+
+For~(b), at $x = R$, every $Y \in \mathcal{Y}(R)$ has $|Y| \le t$ and the same parity as $t$, so $\phi(|Y|) = \phi(t)$ by~(a), and~\eqref{eq:even-lap} gives $m(R)(\phi(R) - \phi(t)) = V - \frac{1}{2}m(R)$. Since $m(R) = t+1$, we get $D(t) = \frac{V}{t+1} - \frac{1}{2}$, which agrees with~\eqref{eq:even-D} at $x=t$. Similarly, at $x = R-1$, every $Y \in \mathcal{Y}(R-1)$ has $|Y| \le t+1$ and the same parity as $t+1$, so $\phi(|Y|) = \phi(t+1)$ and $D(t+1) = \frac{V}{t+2} - \frac{1}{2}$, matching~\eqref{eq:even-D} at $x = t+1$.
+
+For any $x \in \{t,\dots,R-2\}$, we have $\mathcal{Y}(x) \setminus \mathcal{Y}(x+2) = \{\pm(n-1-x)\}$ and $m(x) = m(x+2) + 2 = n - x$. Subtracting~\eqref{eq:even-lap} at $x$ from~\eqref{eq:even-lap} at $x+2$ gives
+\begin{equation}\label{eq:even-diff2}
+(n - 2 - x)\bigl(\phi(x+2) - \phi(x)\bigr) = 1 - 2\bigl(\phi(n-1-x) - \phi(x)\bigr) = 1 - 2D(x).
+\end{equation}
+Applying~\eqref{eq:even-diff2} at $x$ and at $n-3-x$ (noting $D(n-1-x) = -D(x)$) yields
+\[
+\begin{aligned}
+D(x) - D(x+2) &= \bigl(\phi(n-1-x) - \phi(n-3-x)\bigr) + \bigl(\phi(x+2) - \phi(x)\bigr) \\
+&= \frac{1 + 2D(x+2)}{x+1} + \frac{1 - 2D(x)}{n-2-x}.
+\end{aligned}
+\]
+Rearranging and multiplying by $(x+1)(n-2-x)$ produces the exact telescoping identity
+\[
+(x+1)(n-x)\,D(x) - (x+3)(n-x-2)\,D(x+2) = n-1.
+\]
+Since the right-hand side is constant in $x$ and~\eqref{eq:even-D} matches the initial values at $x=t$ and $x=t+1$, induction on $x$ establishes~\eqref{eq:even-D} for all $x \in \{t,\dots,R\}$.
+
+For~(c), fix $x \in \{t,\dots,R-1\}$ and write $u = x+1 \ge 1$ and $v = n-1-x \ge 1$, so that $u + v = n$, $(x+1)(n-x) = u(v+1)$, $(x+2)(n-x-1) = (u+1)v$, and $\frac{n-1}{2} - x = \frac{v-u+1}{2}$. Then $4 \cdot \frac{n-1}{2}\bigl(\frac{n-1}{2}-x\bigr) = (u+v-1)(v-u+1) = v^2 - (u-1)^2$, and similarly at $x+1$ it equals $(v-1)^2 - u^2$. Since the denominators in~\eqref{eq:even-D} are positive and $|\delta| \le \frac{1}{4}$,
+\[
+4D(x) \ge \frac{v^2 - (u-1)^2 - 1}{u(v+1)}, \qquad 4D(x+1) \le \frac{(v-1)^2 - u^2 + 1}{(u+1)v}.
+\]
+Subtracting and using the polynomial identity $(v^2-u^2+2u-2)(u+1)v - (v^2-u^2-2v+2)u(v+1) = (u+v)(u^2+v^2-2)$ gives
+\[
+D(x) - D(x+1) \ge \frac{n\bigl((n-x-1)^2 + (x+1)^2 - 2\bigr)}{4(x+1)(x+2)(n-x)(n-x-1)} > 0,
+\]
+since $(n-x-1) \ge 1$, $(x+1) \ge 1$, and their sum is $n \ge 4$, so $(n-x-1)^2 + (x+1)^2 \ge n^2/2 \ge 8 > 2$. Hence $D(x)$ is strictly decreasing, and $|D(x)| \le D(t) = \frac{V}{t+1} - \frac{1}{2} \le \frac{1}{2}$ by Lemma~\ref{lem:even-params}.
+
+Part~(d) follows immediately from~(a), (c), and~\eqref{eq:even-diff2}: for $x \ge t$, $1 - 2D(x) \ge 0$ is strictly increasing while $n - 2 - x > 0$ is strictly decreasing. For~(e), let $(X,Y) \in A_R$ and $x = |X|$. Since $\phi$ is non-decreasing with step~$2$ and $|Y|$ has the parity of $x+1$, $\phi(|Y|) \le \phi(y^*)$, where $y^* = \max \mathcal{Y}_R(x)$. If $x \ge t$, then $y^* = n-1-x$ and $\phi(y^*) - \phi(x) = D(x) \le D(t)$. If $x < t$ and $x \equiv t \pmod 2$, then $y^* = R$ and by~(a) $\phi(y^*) - \phi(x) = \phi(R) - \phi(t) = D(t)$. If $x < t$ and $x \not\equiv t \pmod 2$, then $y^* = R-1$ and by~(a) $\phi(y^*) - \phi(x) = \phi(R-1) - \phi(t+1) = D(t+1) < D(t)$. In all cases $\phi(|Y|) - \phi(|X|) \le D(t) \le \frac{1}{2}$, so $c_1(X,Y) \ge 0$ and by symmetry $c_1(X,Y) = 1 - c_1(Y,X) \le 1$. Finally, $c_1(R,Y) = \frac{1}{2} + D(t) = \frac{V}{t+1}$ for all $Y \in \mathcal{Y}(R)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for even $n \ge 4$]
+By Lemmas~\ref{lem:duality}, \ref{lem:concave}, \ref{lem:corners}, and~\ref{lem:even-closed}(d)--(e), it remains only to verify $e^+(X,Y) \ge 0$ and $e^-(X,Y) \ge 0$ at the endpoints $Y_{\min} \in \{0,1\}$ and $Y_{\max} = \max \mathcal{Y}_R(X)$ for each $0 \le X \le R-1$:
+\begin{itemize}
+\item \emph{Lower endpoint $Y_{\min}$:} When $X$ is odd, $Y_{\min} = 0$ and $e^+(X,0) = e^-(X,0) = \frac{1}{2}c_1(X,0) \ge 0$. When $X$ is even, $Y_{\min} = 1$, $e^-(X,1) = \frac{1}{2}c_1(X+1,0) \ge 0$, and
+\[
+e^+(X,1) = c_1(X,1) - \frac{1}{2}c_1(X+1,0).
+\]
+If $X \ge n/2$, then $n-1-X$ is odd and at most $n/2 - 1$. By Lemma~\ref{lem:even-closed}(c)--(d), $\phi(X) - \phi(1) = D(n-1-X) + \phi(n-1-X) - \phi(1) > 0$, whence $c_1(X,1) > \frac{1}{2} \ge \frac{1}{2}c_1(X+1,0)$ and $e^+(X,1) > 0$. If $X \le n/2 - 1$, set $S(x) := \phi(x+1) - \phi(x)$; then $S(x+2) - S(x) = \Delta_2\phi(x+1) - \Delta_2\phi(x) \ge 0$. If $n \equiv 2 \pmod 4$, then $n/2 - 1$ is even and $S(X) \le S(n/2 - 1) = D(n/2 - 1) \le \frac{1}{n+2}$; if $n \equiv 0 \pmod 4$, then $n/2 - 2$ is even and $S(X) \le S(n/2 - 2) = \Delta_2\phi(n/2 - 2) - D(n/2 - 1) < \frac{2}{n}$. Thus $S(0) \le S(X) \le \frac{2}{n}$, giving
+\[
+e^+(X,1) = \frac{1}{4} + \frac{\phi(X) - \phi(0)}{2} - \frac{S(X)}{2} - S(0) \ge \frac{1}{4} - \frac{3}{n} \ge 0 \qquad (n \ge 12).
+\]
+For $n \in \{4,6,8,10\}$, direct evaluation of~\eqref{eq:even-D} gives $\min e^+(X,1) = \frac{2}{5}, \frac{5}{27}, \frac{13}{66}, \frac{31}{135} > 0$, respectively, the minimum being over even $X$ with $0 \le X \le R-1$ (these values of $n$ are also covered by~\cite{FJN2006} for $n \le 7$ and by~\cite{ICEKRTT} for $n \le 10$).
+\item \emph{Upper endpoint $Y_{\max}$:} If $Y_{\max}(X+1) = Y_{\max}(X) - 1$, then $e^+(X,Y_{\max}) = 0$, while $e^-(X,Y_{\max}) = c_1(X,Y_{\max}) \ge 0$. Otherwise $X < t$ with $X \equiv t+1 \pmod 2$, $Y_{\max}(X) = R-1$, and $Y_{\max}(X+1) = R$; then $e^+(X,R-1) = c_1(X+1,R) \ge 0$ and, by Lemma~\ref{lem:even-closed}(a)--(b),
+\[
+e^-(X,R-1) = c_1(X,R-1) - c_1(X+1,R) = D(t) - D(t+1) = \frac{V}{(t+1)(t+2)} > 0.
+\]
+\end{itemize}
+This completes the proof for all even $n \ge 4$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} for Odd \texorpdfstring{$n \ge 3$}{n >= 3}}
+
+Let $n \ge 3$ be odd, and let $t \in \{0,1,\dots,(n-1)/2\}$ maximize $F(t) = \frac{n^2 + 1 - 2t^2}{n - t}$. Set $V = \frac{1}{4}F(t)$ and $R = n - 1 - t$.
+
+\begin{lemma}\label{lem:odd-params}
+We have $1 \le t \le \frac{n-1}{2}$ and $t - \frac{1}{2} \le V \le t + \frac{1}{2}$.
+\end{lemma}
+
+\begin{proof}
+Since $F(1) - F(0) = (n+1) - \frac{n^2+1}{n} = \frac{n-1}{n} > 0$, we have $t \ge 1$. Algebra identical to Lemma~\ref{lem:even-params} gives
+\[
+F(t) - F(t-1) = \frac{4(V - (t-\tfrac{1}{2}))}{n-t+1}, \qquad F(t) - F(t+1) = \frac{4((t+\tfrac{1}{2}) - V)}{n-t-1},
+\]
+so optimality of $t$ forces $t - \frac{1}{2} \le V \le t + \frac{1}{2}$.
+\end{proof}
+
+Since $n$ is odd, $X$ and $Y$ have the \emph{same} parity for every $(X,Y) \in V(G)$, so the grid decouples into two parity classes: the \emph{active parity} $p_{\mathrm{act}} = t \bmod 2$ with radius $R_{\mathrm{act}} = R = n-1-t$ (cutoff $t_{\mathrm{act}} = t$), and the \emph{inactive parity} $p_{\mathrm{in}} = 1 - p_{\mathrm{act}}$ with radius
+\[
+R_{\mathrm{in}} = \begin{cases} R - 1 & \text{if } V \ge t \quad (t_{\mathrm{in}} = t+1), \\ R + 1 & \text{if } V < t \quad (t_{\mathrm{in}} = t-1). \end{cases}
+\]
+Note that $R_{\mathrm{in}} \equiv p_{\mathrm{in}} \pmod 2$ and $t_{\mathrm{in}} = n - 1 - R_{\mathrm{in}} \ge 0$ (indeed, $t \ge 1$, and when $t = 1$, $V = \frac{n+1}{4} \ge 1 = t$, so the second branch only occurs when $t \ge 2$). Set $R_{\max} = \max(R, R_{\mathrm{in}})$ and $t_{\min} = n - 1 - R_{\max} = \min(t, t_{\mathrm{in}})$; by Lemma~\ref{lem:odd-params}, $V \ge t_{\min}$ in both branches.
+
+On each parity class $p \in \{p_{\mathrm{act}}, p_{\mathrm{in}}\}$ with radius $R_p = n - 1 - t_p$, let $A^{(p)} = \{(X,Y) \in V(G) : |X|,|Y| \le R_p,\; X \equiv Y \equiv p \pmod 2\}$. Counting by parity gives $n - t_p$ layers and $|A^{(p)}| = \frac{1}{2}(n^2 + 1 - 2t_p^2)$ vertices. Define
+\[
+\alpha_p = \frac{2V(n - t_p)}{|A^{(p)}|} = \frac{F(t)}{F(t_p)}.
+\]
+Then $\alpha_{\mathrm{act}} = 1$, and by optimality of $t$, $\alpha_{\mathrm{in}} = \frac{F(t)}{F(t_{\mathrm{in}})} \ge 1$. Set
+\[
+c_1(X,Y) = \frac{\alpha_p}{2} + \phi_p(|X|) - \phi_p(|Y|) \qquad \text{for } (X,Y) \in A^{(p)},
+\]
+and $c_1(X,Y) = 0$ for $|X| \le R_{\max}$ outside $A^{(p)}$. On $A^{(p)}$, $c_1(|X|,|Y|) + c_1(|Y|,|X|) = \alpha_p \ge 1$. As in Section~3, the layer-sum equations $\sum_{Y \in \mathcal{Y}_{R_p}(x)} c_1(x,Y) = V$ form a connected graph Laplacian on $\{x \in [0,R_p] : x \equiv p \pmod 2\}$ whose compatibility sum vanishes by definition of $\alpha_p$, yielding a unique potential $\phi_p$ with $\phi_p(p) = 0$.
+
+\begin{lemma}[Closed-Form Potential Differences for Odd $n$]\label{lem:odd-closed}
+For each parity $p \in \{p_{\mathrm{act}}, p_{\mathrm{in}}\}$ (assuming $R_p \ge t_p$):
+\begin{enumerate}
+\item[(a)] $\phi_p(x) = 0$ for all $x \le t_p$ with $x \equiv p \pmod 2$.
+\item[(b)] For every $x \in \{t_p, t_p+2, \dots, R_p\}$, $D_p(x) := \phi_p(n-1-x) - \phi_p(x)$ is given by
+\begin{equation}\label{eq:odd-D}
+D_p(x) = \frac{\alpha_p(n-1)(n-1-2x)}{4(x+1)(n-x)}.
+\end{equation}
+\item[(c)] $\Delta_2\phi_p(x) = 0$ for $x < t_p$, and for $x \in \{t_p, t_p+2, \dots, R_p - 2\}$,
+\begin{equation}\label{eq:odd-d2}
+\Delta_2\phi_p(x) = \alpha_p\, f(n,x), \qquad f(n,x) := \frac{1}{n-2-x}\left(1 - \frac{(n-1)(n-1-2x)}{2(x+1)(n-x)}\right) > 0.
+\end{equation}
+\item[(d)] $0 \le c_1(X,Y) \le \frac{V}{t_p+1} \le 1$ for all $(X,Y) \in A^{(p)}$, and $c_1(R_{\max},Y) = \frac{V}{t_{\min}+1}$ for all $Y \in \mathcal{Y}(R_{\max})$.
+\item[(e)] For every odd $n \ge 7$, we have $\alpha_{\mathrm{in}} - 1 \le \frac{1/2}{V(n-t) - t - 1/2} \le \frac{1}{n}$. Moreover, the combined potential $\Phi(x) := \phi_{x \bmod 2}(x)$ has non-decreasing step-$2$ difference $\Delta_2\Phi(x) = \Phi(x+2) - \Phi(x)$ on $\{0,1,\dots,R_{\max}-2\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(a) is identical to Lemma~\ref{lem:even-closed}(a). For~(b), subtracting the Laplacian equation at $x$ from that at $x+2$ gives $(n-2-x)\Delta_2\phi_p(x) = \alpha_p - 2D_p(x)$ for $x \in \{t_p, t_p+2, \dots, R_p-2\}$, which telescopes to
+\[
+(x+1)(n-x)\,D_p(x) - (x+3)(n-x-2)\,D_p(x+2) = \alpha_p(n-1).
+\]
+Since $D_p(n-1-x) = -D_p(x)$ and $(x+1)(n-x)$ is invariant under $x \mapsto n-1-x$, the linear function $(x+1)(n-x)D_p(x)$ vanishes at $x = \frac{n-1}{2}$, immediately giving~\eqref{eq:odd-D} and hence~\eqref{eq:odd-d2}.
+
+For~(d), $D_p(x)$ is manifestly strictly decreasing in $x$ and $D_p(t_p) = \frac{V}{t_p+1} - \frac{\alpha_p}{2}$. Since $\Delta_2\phi_p \ge 0$, every $(X,Y) \in A^{(p)}$ satisfies
+\[
+c_1(X,Y) \le c_1(R_p, t_p) = \frac{\alpha_p}{2} + D_p(t_p) = \frac{V}{t_p+1},
+\]
+and $c_1(X,Y) = \alpha_p - c_1(Y,X) \ge \alpha_p - \frac{V}{t_p+1}$. For $p = p_{\mathrm{act}}$, $\frac{V}{t+1} \le \frac{t+1/2}{t+1} < 1 = \alpha_{\mathrm{act}}$; for $p = p_{\mathrm{in}}$, if $V \ge t$ then $\frac{V}{t+2} \le \frac{t+1/2}{t+2} < 1 \le \alpha_{\mathrm{in}}$, while if $V < t$ then $\frac{V}{t} < 1 \le \alpha_{\mathrm{in}}$. Thus $0 \le c_1(X,Y) \le 1$ on both parities.
+
+For~(e), substituting $n^2 + 1 - 2t^2 = 4V(n-t)$ into $\alpha_{\mathrm{in}} - 1 = \frac{F(t) - F(t_{\mathrm{in}})}{F(t_{\mathrm{in}})}$ gives
+\[
+\alpha_{\mathrm{in}} - 1 = \begin{cases}
+\dfrac{t + \frac{1}{2} - V}{V(n-t) - t - \frac{1}{2}} & \text{if } V \ge t,\\[10pt]
+\dfrac{V - (t - \frac{1}{2})}{V(n-t) + t - \frac{1}{2}} & \text{if } V < t.
+\end{cases}
+\]
+By Lemma~\ref{lem:odd-params}, the numerator is at most $\frac{1}{2}$ in both cases. Since $t \le \frac{n-1}{2}$, we have $V(n-t) = \frac{n^2+1-2t^2}{4} \ge \frac{(n+1)^2}{8}$ and $t + \frac{1}{2} \le \frac{n}{2}$, so for all odd $n \ge 7$,
+\[
+V(n-t) - t - \frac{1}{2} \ge \frac{(n+1)^2}{8} - \frac{n}{2} = \frac{n^2 - 2n + 1}{8} \ge \frac{n}{2} \qquad (n^2 - 6n + 1 \ge 0),
+\]
+giving $\alpha_{\mathrm{in}} - 1 \le \frac{1}{n}$.
+
+For the last claim, let $y, y+1 \in \{0,\dots,R_{\max}-2\}$. Both $\Delta_2\Phi(y)$ and $\Delta_2\Phi(y+1)$ are defined: a value $x$ of parity $p$ in this range satisfies $x \le R_p - 2$, because if $R_p = R_{\min} = R_{\max}-1$ then $x \not\equiv R_{\max}$, so $x \le R_{\max}-3 = R_p - 2$. Note that $f(n,x)$ is strictly increasing in $x$: writing $1 - \frac{(n-1)(n-1-2x)}{2(x+1)(n-x)} = 1 - \frac{n-1}{2}\bigl(\frac{1}{x+1} - \frac{1}{n-x}\bigr)$, the numerator is strictly increasing and positive by~(c), and the denominator $n-2-x$ is positive and strictly decreasing. If $\Delta_2\Phi(y) = 0$ there is nothing to prove, since $\Delta_2\Phi \ge 0$. Otherwise $y \ge t_y$, where $t_y$ is the cutoff of the parity class of $y$, and there are two cases. If $y$ is active, then $y \ge t$, so $y+1 \ge t+1 \ge t_{\mathrm{in}}$, and $\Delta_2\Phi(y+1) = \alpha_{\mathrm{in}} f(n,y+1) \ge f(n,y+1) > f(n,y) = \Delta_2\Phi(y)$. If $y$ is inactive, then $y \ge t_{\mathrm{in}}$, so $y+1 \ge t_{\mathrm{in}} + 1 \ge t_{\mathrm{act}}$ and both values use~\eqref{eq:odd-d2}; since the numerator of $f(n,\cdot)$ is strictly increasing, the denominator alone gives
+\[
+\frac{f(n,y+1)}{f(n,y)} > \frac{n - 2 - y}{n - 3 - y} = 1 + \frac{1}{n - 3 - y} > 1 + \frac{1}{n} \ge \alpha_{\mathrm{in}},
+\]
+so $\Delta_2\Phi(y+1) = f(n,y+1) > \alpha_{\mathrm{in}}f(n,y) = \Delta_2\Phi(y)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for odd $n \ge 3$]
+For $n = 3$ and $n = 5$ the theorem was proved in~\cite{FJN2006}, by explicit flows (the values are $4$ and $6$); the exact computation of Section~5 also confirms that our construction works for these $n$. For all odd $n \ge 7$, Lemmas~\ref{lem:duality}, \ref{lem:concave}, \ref{lem:corners}, and~\ref{lem:odd-closed} reduce flow realizability to checking the endpoints $Y_{\min} \in \{0,1\}$ and $Y_{\max}$ for each $0 \le X \le R_{\max} - 1$:
+\begin{itemize}
+\item \emph{Lower endpoint $Y_{\min}$:} When $X$ is even, $Y_{\min} = 0$ and $e^+(X,0) = e^-(X,0) = \frac{1}{2}c_1(X,0) \ge 0$. When $X$ is odd, $Y_{\min} = 1$, $e^-(X,1) = \frac{1}{2}c_1(X+1,0) \ge 0$, and by Lemma~\ref{lem:odd-closed}(c)--(d), $c_1(X,1) \ge \frac{\alpha_{X \bmod 2}}{2} \ge \frac{1}{2}$ while $c_1(X+1,0) \le 1$, so
+\[
+e^+(X,1) = c_1(X,1) - \frac{1}{2}c_1(X+1,0) \ge \frac{1}{2} - \frac{1}{2} = 0.
+\]
+\item \emph{Upper endpoint $Y_{\max}$:} If $Y_{\max}(X+1) = Y_{\max}(X) - 1$, then $e^+(X,Y_{\max}) = 0$, while $e^-(X,Y_{\max}) = c_1(X,Y_{\max}) \ge 0$. Otherwise $Y_{\max}(X+1) = Y_{\max}(X) + 1$. Since $Y_{\max}(X) = \min(n-1-X, R_{X \bmod 2})$ and $Y_{\max}(X+1) = \min(n-2-X, R_{(X+1) \bmod 2})$, this happens exactly when $X$ lies in the parity class of radius $R_{\min}$, $R_{\max} = R_{\min}+1$, and $X \le t_{\min} - 1$; then $Y_{\max}(X) = R_{\min}$ and $Y_{\max}(X+1) = R_{\max}$. In particular $X \le t_{\min} - 1 < t_{\max}$ lies in the flat region of its parity, and $X+1 \le t_{\min}$ lies in the flat region of the other parity. Then $e^+(X,R_{\min}) = c_1(X+1,R_{\max}) \ge 0$ and
+\[
+e^-(X,R_{\min}) = c_1(X,R_{\min}) - c_1(X+1,R_{\max}) = (\alpha_{\min} - \alpha_{\max}) + \frac{V}{(t_{\min}+1)(t_{\min}+2)}.
+\]
+If $V \ge t$, then $\alpha_{\min} = \alpha_{\mathrm{in}} \ge 1 = \alpha_{\max}$, so $e^-(X,R_{\min}) > 0$. If $V < t$, then $t \ge 2$, $t_{\min} = t - 1$, and $\alpha_{\max} - \alpha_{\min} = \alpha_{\mathrm{in}} - 1 < \frac{1}{2V(n-t)}$. Since $2V^2(n-t) \ge 2(t-\frac{1}{2})^2(t+1) > t(t+1)$ for all $t \ge 2$, we get $\alpha_{\mathrm{in}} - 1 < \frac{V}{t(t+1)}$ and hence $e^-(X,R_{\min}) > 0$.
+\end{itemize}
+Finally, setting $t = \theta n$ as $n \to \infty$, both $g(t)/n$ (even $n$) and $F(t)/n$ (odd $n$) tend to $\frac{1 - 2\theta^2}{1 - \theta}$, which is maximized at $\theta^* = 1 - \frac{1}{\sqrt{2}}$, yielding $\lim_{n \to \infty} \frac{\gpf(P_n \mathbin{\square} P_n)}{n} = 4\theta^* = 4 - 2\sqrt{2}$.
+\end{proof}
+
+\section{Exact Values and Computational Verification}
+
+Table~\ref{tab:values} lists the optimal cutoff $t$ and exact value $\gpf(P_n \mathbin{\square} P_n)$ for $3 \le n \le 24$. Table~1 of~\cite{CKT2026} lists the lower bounds for $n \le 17$ (in agreement with Table~\ref{tab:values}), of which those with $n \le 10$ were previously known to be exact. The proof above does not rely on computation; the following checks were run as a safeguard. The accompanying script \texttt{verify\_fractional\_gp\_grid.py} constructs the closed-form directed flow $f_1$ in exact rational arithmetic (\texttt{fractions.Fraction}) for all $3 \le n \le 40$ and checks nonnegativity, flow conservation, and the coverage condition~\eqref{eq:cov}; it also checks, for $3 \le n \le 25$, that the lower-bound labellings of~\cite{FJN2006} are feasible and attain the same value, and checks the flow in floating point for $41 \le n \le 200$. A second, separately written script (\texttt{independent\_check.py}) (i)~solves the linear program for $\rho_f(P_n \mathbin{\square} P_n)$ directly as a pair of simultaneous network flows, with no use of the construction above, and finds an optimum equal to the value in Theorem~\ref{thm:main} for $3 \le n \le 30$ and $n \in \{36, 40\}$; and (ii)~re-verifies the flow $f_1$ in exact arithmetic for $3 \le n \le 80$, rotating the edge flow and checking the coverage of the union directly.
+
+\begin{table}[ht]
+\centering
+\caption{Optimal cutoff $t$ and exact fractional general position number $\gpf(P_n \mathbin{\square} P_n)$ for $3 \le n \le 24$.}\label{tab:values}
+\smallskip
+\begin{tabular}{@{}rrr@{\qquad}rrr@{\qquad}rrr@{\qquad}rrr@{}}
+\toprule
+$n$ & $t$ & $\gpf$ & $n$ & $t$ & $\gpf$ & $n$ & $t$ & $\gpf$ & $n$ & $t$ & $\gpf$ \\
+\midrule
+3  & 1 & $4$      & 9  & 3 & $32/3$   & 15 & 4 & $194/11$ & 21 & 6 & $74/3$   \\
+4  & 1 & $24/5$   & 10 & 2 & $176/15$ & 16 & 4 & $432/23$ & 22 & 6 & $800/31$ \\
+5  & 2 & $6$      & 11 & 3 & $13$     & 17 & 5 & $20$     & 23 & 7 & $27$     \\
+6  & 1 & $64/9$   & 12 & 3 & $240/17$ & 18 & 5 & $528/25$ & 24 & 7 & $928/33$ \\
+7  & 2 & $42/5$   & 13 & 4 & $46/3$   & 19 & 6 & $290/13$ &    &   &          \\
+8  & 2 & $104/11$ & 14 & 4 & $312/19$ & 20 & 5 & $680/29$ &    &   &          \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgements}
+AI assistants were used while developing and checking this argument. Every statement was checked by the author, and the computations described in Section~5 were run independently.
+
+\begin{thebibliography}{9}
+\bibitem{FJN2006}
+S.~L. Fitzpatrick, J.~C.~M. Janssen, and R.~J. Nowakowski,
+\emph{Fractional isometric path number},
+Australasian Journal of Combinatorics \textbf{34} (2006), 281--298.
+\url{https://ajc.maths.uq.edu.au/download/34/ajc_v34_p281.pdf}
+
+\bibitem{CKT2026}
+Ullas Chandran S.V., S.~Klav\v{z}ar, and J.~Tuite,
+\emph{The general position problem: A survey},
+\texttt{arXiv:2501.19385v5} (2026).
+\url{https://arxiv.org/abs/2501.19385}
+
+\bibitem{ICEKRTT}
+V.~Ir\v{s}i\v{c} Chenoweth, G.~Erskine, S.~Klav\v{z}ar, G.~Rus, J.~Tian, and J.~Tuite,
+\emph{Fractional position problems on graphs},
+in preparation (2026); cited as reference~[84] in~\cite{CKT2026}.
+\end{thebibliography}
+
+\end{document}

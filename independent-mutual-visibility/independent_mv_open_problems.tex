@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+\definecolor{primary}{RGB}{24,62,112}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Independent mutual-visibility sets: answers to two problems of Tian, Bujtas and Klavzar, a complexity dichotomy, and strong products},
+  pdfauthor={Arun Saha}
+}
+
+\setlength{\parskip}{5pt plus 1.5pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\strongprod}{\mathbin{\boxtimes}}
+\newcommand{\Dstar}{\mathcal{D}^{*}}
+
+\title{\textbf{Independent mutual-visibility sets: answers to two problems of Tian, Bujt\'as and Klav\v{z}ar, a complexity dichotomy, and strong products}}
+\author{Arun Saha\\ \small Independent researcher\\ \small \texttt{arunsaha.work@gmail.com} \quad ORCID: \href{https://orcid.org/0009-0005-2346-4371}{0009-0005-2346-4371}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Tian, Bujt\'as and Klav\v{z}ar (arXiv:2602.23403) closed their study of independent sets and mutual-visibility sets with three open problems. We solve the first two and give a partial answer to the third.
+(1) Every independent set of a connected graph $G$ is an outer mutual-visibility set if and only if, for every pair $x,y$ with $d_G(x,y)=3$, the vertices of $I[x,y]$ at distance~$2$ from $x$ induce at least one edge; this condition is checkable in polynomial time.
+(2) Graphs in which every edge is the middle edge of a convex diamond and every two vertices at distance~$2$ lie in a common diamond exist: the icosahedron is one. Every such graph has minimum degree at least~$5$ and at least $\max\{12,2\delta\}$ vertices, and the icosahedron is the unique one of order~$12$. A local criterion shows that the Conway--Smith graph ($63$ vertices) and the Doro graph ($65$ vertices) also belong to the class.
+(3) For strong products $G\strongprod H$ we prove a sharp visibility threshold, a projection lemma, and a full characterization when $\min\{\diam G,\diam H\}\le 4$.
+The source characterizes, for graphs of diameter~$4$, when every independent set is a mutual-visibility set, and remarks that this does not extend in a straightforward way to diameter at least~$5$. We show that deciding whether every independent set is a mutual-visibility set is polynomial for graphs of diameter at most~$5$ and co-NP-complete for every fixed diameter $d\ge 6$; the hardness persists for products $G\strongprod P_7$.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs are finite, simple and connected. For $u,v\in V(G)$ the \emph{interval} $I[u,v]=I_G[u,v]$ is the set of vertices on shortest $u,v$-paths, and for $0\le k\le d_G(u,v)$ we write $I_k[u,v]=\{w\in I[u,v]: d_G(u,w)=k\}$. A $P_3$ $a-u-b$ is \emph{convex} if $ab\notin E(G)$ and $N(a)\cap N(b)=\{u\}$. A \emph{diamond} is $K_4-e$; an induced diamond on $\{u,v,a,b\}$ with $ab\notin E(G)$ is \emph{convex} if $N(a)\cap N(b)=\{u,v\}$, and $uv$ is its \emph{middle edge}.
+
+For $X\subseteq V(G)$, vertices $u,v$ are \emph{$X$-visible} if some shortest $u,v$-path has no internal vertex in $X$. Following~\cite{DiStefano2022,Cicerone2023Variety}, $X$ is a \emph{mutual-visibility (MV) set} if every two vertices of $X$ are $X$-visible; an \emph{outer MV set} if moreover every $x\in X$ and $y\notin X$ are $X$-visible; a \emph{total MV set} if every two vertices of $G$ are $X$-visible. A set $S$ with $u,v\notin S$ is \emph{$\{u,v\}$-critical} if $d_{G-S}(u,v)>d_G(u,v)$, and \emph{strong} $\{u,v\}$-critical if in addition no vertex of $S$ is adjacent to $u$ or $v$~\cite{TianBujtasKlavzar2026}. We call a pair $\{u,v\}$ \emph{blockable} if it has an independent strong $\{u,v\}$-critical set.
+
+Tian, Bujt\'as and Klav\v{z}ar~\cite{TianBujtasKlavzar2026} proved, among other results:
+\begin{itemize}
+  \item every independent set is a total MV set iff $G$ is a \emph{dense diamond graph}: any two vertices at distance~$2$ lie in a common diamond (their Theorem~4.1);
+  \item every total MV set is independent iff every edge has an endpoint that is the middle vertex of a convex $P_3$ or is the middle edge of a convex diamond (Theorem~4.2);
+  \item every independent set is an MV set iff $G$ has no blockable pair (Theorem~5.1); for $\diam(G)=4$ this holds iff $G[I_2[u,v]]$ has an edge whenever $d(u,v)=4$ (Corollary~5.2). They remark that this does not extend in a straightforward way to diameter five (their Figure~3).
+\end{itemize}
+Their Section~7 poses three problems (quoted verbatim):
+\begin{problem}\label{prob:1} Characterize the graphs in which every independent set is an outer MV set.\end{problem}
+\begin{problem}\label{prob:2} Does there exist a dense diamond graph such that every edge of $G$ is the middle edge of a convex diamond?\end{problem}
+\begin{problem}\label{prob:3} Characterize the graphs $G$ and $H$ for which every independent set of $G\strongprod H$ is a MV set.\end{problem}
+Before Problem~\ref{prob:2} the authors note that they were unable to find any graph with this property.
+
+\paragraph{Results.} Section~\ref{sec:outer} solves Problem~\ref{prob:1}. Section~\ref{sec:complexity} shows that recognizing graphs whose independent sets are all MV sets is polynomial up to diameter~$5$ and co-NP-complete from diameter~$6$ on. Section~\ref{sec:p2} answers Problem~\ref{prob:2} (the icosahedron), proves structural bounds and uniqueness at the minimum order, and gives two further examples. Section~\ref{sec:p3} treats Problem~\ref{prob:3}. Table~\ref{tab:summary} summarizes. Computations supporting the paper are in the accompanying scripts (Section~\ref{sec:computations}).
+
+\begin{table}[!htbp]
+\centering
+\caption{The property ``every independent set of $G$ is a $\sigma$-set''.}
+\label{tab:summary}
+\small
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}Xl}
+\toprule
+$\sigma$ & Characterization & Recognition \\
+\midrule
+Total / dual MV & dense diamond graph~\cite{TianBujtasKlavzar2026} & polynomial \\
+Outer MV & every distance-$3$ pair has an edge in $I_2$ (Thm.~\ref{thm:outer}) & polynomial \\
+MV & no blockable pair~\cite{TianBujtasKlavzar2026} & P for $\diam\le 5$ (Thm.~\ref{thm:diam5}); co-NP-c.\ for each $\diam\ge 6$ (Thm.~\ref{thm:conpc}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Problem~\ref{prob:1}: outer mutual-visibility}\label{sec:outer}
+
+\begin{theorem}\label{thm:outer}
+For a connected graph $G$ the following are equivalent.
+\begin{enumerate}
+  \item[(i)] Every independent set of $G$ is an outer MV set.
+  \item[(ii)] For every ordered pair $(x,y)$ with $d_G(x,y)=3$, the graph $G[I_2[x,y]]$ has an edge.
+  \item[(iii)] For every pair $\{x,y\}$ with $d_G(x,y)=3$, both $G[I_1[x,y]]$ and $G[I_2[x,y]]$ have an edge.
+\end{enumerate}
+In particular the property can be tested in $O(n^2m)$ time.
+\end{theorem}
+
+\begin{proof}
+(ii)$\Leftrightarrow$(iii) holds because $I_1[x,y]=I_2[y,x]$ when $d(x,y)=3$.
+
+(i)$\Rightarrow$(ii). Suppose $d(x,y)=3$ and $I_2[x,y]$ is independent. Then $X=\{x\}\cup I_2[x,y]$ is independent (its vertices other than $x$ are at distance~$2$ from $x$), $y\notin X$, and every shortest $x,y$-path has its third vertex in $I_2[x,y]\subseteq X$. So $x\in X$ and $y\notin X$ are not $X$-visible.
+
+(ii)$\Rightarrow$(i). Let $X$ be independent. We show by induction on $d=d(u,v)$ that every $u\in X$ and every $v\neq u$ are $X$-visible; this covers both requirements of an outer MV set. For $d=1$ the edge $uv$ works. For $d=2$ the middle vertex lies in $N(u)$, which misses $X$. Let $d\ge 3$, let $(u=p_0,\dots,p_d=v)$ be a shortest path and $a=p_{d-3}$, so $d(a,v)=3$. By (ii), $I_2[a,v]$ contains an edge $z_1z_2$, and one of its ends, say $z$, is not in $X$. Since $z\in I_2[a,v]$ we have $zv\in E(G)$ and $d-1\le d(u,z)\le d(u,a)+d(a,z)=d-1$. By induction there is a shortest $u,z$-path $Q$ with no internal vertex in $X$; as $z\notin X$, appending $zv$ gives a shortest $u,v$-path with no internal vertex in $X$.
+
+For the running time, compute all distances in $O(nm)$ and, for each of the $O(n^2)$ pairs at distance~$3$, test $G[I_2[x,y]]$ for an edge in $O(m)$.
+\end{proof}
+
+\begin{remark}
+Proposition~3.2 of~\cite{TianBujtasKlavzar2026} (diameter~$2$) is the case where (ii) is vacuous. The proof shows that if some independent set is not an outer MV set, a witness pair already exists at distance~$3$.
+\end{remark}
+
+\section{Recognizing graphs whose independent sets are MV sets}\label{sec:complexity}
+
+By~\cite[Theorem~5.1]{TianBujtasKlavzar2026} we must decide whether some pair is blockable. A strong critical set avoids $N[u]\cup N[v]$, and removing vertices outside $I[u,v]$ never affects $d(u,v)$, so only $I_k[u,v]$ with $2\le k\le d(u,v)-2$ matter. In particular pairs at distance at most~$3$ are never blockable, and a pair at distance~$4$ is blockable iff $I_2[u,v]$ is independent.
+
+\begin{theorem}\label{thm:diam5}
+Whether a pair at distance $5$ is blockable can be decided in linear time. Hence for graphs of diameter at most~$5$ it can be decided in $O(n^2(n+m))$ time whether every independent set is an MV set.
+\end{theorem}
+
+\begin{proof}
+Let $d(u,v)=5$, $L_2=I_2[u,v]$, $L_3=I_3[u,v]$. Every shortest path uses exactly one edge between $L_2$ and $L_3$, and every such edge $w_2w_3$ lies on a shortest path ($w_2$ has a neighbour in $I_1$, $w_3$ one in $I_4$). Hence an independent $S\subseteq L_2\cup L_3$ is strong critical iff it meets every $L_2$--$L_3$ edge. With a variable $z_w$ for $w\in S$, this is the 2-SAT formula with clauses $(\neg z_a\vee\neg z_b)$ for every edge $ab$ of $G[L_2\cup L_3]$ and $(z_a\vee z_b)$ for every edge $ab$ with $a\in L_2$, $b\in L_3$. 2-SAT is solvable in linear time; repeat over the $O(n^2)$ pairs at distance $4$ or $5$.
+\end{proof}
+
+At distance~$6$ three internal layers interact and the problem becomes hard. We use a simple sufficient condition for visibility.
+
+\begin{lemma}[Ladder lemma]\label{lem:ladder}
+Let $d(x,y)=D\ge 4$ and let $Q_k\subseteq I_k[x,y]$ for $1\le k\le D-1$ be nonempty sets such that $Q_k$ is complete to $Q_{k+1}$ for $1\le k\le D-2$, and $Q_k$ is a clique with $|Q_k|\ge 2$ for $2\le k\le D-2$. Then $\{x,y\}$ is not blockable.
+\end{lemma}
+
+\begin{proof}
+An independent $S$ avoiding $N(x)\cup N(y)$ misses $Q_1\cup Q_{D-1}$ and contains at most one vertex of each clique $Q_k$. Choosing $q_k\in Q_k\setminus S$ gives the shortest path $x,q_1,\dots,q_{D-1},y$ avoiding $S$.
+\end{proof}
+
+\begin{theorem}\label{thm:conpc}
+For every fixed $d\ge 6$ it is co-NP-complete to decide whether every independent set of a graph of diameter~$d$ is an MV set.
+\end{theorem}
+
+\begin{proof}
+\emph{Membership.} A blockable pair $\{u,v\}$ together with an independent strong critical set is a certificate checkable in polynomial time, so the complement is in NP.
+
+\emph{Construction.} We reduce 3-SAT to the complement. Let $F=C_1\wedge\dots\wedge C_\ell$ be a 3-CNF formula over $x_1,\dots,x_k$, and put $t=d-5\ge 1$. The graph $H_d(F)$ has a \emph{lower part} and an \emph{upper part}.
+
+\emph{Lower part:} a vertex $u$ and cliques $T_r=\{t_{r,a},t_{r,b}\}$, $1\le r\le t$; $u$ is complete to $T_1$ and $T_r$ is complete to $T_{r+1}$.
+
+\emph{Upper part:} three sets $L_2,L_3,L_4$, a clique $V_5=\{v_{5a},v_{5b}\}$, a vertex $v$ complete to $V_5$, and a clique $B=\{b_{2a},b_{2b},b_{4a},b_{4b}\}$. The set $T_t$ is complete to $L_2$, $V_5$ is complete to $L_4$, $\{b_{2a},b_{2b}\}$ is complete to $L_2\cup L_3$ and $\{b_{4a},b_{4b}\}$ is complete to $L_3\cup L_4$. The sets $L_2,L_3,L_4$ consist of the following gadgets (a superscript $(j)$ indicates the set $L_j$, and $(3a),(3b)$ both lie in $L_3$).
+\begin{itemize}
+  \item \emph{Forcing gadget:} an edge $p_{2a}p_{2b}$ and a vertex $f_2$ in $L_2$; a vertex $t^*\in L_3$; an edge $p_{4a}p_{4b}$ and a vertex $f_4$ in $L_4$; $t^*$ is adjacent to $p_{2a},p_{2b},f_2,p_{4a},p_{4b},f_4$.
+  \item \emph{Variable gadget} for each $i$: edges $x_i^{(2)}\bar x_i^{(2)}$ in $L_2$ and $x_i^{(4)}\bar x_i^{(4)}$ in $L_4$; vertices $x_i^{(3a)},\bar x_i^{(3a)},x_i^{(3b)},\bar x_i^{(3b)}$ in $L_3$ with edges $x_i^{(3a)}\bar x_i^{(3a)}$, $x_i^{(3b)}\bar x_i^{(3b)}$, $x_i^{(3a)}\bar x_i^{(3b)}$, $\bar x_i^{(3a)}x_i^{(3b)}$; and the paths
+  $x_i^{(2)}\bar x_i^{(3a)}f_4$, $\bar x_i^{(2)}x_i^{(3a)}f_4$, $f_2x_i^{(3b)}\bar x_i^{(4)}$, $f_2\bar x_i^{(3b)}x_i^{(4)}$.
+  \item \emph{Clause gadget} for each $j$, with $C_j=\lambda_{j,1}\vee\lambda_{j,2}\vee\lambda_{j,3}$: a path $a_{j,1}a_{j,2}a_{j,3}$ with $a_{j,1}\in L_2$, $a_{j,2}\in L_3$, $a_{j,3}\in L_4$, and edges $a_{j,1}\overline{\lambda}_{j,1}^{(2)}$, $a_{j,2}\overline{\lambda}_{j,2}^{(3a)}$, $a_{j,3}\overline{\lambda}_{j,3}^{(4)}$, where $\overline{\lambda}^{(s)}$ is the vertex of the opposite literal (so $\overline{x_i}^{(s)}=\bar x_i^{(s)}$ and $\overline{\bar x_i}^{(s)}=x_i^{(s)}$).
+  \item \emph{$g$- and $h$-gadgets:} a clique $\{g_{2a},g_{2b},g_{3a},g_{3b}\}$ with $g_{2\cdot}\in L_2$, $g_{3\cdot}\in L_3$, and $g_4\in L_4$ adjacent to $g_{3a},g_{3b}$; symmetrically $h_2\in L_2$ adjacent to $h_{3a},h_{3b}$, where $\{h_{3a},h_{3b},h_{4a},h_{4b}\}$ is a clique with $h_{3\cdot}\in L_3$, $h_{4\cdot}\in L_4$.
+  \item \emph{Private guards:} for every $w\in L_4$ (including $p_{4a},p_{4b},f_4,g_4,h_{4\cdot},a_{j,3},x_i^{(4)},\bar x_i^{(4)}$) a vertex $z(w)\in L_3$ adjacent exactly to $p_{2a},p_{2b},w$ (and to $B$); for every $w\in L_2$ a vertex $z(w)\in L_3$ adjacent exactly to $w,p_{4a},p_{4b}$ (and to $B$).
+\end{itemize}
+There are no other edges. The graph has $O(d+k+\ell)$ vertices.
+
+\emph{Levels.} Let $\ell(w)=d(u,w)$. Every vertex of $L_3$ has a neighbour in $L_2$ and every vertex of $L_4$ has one in $L_3$ (by inspection of the list), and $V_5$ and $v$ are only reachable through $L_4$. Hence
+\[
+\begin{gathered}
+\ell(T_r)=r,\qquad \ell(L_2)=t+1,\qquad \ell(L_3)=\ell(b_{2\cdot})=t+2,\\
+\ell(L_4)=\ell(b_{4\cdot})=t+3,\qquad \ell(V_5)=t+4,\qquad \ell(v)=t+5=d.
+\end{gathered}
+\]
+Both vertices of $T_t$ have the same neighbourhood $L_2$ in the upper part, so for $x$ in the lower part with $\ell(x)=r$ and $y$ in the upper part, $d(x,y)=\ell(y)-r$ and $I[x,y]$ consists of $T_{r+1},\dots,T_t$ together with $I[u,y]\cap(\text{upper part})$.
+Distances inside the upper part are small: $b_{2\cdot}$ is adjacent to $L_2\cup L_3$ and $b_{4\cdot}$ to $L_3\cup L_4$, so any two vertices of $L_2\cup L_3\cup L_4\cup B$ are at distance at most~$3$; one checks that $v_{5\cdot}$ is within distance~$3$ of all of them, and $v$ is within distance~$3$ of everything in the upper part except $L_2\cup\{b_{2a},b_{2b}\}$, which are at distance exactly~$4$. Therefore $\diam(H_d(F))=d(u,v)=d$, and $B\cap I[u,v]=\emptyset$ because $\ell(b_{2\cdot})+d(b_{2\cdot},v)=(t+2)+4>d$.
+
+\emph{Reduction to the upper part.} Let $x$ be in the lower part with $\ell(x)=r$, let $y$ be in the upper part, and let $S$ be independent with $S\cap(N[x]\cup N[y])=\emptyset$. The set $T_{r+1}\subseteq N(x)$ misses $S$; for $r+1<s\le t$ the set $T_{s-1}\cup T_s$ is a clique, so $S$ contains at most one vertex of $T_s$. Choosing a vertex outside $S$ in each $T_s$ gives an $S$-free shortest path from $x$ to a vertex of $T_t$, which is adjacent to all of $L_2$. Consequently, \emph{$x,y$ are $S$-visible iff some shortest path inside $I[x,y]$ from a vertex of $L_2$ to $y$ has no vertex in $S$ other than possibly $y$}. Call such paths \emph{segments}. So $\{x,y\}$ is blockable iff there is an independent $S'$ in the upper part, disjoint from $N[y]$, and also from $L_2$ when $r=t$ (since then $L_2\subseteq N(x)$), meeting every segment.
+
+\begin{claim}\label{cl:uv}
+For $\ell(x)\le t-1$ (in particular $x=u$), $\{x,v\}$ is blockable iff $F$ is satisfiable.
+\end{claim}
+
+\begin{proof}
+Here the segments are the paths $w_2w_3w_4w_5v$ with $w_s\in L_s$, $w_5\in V_5$, and $S'\subseteq L_2\cup L_3\cup L_4$ (as $V_5=N(v)$ and $B\cap I[u,v]=\emptyset$). So we need an independent $S'\subseteq L_2\cup L_3\cup L_4$ meeting every path $w_2w_3w_4$ with $w_s\in L_s$.
+
+($\Leftarrow$) Let $\varphi$ satisfy $F$. Put into $S'$: $t^*$; for each $i$ the four vertices $x_i^{(2)},x_i^{(3a)},x_i^{(3b)},x_i^{(4)}$ if $\varphi(x_i)$ is true and $\bar x_i^{(2)},\bar x_i^{(3a)},\bar x_i^{(3b)},\bar x_i^{(4)}$ otherwise; for each clause one $a_{j,s}$ whose literal $\lambda_{j,s}$ is true; $g_4$ and $h_2$; and $z(w)$ for every $w\in L_2\cup L_4$ not already in $S'$. Independence is checked edge by edge: the four chosen variable vertices are pairwise non-adjacent and avoid $f_2,f_4$; $a_{j,s}$ is adjacent only to the other clause vertices, to $z(a_{j,s})\notin S'$, and to $\overline{\lambda}_{j,s}^{(\cdot)}$, which is not chosen because $\lambda_{j,s}$ is true; $t^*$ is adjacent only to $p$'s and $f$'s; $z(w)$ is adjacent only to $w\notin S'$ and to $p$'s. Every $w_3\in L_3$ is hit together with its $L_2$- and $L_4$-neighbours: $t^*\in S'$; for $x_i^{(3a)}$ the only path is $\bar x_i^{(2)}x_i^{(3a)}f_4$ and exactly one of its first two vertices is in $S'$; similarly for $\bar x_i^{(3a)}$, $x_i^{(3b)}$ (path $f_2x_i^{(3b)}\bar x_i^{(4)}$) and $\bar x_i^{(3b)}$; the paths through $a_{j,2}$ are $a_{j,1}a_{j,2}a_{j,3}$; those through $g_{3\cdot}$ end in $g_4\in S'$, those through $h_{3\cdot}$ start in $h_2\in S'$; those through $z(w)$ contain $w$ or $z(w)$.
+
+($\Rightarrow$) Let $S'$ be as required. If $t^*\notin S'$, some $p_2\in\{p_{2a},p_{2b}\}$ and $p_4\in\{p_{4a},p_{4b}\}$ lie outside $S'$ (each pair is an edge), and $p_2t^*p_4$ is not hit. So $t^*\in S'$ and $f_2,f_4\notin S'$. Now the paths $x_i^{(2)}\bar x_i^{(3a)}f_4$ and $\bar x_i^{(2)}x_i^{(3a)}f_4$ and the edges $x_i^{(2)}\bar x_i^{(3a)}$, $\bar x_i^{(2)}x_i^{(3a)}$ give $x_i^{(2)}\in S'\iff\bar x_i^{(3a)}\notin S'$ and $\bar x_i^{(2)}\in S'\iff x_i^{(3a)}\notin S'$. As $x_i^{(2)}\bar x_i^{(2)}$ and $x_i^{(3a)}\bar x_i^{(3a)}$ are edges, exactly one of $x_i^{(2)},\bar x_i^{(2)}$ and exactly one of $x_i^{(3a)},\bar x_i^{(3a)}$ is in $S'$, and $x_i^{(3a)}\in S'\iff x_i^{(2)}\in S'$. In the same way $f_2\notin S'$ gives exactly one of $x_i^{(3b)},\bar x_i^{(4)}$ and exactly one of $\bar x_i^{(3b)},x_i^{(4)}$ in $S'$; with the edges $x_i^{(4)}\bar x_i^{(4)}$, $x_i^{(3a)}\bar x_i^{(3b)}$, $\bar x_i^{(3a)}x_i^{(3b)}$ this yields $x_i^{(4)}\in S'\iff x_i^{(3a)}\in S'$. Define $\varphi(x_i)=$ true iff $x_i^{(2)}\in S'$; then for $s\in\{2,3a,4\}$, the vertex of a literal is in $S'$ iff the literal is true. Each clause path $a_{j,1}a_{j,2}a_{j,3}$ contains some $a_{j,s}\in S'$, whose neighbour $\overline{\lambda}_{j,s}^{(\cdot)}$ is then not in $S'$, so $\lambda_{j,s}$ is true. Thus $\varphi$ satisfies $F$.
+\end{proof}
+
+\begin{claim}\label{cl:rest}
+Every pair other than those in Claim~\ref{cl:uv} is not blockable.
+\end{claim}
+
+\begin{proof}
+Only pairs at distance at least~$4$ matter.
+
+\emph{Both vertices in the lower part.} Then $I_k$ consists of whole cliques $T_s$ that are complete to each other, and Lemma~\ref{lem:ladder} applies.
+
+\emph{Both vertices in the upper part.} By the distance computation above, the only such pairs are $\{v,w\}$ with $w\in L_2\cup\{b_{2a},b_{2b}\}$, at distance~$4$. For $w\in L_2$, the guard $z(w)$ is adjacent to $p_{4a},p_{4b}$, so $I_2[w,v]\supseteq\{p_{4a},p_{4b}\}$ contains an edge. For $w=b_{2\cdot}$, the path $w\,b_{4\cdot}\,p_{4\cdot}\,v_{5a}\,v$ shows again $\{p_{4a},p_{4b}\}\subseteq I_2[w,v]$. A pair at distance~$4$ with an edge in $I_2$ is not blockable.
+
+\emph{$x$ in the lower part with $\ell(x)=r$, $y$ in the upper part.} We use the reduction above.
+\begin{itemize}
+  \item $y\in L_2$: the trivial segment $y$ itself avoids $S'$.
+  \item $y\in L_3\cup\{b_{2a},b_{2b}\}$: each segment is $w\,y$ with $w\in N(y)$, so $w\notin S'$.
+  \item $y\in L_4$: segments are $w\,z\,y$ with $z\in N(y)$, so $S'$ would have to contain every $w\in L_2\cap I[x,y]$. But $z(y)\in N(y)$ is adjacent to $p_{2a}$ and $p_{2b}$, which are adjacent.
+  \item $y=b_{4\cdot}$: $b_{2\cdot}\in N(y)$ is adjacent to all of $L_2$, so again $S'\supseteq L_2\ni p_{2a},p_{2b}$, impossible.
+  \item $y\in V_5$: $B\cap I[x,y]=\emptyset$ ($b_{4\cdot}$ is not adjacent to $V_5$), and $L_4\subseteq N(y)$. The four segments $g_{2\alpha}g_{3\beta}g_4y$ ($\alpha,\beta\in\{a,b\}$) must each meet $S'$ in $\{g_{2\alpha},g_{3\beta}\}$, but $S'$ contains at most one vertex of the clique $\{g_{2a},g_{2b},g_{3a},g_{3b}\}$, which covers only two of them.
+  \item $y=v$ and $r=t$: now $S'\cap L_2=\emptyset$, and the segments $h_2h_{3\beta}h_{4\gamma}v_{5a}v$ need $S'$ to meet each $\{h_{3\beta},h_{4\gamma}\}$; the clique $\{h_{3a},h_{3b},h_{4a},h_{4b}\}$ again allows only one vertex.
+  \item $y=v$ and $r\le t-1$: this is Claim~\ref{cl:uv}.\qedhere
+\end{itemize}
+\end{proof}
+
+By Claims~\ref{cl:uv} and~\ref{cl:rest}, every independent set of $H_d(F)$ is an MV set iff $F$ is unsatisfiable.
+\end{proof}
+
+\section{Problem~\ref{prob:2}: convex dense diamond graphs}\label{sec:p2}
+
+Let $\Dstar$ be the class of connected dense diamond graphs in which every edge is the middle edge of a convex diamond. By Theorems~4.1 and~4.2 of~\cite{TianBujtasKlavzar2026}, $G\in\Dstar$ iff the total MV sets of $G$ are exactly its independent sets. For a vertex $v$ write $G_v=G[N(v)]$ (the \emph{link} of $v$).
+
+\begin{lemma}\label{lem:link}
+If $G\in\Dstar$, then every vertex $w$ of every link $G_v$ is the middle vertex of a convex $P_3$ of $G_v$; equivalently, $G_v$ is distance vertex-critical~\cite{ErdosHoworka1980}. In particular $\delta(G_v)\ge 2$.
+\end{lemma}
+
+\begin{proof}
+The edge $vw$ is the middle edge of a convex diamond $\{v,w,a,b\}$, so $a,b\in N(v)\cap N(w)$, $ab\notin E$ and $N(a)\cap N(b)=\{v,w\}$. In $G_v$ this reads $N_{G_v}(a)\cap N_{G_v}(b)=\{w\}$.
+\end{proof}
+
+\begin{theorem}\label{thm:p2}
+Let $G\in\Dstar$ have order $n$ and minimum degree $\delta$.
+\begin{enumerate}
+  \item[(a)] $\delta\ge 5$, and a vertex of degree $5$ (resp.\ $6$) has link $C_5$ (resp.\ $C_6$).
+  \item[(b)] $n\ge 2\delta$.
+  \item[(c)] $n\ge 12$.
+  \item[(d)] The icosahedron belongs to $\Dstar$ and is the only member of order $12$.
+\end{enumerate}
+In particular the answer to Problem~\ref{prob:2} is \emph{yes}.
+\end{theorem}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:link} each link is a graph $L$ on $\deg(v)$ vertices in which every vertex has two non-adjacent neighbours whose only common neighbour in $L$ is that vertex. An exhaustive check of all labelled graphs on at most $6$ vertices (script \texttt{links.py}) shows that there is no such graph on at most $4$ vertices, and that on $5$ and $6$ vertices the only ones are the cycles $C_5$ and $C_6$. (For $4$ vertices this is also easy by hand: $\delta(L)\ge 2$ and non-completeness force $L\in\{C_4,K_4-e\}$, and in $C_4$ the two neighbours of a vertex have two common neighbours.)
+
+(b) Take a convex diamond $\{u,v,a,b\}$. Then $2=|N(a)\cap N(b)|=\deg a+\deg b-|N(a)\cup N(b)|\ge 2\delta-(n-2)$.
+
+(c) If $n\le 11$, then $\delta\le 5$ by (b), so $\delta=5$; let $\deg v=5$ with link $(u_0,\dots,u_4)$ (indices mod $5$) and $W=V(G)\setminus N[v]$, $|W|\le 5$. For each $i$ the common neighbours of $v$ and $u_i$ are $u_{i\pm1}$, so $\{v,u_i,u_{i-1},u_{i+1}\}$ is the convex diamond of $vu_i$ and $N(u_{i-1})\cap N(u_{i+1})=\{v,u_i\}$. Thus a vertex $w\in W$ is adjacent to at most two, consecutive, $u_i$'s. Each $u_i$ has at least $2$ neighbours in $W$, so $10\le e(N(v),W)\le 2|W|\le 10$: equality throughout, $n=11$, $\deg u_i=5$, and each $w\in W$ sees exactly one edge $u_iu_{i+1}$. Two vertices of $W$ cannot see the same edge $u_iu_{i+1}$ (then $u_{i+1}$ would have degree $3$ in the link $C_5$ of $u_i$), so $W=\{w_0,\dots,w_4\}$ with $N(w_i)\cap N(v)=\{u_i,u_{i+1}\}$. The link of $u_i$ is the $5$-cycle on $\{v,u_{i-1},u_{i+1},w_{i-1},w_i\}$, which forces $w_{i-1}w_i\in E$. So $G[W]$ contains the cycle $w_0\dots w_4$, and since $\deg w_i\ge 5$ every $w_i$ is incident with a chord. At least three chords exist, so some $w_i$ is incident with both of its chords $w_iw_{i+2},w_iw_{i+3}$; then $\deg w_i=6$ and its link must be $C_6$ by (a). But $u_iu_{i+1}w_{i+1}w_{i+2}w_{i+3}w_{i-1}u_i$ is already a $6$-cycle on $N(w_i)$, so the other three chords are absent, and $w_{i+1}$ has degree $4$, a contradiction.
+
+(d) The icosahedron is $5$-regular, its links are induced $5$-cycles, and any two vertices at distance $2$ have exactly two common neighbours, which are adjacent. Hence it is a dense diamond graph, and for an edge $uv$ with common neighbours $a,b$ (non-adjacent, at distance~$2$) we get $N(a)\cap N(b)=\{u,v\}$. Now let $G\in\Dstar$ have order~$12$. Then $\delta\in\{5,6\}$ by (a),(b). If $\delta=6$, a vertex $v$ of degree $6$ has link $C_6$; as in (c), no $w\notin N[v]$ is adjacent to two vertices at distance~$2$ on this cycle, so $w$ has at most $2$ neighbours in $N(v)$, while each vertex of $N(v)$ has at least $3$ neighbours outside $N[v]$; hence $18\le 2(n-7)$, i.e.\ $n\ge 16$, a contradiction. So $\delta=5$. A SAT computation (script \texttt{dstar\_sat.py}, which encodes membership in $\Dstar$ directly, fixes a vertex of degree $\delta=5$ with link $C_5$, and asks for a vertex of degree $\ne 5$) shows that $G$ is $5$-regular. By (a) every link is then $C_5$, so $G$ is locally $C_5$; the icosahedron is the only connected locally $C_5$ graph (such a graph is the $1$-skeleton of a triangulated closed surface with all degrees $5$; Euler's formula gives $\chi=n/6>0$, and the projective-plane case $n=6$ would be $K_6$, whose links are not $C_5$).
+\end{proof}
+
+\begin{remark}
+The same SAT encoding, without any symmetry assumption, confirms (c) independently for $n\le 10$, and with the assumption of (a) for $n=11$.
+\end{remark}
+
+\begin{proposition}[computer-assisted]\label{prop:small}
+The icosahedron is the only graph in $\Dstar$ with at most $15$ vertices.
+\end{proposition}
+
+\begin{proof}
+Every component of a graph satisfying the two local conditions of $\Dstar$ is again in $\Dstar$, so by Theorem~\ref{thm:p2}(c) a member of order at most $23$ is connected. For $13\le n\le 15$ we have $5\le\delta\le 7$ by Theorem~\ref{thm:p2}(a),(b), and the SAT computations of Section~\ref{sec:computations} exclude each case.
+\end{proof}
+
+\begin{theorem}[A local criterion]\label{thm:moore}
+Let $G$ be a connected graph such that
+\begin{enumerate}
+  \item[(i)] every link $G_v$ has girth at least $5$ and diameter $2$, and
+  \item[(ii)] any two vertices at distance $2$ have exactly two common neighbours.
+\end{enumerate}
+Then $G\in\Dstar$.
+\end{theorem}
+
+\begin{proof}
+Let $d(x,y)=2$ and $v\in N(x)\cap N(y)$. In $G_v$, $x$ and $y$ are non-adjacent, so by (i) they have a common neighbour $w\in N(v)$; by (ii), $N(x)\cap N(y)=\{v,w\}$ with $vw\in E$, a diamond. Now let $vw\in E$. As $G_v$ has diameter $2$ and no triangles, $w$ has two non-adjacent neighbours $a,b$ in $G_v$; then $d(a,b)=2$ and by (ii) $N(a)\cap N(b)=\{v,w\}$, a convex diamond with middle edge $vw$.
+\end{proof}
+
+The links in (i) are Moore graphs of diameter~$2$: $C_5$, the Petersen graph, the Hoffman--Singleton graph, or a hypothetical $57$-regular graph. With link $C_5$ we recover the icosahedron. Hall~\cite{Hall1980} showed that there are exactly three connected locally Petersen graphs: the Kneser graph $K(7,2)$ on $21$ vertices, the Conway--Smith graph on $63$ vertices, and the Doro graph on $65$ vertices. The last two are distance-regular with intersection arrays $\{10,6,4,1;1,2,6,10\}$ and $\{10,6,4;1,2,5\}$~\cite{BCN}, so $c_2=2$, which is condition~(ii).
+
+\begin{corollary}\label{cor:lp}
+The Conway--Smith graph and the Doro graph belong to $\Dstar$. The Kneser graph $K(7,2)$ does not.
+\end{corollary}
+
+\begin{proof}
+The first statement follows from Theorem~\ref{thm:moore}. In $K(7,2)$ two $2$-sets sharing one element have $\binom{4}{2}=6$ common neighbours, so for an edge $uv$ and common neighbours $a,b$ of $u,v$ at distance $2$ we get $|N(a)\cap N(b)|=6$; and two disjoint common neighbours of $u,v$ are adjacent. So no edge is the middle edge of a convex diamond.
+\end{proof}
+
+We also constructed both graphs explicitly (the Doro graph as the action of $\mathrm{PSL}(2,25)$ on its $65$ conjugate subgroups isomorphic to $\mathrm{PGL}(2,5)$, the Conway--Smith graph as a $\mathbb{Z}_3$-voltage cover of $K(7,2)$) and checked membership in $\Dstar$ directly (script \texttt{locally\_petersen.py}).
+
+\section{Problem~\ref{prob:3}: strong products}\label{sec:p3}
+
+Recall $d_{G\strongprod H}((u_1,v_1),(u_2,v_2))=\max\{d_G(u_1,u_2),d_H(v_1,v_2)\}$.
+
+\begin{theorem}\label{thm:p3_thresh}
+Let $G,H$ be connected graphs and let $d_1=d_G(u_1,u_2)\le d_2=d_H(v_1,v_2)$.
+\begin{enumerate}
+  \item[(a)] If $d_1\le 3$ or $d_2\ge 2d_1-3$, then $\{(u_1,v_1),(u_2,v_2)\}$ is not blockable in $G\strongprod H$.
+  \item[(b)] In $P_{d_1+1}\strongprod P_{d_2+1}$ the corners $(0,0),(d_1,d_2)$ are blockable iff $d_1\ge 4$ and $d_2\le 2d_1-4$.
+  \item[(c)] If $\{(u_1,v_1),(u_2,v_2)\}$ is blockable in $G\strongprod H$, then $\{v_1,v_2\}$ is blockable in $H$. Consequently, if every independent set of $G$ and of $H$ is an MV set, so is every independent set of $G\strongprod H$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $S$ be independent and avoid $N[(u_1,v_1)]\cup N[(u_2,v_2)]$. If $d_1=0$, pick $x'\in N_G(u_1)$ and a shortest path $(y_0,\dots,y_{d_2})$ in $H$; for $1\le s\le d_2-1$ one of the adjacent vertices $(u_1,y_s),(x',y_s)$ is outside $S$, and these choices form a shortest path. If $d_1\ge 1$, choose shortest paths $P$ in $G$ and $Q$ in $H$; $P\strongprod Q\cong P_{d_1+1}\strongprod P_{d_2+1}$ is isometric in $G\strongprod H$, with vertex set $[0,d_1]\times[0,d_2]$. A shortest corner-to-corner path increases $y$ by one at each step. The vertices $(1,1)$ and $(d_1-1,d_2-1)$ are not in $S$.
+\emph{Triangle step:} from $(x,y)\notin S$ with $x<d_1$, $y\le d_2-2$, the vertices $(x,y+1),(x+1,y+1),(x+1,y+2)$ form a triangle; either $(x+1,y+1)\notin S$, or both others are outside $S$. So $x$ can be increased by one using at most two steps in $y$.
+\emph{Finishing:} once at $(x,y)\notin S$ with $x\in\{d_1-1,d_1\}$, $y\le d_2-1$, each layer $s<d_2$ contains a vertex of the edge $(d_1-1,s)(d_1,s)$ outside $S$, adjacent to both vertices of the previous such edge, and we reach $(d_1,d_2)$.
+For $d_1\le 2$ we finish from $(1,1)$. For $d_1=3$: if $d_2=3$ use $(1,1),(2,2)$, both in the forbidden neighbourhoods; if $d_2\ge 4$ one triangle step from $(1,1)$ reaches $x=2$ at $y\le 3\le d_2-1$. For $d_1\ge 4$ and $d_2\ge 2d_1-3$, $d_1-3$ triangle steps from $(1,1)$ reach $x=d_1-2$ at some $y^*\le 2d_1-5\le d_2-2$; then either step to $(d_1-1,d_2-1)$ (if $y^*=d_2-2$) or make one more triangle step and finish.
+
+(b) Necessity is (a). Conversely let $4\le d_1\le d_2\le 2d_1-4$, $s=d_2-d_1$, and $S=\{(2+k,2+2k):0\le k\le s\}$. Its points differ by at least $2$ in $y$, so $S$ is independent; $y\ge 2$ and $d_1-(2+k)\ge 2d_1-d_2-2\ge 2$ keep it away from both corners. By induction on $k$, every $S$-avoiding shortest path from $(0,0)$ has $x\le 1+k$ at height $2+2k$. At $k=s$ the remaining $d_2-(2s+2)=d_1-s-2$ steps reach at most $x=d_1-1$. (Script check: all $d_1\le 9$, $d_2\le 15$.)
+
+(c) Fix a sequence $x_0=u_1,\dots,x_{d_2}=u_2$ in $G$ with $d_G(x_s,x_{s+1})\le 1$ (possible as $d_1\le d_2$). Let $S$ be an independent strong critical set and $S_H=\{w\in I_s[v_1,v_2]: 2\le s\le d_2-2,\ (x_s,w)\in S\}$. Adjacent $w\in I_s$, $w'\in I_{s'}$ have $|s-s'|\le 1$, so $(x_s,w),(x_{s'},w')$ are adjacent and not both in $S$; thus $S_H$ is independent, and it avoids $N[v_1]\cup N[v_2]$. For every shortest path $(y_s)$ in $H$, the path $((x_s,y_s))$ is shortest in $G\strongprod H$ and meets $S$, say at $s$, so $y_s\in S_H$. For the consequence apply (c) to the factor carrying the larger distance.
+\end{proof}
+
+\begin{theorem}\label{thm:p3_diam4}
+Let $\diam(G)\le\diam(H)$.
+\begin{enumerate}
+  \item[(a)] If $\diam(G)\le 3$, every independent set of $G\strongprod H$ is an MV set.
+  \item[(b)] If $\diam(G)=4$, every independent set of $G\strongprod H$ is an MV set iff every independent set of $G$ is an MV set, or $H[I_2[v,v']]$ has an edge whenever $d_H(v,v')=4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) is Theorem~\ref{thm:p3_thresh}(a). For (b), by Theorem~\ref{thm:p3_thresh}(a) only pairs with $d_G=d_H=4$ can be blockable. For such a pair the product is at distance $4$ and $I_2$ in the product equals $I_2[u_1,u_2]\times I_2[v_1,v_2]$, which is independent in $G\strongprod H$ iff both factors are independent. By~\cite[Corollary~5.2]{TianBujtasKlavzar2026} (whose proof applies to any pair at distance $4$) the claim follows.
+\end{proof}
+
+When both factors have diameter at most $5$, so does the product, and Theorem~\ref{thm:diam5} gives a polynomial test, but no factorwise rule.
+
+\begin{theorem}\label{thm:p3_hard}
+\leavevmode
+\begin{enumerate}
+  \item[(a)] Let $F$ be the graph on $\{0,1,2_a,2_b,3_a,3_b,4,5\}$ with edges $01$, $12_a$, $12_b$, $2_a2_b$, $2_a3_a$, $2_b3_b$, $3_a3_b$, $3_a4$, $3_b4$, $45$ (a diameter-$5$ graph of the kind shown in Figure~3 of~\cite{TianBujtasKlavzar2026}). Then $F$ and $F\strongprod P_6$ have independent sets that are not MV sets, but every independent set of $F\strongprod F$ is an MV set.
+  \item[(b)] It is co-NP-complete to decide, for a graph $G$ of diameter $6$, whether every independent set of $G\strongprod P_7$ is an MV set.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) In $F$, $\{0,5\}$ is blocked by $\{2_a,3_b\}$, and in $F\strongprod P_6$ the pair $\{(0,0),(5,5)\}$ by $\{(2_a,2),(3_b,3)\}$. In $F\strongprod F$, by Theorem~\ref{thm:p3_thresh}(a) only $(4,4)$- and $(5,5)$-pairs need checking. Every distance-$4$ pair of $F$ has $I_2\in\{\{2_a,2_b\},\{3_a,3_b\}\}$, an edge, so $(4,4)$-pairs are fine. The $(5,5)$-pairs are $\{(0,0),(5,5)\}$ and $\{(0,5),(5,0)\}$; for the first, the middle layers $\{2_a,2_b\}^2$ and $\{3_a,3_b\}^2$ are cliques $K_4$, so $S$ has at most one vertex in each, while the four paths through $(2_\alpha,2_\beta)(3_\alpha,3_\beta)$ are internally disjoint; the second is symmetric.
+
+(b) Membership in co-NP is as before. Given $F$, take $G=H_6(F)$ ($t=1$). If $F$ is satisfiable and $S'\subseteq L_2\cup L_3\cup L_4$ is the set of Claim~\ref{cl:uv}, then $\{(w,s):w\in S'\cap L_s\}$ blocks $\{(u,0),(v,6)\}$. Conversely let $F$ be unsatisfiable and consider a pair with $d_1=d_G(x,y)$ and $d_2=d_{P_7}(a,b)$. If $d_1\ge d_2$, blockability would by Theorem~\ref{thm:p3_thresh}(c) give a blockable pair of $G$, contradicting Claims~\ref{cl:uv}--\ref{cl:rest}. If $d_1<d_2\le 6$, Theorem~\ref{thm:p3_thresh}(a) leaves only $d_1=5$, $d_2=6$. The pairs at distance~$5$ in $G$ are $\{u,v_{5\cdot}\}$ and $\{t_{1\cdot},v\}$. For $\{(u,0),(v_{5a},6)\}$ use the path $(u,0),(t_{1a},1),(g_{2\alpha},2),(g_{3\beta},3),(g_{3\gamma},4),(g_4,5),(v_{5a},6)$: the vertices $(t_{1a},1)$ and $(g_4,5)$ are forbidden for $S$; $\{(g_{2\cdot},2),(g_{3\cdot},3)\}$ and $\{(g_{3\cdot},3),(g_{3\cdot},4)\}$ are cliques, so at most one vertex of each lies in $S$ and suitable $\alpha,\beta,\gamma$ exist. The pair $\{(t_{1a},0),(v,6)\}$ is symmetric via the $h$-gadget.
+\end{proof}
+
+\section{Computations}\label{sec:computations}
+
+Two independent sets of scripts accompany the paper.
+\texttt{verify\_independent\_mv\_open\_problems.py} (stdlib only) checks Theorem~\ref{thm:outer} on random graphs, Theorem~\ref{thm:diam5} against brute force, the reduction for $d=6,7$, the icosahedron and the Conway--Smith graph, and Theorem~\ref{thm:p3_thresh}(b).
+The scripts in \texttt{independent\_check/} use a SAT solver and decide blockability exactly by a reachability encoding:
+Theorem~\ref{thm:outer} agrees with brute force on all $294{,}101$ labelled connected graphs tested (all with $n\le 6$, a sample with $n=7$);
+for $H_d(F)$ with $14$ formulas ($2$ unsatisfiable) and $d\in\{6,7,8,9\}$, and with $10$ further unsatisfiable formulas and $d\in\{6,8\}$, every pair of vertices behaves as Claims~\ref{cl:uv} and~\ref{cl:rest} state;
+$H_6(F)\strongprod P_7$ ($770$--$1008$ vertices) behaves as Theorem~\ref{thm:p3_hard}(b) states for five formulas;
+Theorem~\ref{thm:p3_thresh}(a),(c) hold for all pairs of $250$ random products;
+\texttt{links.py}, \texttt{dstar\_sat.py} and \texttt{locally\_petersen.py} support Section~\ref{sec:p2}.
+The SAT search of \texttt{dstar\_sat.py} also covers orders $13$, $14$ and $15$ (cases $\delta=5$ and $\delta=6$ with the link fixed by Theorem~\ref{thm:p2}(a), and $\delta=7$ with a vertex of minimum degree fixed); all are unsatisfiable, which gives Proposition~\ref{prop:small}.
+
+\section{Open questions}
+
+\begin{enumerate}
+  \item Is $\Dstar$ infinite? What is the second smallest member (it has between $16$ and $63$ vertices)? Theorem~\ref{thm:moore} only produces finitely many graphs, since there are finitely many Moore graphs of diameter~$2$; a locally Hoffman--Singleton graph with $c_2=2$ would be a new member.
+  \item Problem~\ref{prob:3} remains open when both factors have diameter at least~$5$. Theorem~\ref{thm:p3_hard} shows that no condition on the factors separately can work, and that the general question is computationally hard.
+\end{enumerate}
+
+\section*{Acknowledgements}
+AI tools were used to help explore the arguments, draft the manuscript and write the verification scripts. The author checked every step of the proofs and every computation, and takes full responsibility for the content.
+
+{\raggedright
+\begin{thebibliography}{9}
+\bibitem{BCN}
+A.~E.~Brouwer, A.~M.~Cohen, A.~Neumaier,
+\emph{Distance-Regular Graphs}, Springer, Berlin, 1989.
+
+\bibitem{Cicerone2023Variety}
+S.~Cicerone, G.~Di Stefano, L.~Dro\v{z}\dj ek, J.~Hed\v{z}et, S.~Klav\v{z}ar, I.~G.~Yero,
+Variety of mutual-visibility problems in graphs,
+\emph{Theoret.\ Comput.\ Sci.} \textbf{974} (2023) 114096.
+
+\bibitem{DiStefano2022}
+G.~Di Stefano,
+Mutual visibility in graphs,
+\emph{Appl.\ Math.\ Comput.} \textbf{419} (2022) 126850.
+
+\bibitem{ErdosHoworka1980}
+P.~Erd\H{o}s, E.~Howorka,
+An extremal problem in graph theory,
+\emph{Ars Combin.} \textbf{9} (1980) 249--251.
+
+\bibitem{Hall1980}
+J.~I.~Hall,
+Locally Petersen graphs,
+\emph{J.\ Graph Theory} \textbf{4} (1980) 173--187.
+
+\bibitem{TianBujtasKlavzar2026}
+J.~Tian, Cs.~Bujt\'as, S.~Klav\v{z}ar,
+Independent mutual-visibility sets and distance edge-critical graphs,
+arXiv:2602.23403 [math.CO] (2026).
+\end{thebibliography}
+}
+
+\end{document}

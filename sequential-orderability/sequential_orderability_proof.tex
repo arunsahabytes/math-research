@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={A Constructive Proof of the Sequential Orderability Conjecture for Proper Edge Colourings},
+  pdfauthor={Arun Saha}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{\textbf{A Constructive Proof of the Sequential Orderability Conjecture for Proper Edge Colourings}}
+\author{Arun Saha\\ \small Independent researcher\\ \small \texttt{arunsaha.work@gmail.com} \quad ORCID: \href{https://orcid.org/0009-0005-2346-4371}{0009-0005-2346-4371}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given a graph $G$ with a proper edge colouring $w \colon E(G) \to \mathcal{C}$ and a total order $\prec$ on $E(G)$, each vertex $v \in V(G)$ receives the sequence $f_\prec(v) = (w(e_1), \dots, w(e_{d(v)}))$ of colours on its incident edges listed in $\prec$-increasing order. The colouring $w$ is \emph{sequentially orderable} if some total order $\prec$ on $E(G)$ makes $f_\prec$ a proper vertex colouring of $G$. Gorzkowska and Kwa\'sny (arXiv:2609.11832, 2026) proved that every proper edge colouring of a connected non-regular graph, a connected graph of class two, a connected graph with a cut-vertex, or a connected $d$-regular graph with $d \ge 6$ is sequentially orderable, leaving open proper $d$-edge-colourings of $2$-connected $d$-regular graphs for $d \in \{3, 4, 5\}$ and conjecturing that every proper edge colouring of a connected graph other than $K_2$ or an even cycle is sequentially orderable.
+
+We prove this conjecture in full. Our proof is completely deterministic and elementary, applies uniformly to all $2$-connected $d$-regular graphs with $d \ge 3$ (thereby also replacing the probabilistic Local Lemma argument for $d \ge 6$), and yields a polynomial-time algorithm to construct the required edge order. For $d \ge 4$ it combines the spanning-tree post-order insertion of Gorzkowska and Kwa\'sny with a free prefix block at a single vertex; for $d = 3$ it adds a short structural lemma showing that every $2$-connected cubic graph contains a non-separating $3$-vertex path.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G = (V(G), E(G))$ be a finite simple graph, let $w \colon E(G) \to \mathcal{C}$ be a proper edge colouring, and let $\prec$ be a total order on $E(G)$. For each vertex $v \in V(G)$, the \emph{induced sequence} at $v$ is
+\[
+f_\prec(v) = \bigl(w(e_1), w(e_2), \dots, w(e_{d(v)})\bigr),
+\]
+where $e_1 \prec e_2 \prec \dots \prec e_{d(v)}$ are the edges incident with $v$. Following Gorzkowska and Kwa\'sny~\cite{GK2026}, we say that $w$ is \emph{sequentially orderable} if there exists a total order $\prec$ on $E(G)$ such that $f_\prec(u) \neq f_\prec(v)$ for every edge $uv \in E(G)$. This problem reverses the roles of weights and edge orders in the sequence variant of the $1$-$2$-$3$ Conjecture~\cite{KLT2004,Keusch2024} introduced by Seamone and Stevens~\cite{SS2013}.
+
+Clearly, no edge colouring of $K_2$ is sequentially orderable (both endpoints receive the same length-$1$ sequence), and no proper $2$-edge-colouring of an even cycle is sequentially orderable (the two endpoints of the $\prec$-minimum edge both begin with its colour and end with the other colour). Gorzkowska and Kwa\'sny~\cite{GK2026} established that a proper edge colouring of a connected graph is sequentially orderable whenever two adjacent vertices have distinct sets of incident colours (Theorem~5), whenever the graph has a cut-vertex (Lemma~4), or whenever the graph is $d$-regular with $d \ge 6$ (Theorem~9, via the Lov\'asz Local Lemma). This left open only proper $d$-edge-colourings of $2$-connected $d$-regular graphs for $d \in \{3, 4, 5\}$, and motivated their main conjecture~\cite[Conjecture~10]{GK2026}:
+
+\begin{quote}
+\textbf{Conjecture 10 (\cite{GK2026}).} \emph{Let $G$ be a connected graph other than $K_2$ or an even cycle. Then every proper edge colouring of $G$ is sequentially orderable.}
+\end{quote}
+
+In this note we prove Conjecture~10 in full by establishing the following theorem for all $d \ge 3$ directly and deterministically.
+
+\begin{theorem}\label{thm:main}
+Let $d \ge 3$, let $G$ be a $2$-connected $d$-regular graph, and let $w \colon E(G) \to \{1, \dots, d\}$ be a proper $d$-edge-colouring of $G$. Then $w$ is sequentially orderable.
+\end{theorem}
+
+Combining Theorem~\ref{thm:main} with Lemma~4 and Theorem~5 of~\cite{GK2026} immediately settles Conjecture~10.
+
+\begin{corollary}\label{cor:conj10}
+Every proper edge colouring of a connected graph other than $K_2$ or an even cycle is sequentially orderable. More generally, a proper edge colouring of a finite simple graph $G$ is sequentially orderable if and only if no connected component of $G$ is $K_2$ or an even cycle properly $2$-edge-coloured by $w$.
+\end{corollary}
+
+\section{A Non-Separating Cherry Lemma for Cubic Graphs}
+
+For $d = 3$, our construction requires a vertex $v$ together with two of its neighbours whose removal leaves the remaining graph connected. For any $X, Y \subseteq V(G)$, we write $e_G(X, Y)$ for the number of edges of $G$ with one endpoint in $X$ and the other in $Y$.
+
+\begin{lemma}\label{lem:cherry}
+Every $2$-connected cubic graph $G$ contains a vertex $v$ with two distinct neighbours $u_2, u_3 \in N_G(v)$ such that $G - \{v, u_2, u_3\}$ is connected.
+\end{lemma}
+
+\begin{proof}
+Since $G$ is $2$-connected and cubic, we have $|V(G)| \ge 4$ and $G$ is $2$-edge-connected. Observe first that for any vertex $v \in V(G)$ and any two distinct neighbours $u_2, u_3 \in N_G(v)$, the set $S = \{v, u_2, u_3\}$ induces at least two edges ($vu_2$ and $vu_3$), so the number of edges leaving $S$ satisfies
+\begin{equation}\label{eq:cutbound}
+e_G\bigl(S, V(G) \setminus S\bigr) = 3|S| - 2|E(G[S])| \le 9 - 4 = 5.
+\end{equation}
+
+\medskip
+\noindent\textbf{Case 1: $G$ is $3$-edge-connected.}
+Pick any vertex $v \in V(G)$ and any two neighbours $u_2, u_3 \in N_G(v)$, and set $S = \{v, u_2, u_3\}$. Since $|V(G)| \ge 4$, $V(G) \setminus S \neq \emptyset$. If $G - S$ had at least two connected components $D_1$ and $D_2$, then every edge leaving $D_1$ or $D_2$ in $G$ would have its other endpoint in $S$. By $3$-edge-connectivity, $e_G(D_1, S) \ge 3$ and $e_G(D_2, S) \ge 3$, whence
+\[
+e_G\bigl(S, V(G) \setminus S\bigr) \ge e_G(D_1, S) + e_G(D_2, S) \ge 6,
+\]
+contradicting~\eqref{eq:cutbound}. Thus $G - S$ is connected.
+
+\medskip
+\noindent\textbf{Case 2: $G$ has a $2$-edge-cut.}
+If $\{e, f\}$ is a $2$-edge-cut of $G$, then each component of $G - \{e, f\}$ has at least two vertices (every single vertex has degree $3 > 2$). Therefore we may choose a subset $C \subsetneq V(G)$ of minimum cardinality subject to $|C| \ge 2$ and $e_G(C, V(G) \setminus C) = 2$. Let the two edges between $C$ and $V(G) \setminus C$ be $x_1 x_2$ and $y_1 y_2$, with $x_1, y_1 \in C$ and $x_2, y_2 \in V(G) \setminus C$.
+
+We record three elementary properties of $C$:
+\begin{enumerate}
+\item $x_1 \neq y_1$: otherwise, since $|C| \ge 2$ and $V(G) \setminus C \neq \emptyset$, removing $x_1$ would disconnect $C \setminus \{x_1\}$ from $V(G) \setminus C$, contradicting that $G$ is $2$-connected.
+\item $G - C$ is connected: if $G - C$ had at least two components, then since $G$ is connected and $e_G(C, V(G) \setminus C) = 2$, each component of $G - C$ would send exactly one edge to $C$, yielding a cut-edge and contradicting $2$-edge-connectivity.
+\item $|C| \ge 3$: if $C = \{x_1, y_1\}$, then $x_1$ would have at most one neighbour in $C$ and one neighbour outside $C$, contradicting $d_G(x_1) = 3$.
+\end{enumerate}
+
+By item~(3), we may pick a vertex $v \in C \setminus \{x_1, y_1\}$. Since all edges leaving $C$ are incident with $x_1$ or $y_1$, all three neighbours of $v$ lie in $C$. Because $|N_G(v)| = 3$ and $|\{x_1, y_1\}| = 2$, we can choose two distinct neighbours $u_2, u_3 \in N_G(v)$ such that $\{x_1, y_1\} \not\subseteq \{u_2, u_3\}$. Set $S = \{v, u_2, u_3\} \subseteq C$.
+
+We claim that $G - S$ is connected. Suppose for contradiction that $G - S$ is disconnected. Because $G - C$ is connected by item~(2) and disjoint from $S$, the set $V(G) \setminus C$ is contained in a single connected component $D_0$ of $G - S$. Moreover, since $v \notin \{x_1, y_1\}$ and $\{x_1, y_1\} \not\subseteq \{u_2, u_3\}$, at least one vertex $z \in \{x_1, y_1\}$ lies in $C \setminus S$. The cut-edge incident with $z$ joins $z$ to $V(G) \setminus C \subseteq D_0$, so $z \in D_0 \cap C$. Consequently, the complement $C' := V(G) \setminus D_0$ is a proper subset of $C$.
+
+Let $D \neq D_0$ be another connected component of $G - S$. Then $D \subseteq C' \subsetneq C$ and $S \cup D \subseteq C'$, so $|C'| \ge 4$. Now:
+\begin{itemize}
+\item Every edge leaving $D$ in $G$ goes to $S$. If $|D| = 1$, then $e_G(D, S) = 3$. If $|D| \ge 2$, then since $D \subsetneq C$, the minimality of $C$ together with $2$-edge-connectivity of $G$ gives $e_G(D, S) = e_G(D, V(G) \setminus D) \ge 3$.
+\item Every edge leaving $D_0$ in $G$ goes to $S$, so $e_G(D_0, S) = e_G(C', V(G) \setminus C')$. Since $2 \le |C'| < |C|$, the minimality of $C$ and $2$-edge-connectivity of $G$ give $e_G(D_0, S) \ge 3$.
+\end{itemize}
+Therefore $e_G(S, V(G) \setminus S) \ge e_G(D, S) + e_G(D_0, S) \ge 6$, contradicting~\eqref{eq:cutbound}. Hence $G - S$ is connected.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:conj10}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $G$ be a $2$-connected $d$-regular graph ($d \ge 3$) with a proper $d$-edge-colouring $w \colon E(G) \to \{1, \dots, d\}$. We choose a hub vertex $v \in V(G)$ with neighbours $u_1, u_2, \dots, u_d$ and incident edges $e_i = v u_i$ ($1 \le i \le d$) as follows:
+\begin{itemize}
+\item If $d \ge 4$, choose $v \in V(G)$ arbitrarily and label its neighbours $u_1, u_2, \dots, u_d$ arbitrarily. Set $L = \emptyset$.
+\item If $d = 3$, apply Lemma~\ref{lem:cherry} to obtain a vertex $v$ with two neighbours $u_2, u_3$ such that $G - \{v, u_2, u_3\}$ is connected, and let $u_1$ be the third neighbour of $v$. Set $L = \{u_2, u_3\}$.
+\end{itemize}
+Let $H = G - v$, let $E' = \{e_2, e_3, \dots, e_d\}$, and write $c_i = w(e_i)$ for $1 \le i \le d$ (which are pairwise distinct because $w$ is proper).
+
+In both cases, the graph $G_0 := G - (\{v\} \cup L)$ is connected and contains $u_1$ (for $d \ge 4$ this is $H = G - v$, which is connected because $G$ is $2$-connected; for $d = 3$ it holds by Lemma~\ref{lem:cherry}, and $u_1 \notin \{v, u_2, u_3\}$ since $G$ is simple). Choose a spanning tree $T_0$ of $G_0$ rooted at $u_1$, and list $V(G_0) \setminus \{u_1\}$ as $v_1, v_2, \dots, v_q$ in post-order so that every $v_k$ precedes its parent in $T_0$.
+
+We first construct a total order $\prec_H$ on $E(H)$ with the convention that in our final total order $\prec$ on $E(G)$, \emph{every edge of $E'$ will precede every edge of $E(H)$}. Notice the key invariance property of this convention: because $G$ is simple, each vertex $u_i$ ($2 \le i \le d$) is incident with exactly one edge of $E'$ (namely $e_i$), while every vertex in $V(H) \setminus \{u_2, \dots, u_d\}$ is incident with no edge of $E'$. Hence, once all edges of $E(H)$ incident with a vertex $x \in V(H) \setminus \{u_1\}$ are ordered in $\prec_H$, the full sequence $f_\prec(x)$ is completely determined (beginning with $c_i$ if $x = u_i$ for some $i \ge 2$) and does not depend on the internal relative order of $E'$ or on the eventual placement of $e_1$.
+
+\medskip
+\noindent\textbf{Step 1 (Initialisation for $d = 3$).}
+If $d \ge 4$, start with an empty partial order on $E(H)$ and set the set of processed vertices $P = \emptyset$.
+
+If $d = 3$, we first order the edges of $H$ incident with $u_2$ and $u_3$:
+\begin{itemize}
+\item If $u_2 u_3 \in E(G)$, then $w(u_2 u_3) = c_1$ because $w$ is a proper $3$-edge-colouring and $e_2 = v u_2$, $e_3 = v u_3$ have colours $c_2, c_3$. Let $h_2$ (of colour $c_3$) and $h_3$ (of colour $c_2$) be the remaining edges of $H$ incident with $u_2$ and $u_3$, respectively; they are distinct since $c_2 \neq c_3$. Initialise $\prec_H$ with $u_2 u_3 \prec_H h_2 \prec_H h_3$.
+\item If $u_2 u_3 \notin E(G)$, then the two edges $h_2^{(1)}, h_2^{(3)}$ of $H$ incident with $u_2$ (of colours $c_1, c_3$) and the two edges $h_3^{(1)}, h_3^{(2)}$ of $H$ incident with $u_3$ (of colours $c_1, c_2$) are pairwise distinct. Initialise $\prec_H$ with $h_2^{(1)} \prec_H h_2^{(3)} \prec_H h_3^{(1)} \prec_H h_3^{(2)}$.
+\end{itemize}
+In both subcases, all edges of $G$ incident with $u_2$ or $u_3$ are now ordered (with $e_2, e_3$ preceding $E(H)$), yielding the permanently fixed sequences
+\begin{equation}\label{eq:u2u3}
+f(u_2) = (c_2, c_1, c_3) \qquad\text{and}\qquad f(u_3) = (c_3, c_1, c_2).
+\end{equation}
+In particular, $f(u_2) \neq f(u_3)$ (since $c_2 \neq c_3$), so if $u_2 u_3 \in E(G)$ it is already distinguished. Set $P = \{u_2, u_3\}$.
+
+\medskip
+\noindent\textbf{Step 2 (Post-order insertion on $V(G_0) \setminus \{u_1\}$).}
+This step is the greedy insertion of~\cite[Lemma~1]{GK2026}, run on $G_0$ with root $u_1$; the differences are that the edges of $E'$ form a fixed prefix and that, for $d = 3$, the vertices $u_2, u_3$ are already processed. Process $v_1, v_2, \dots, v_q$ in order. When processing $x = v_k$, let $p(x) \in V(G_0)$ be the parent of $x$ in $T_0$. Since $x, p(x) \notin \{v\} \cup L$ and $p(x)$ has not yet been processed, the edge $x p(x) \in E(H)$ is still unordered. Let $r = d_H(x)$ (so $r = d - 1$ if $x \in \{u_2, \dots, u_d\}$, which occurs only when $d \ge 4$, and $r = d$ otherwise). Insert all but one of the currently unordered edges of $H$ incident with $x$ arbitrarily into $\prec_H$, leaving one unordered edge $e^*$ incident with $x$.
+
+There are exactly $r$ insertion positions for $e^*$ relative to the other $r - 1$ edges of $H$ incident with $x$. Because $w$ is proper, these $r$ positions produce $r$ pairwise distinct sequences for $x$ (when $x = u_i$ with $i \ge 2$, the fixed first entry $c_i$ is followed by $r = d - 1$ distinct suffixes). On the other hand, since $p(x) \in N_H(x) \setminus P$, at most $r - 1$ neighbours of $x$ in $H$ belong to $P$. Therefore we may insert $e^*$ into $\prec_H$ so that $f(x) \neq f(y)$ for every $y \in N_H(x) \cap P$, and add $x$ to $P$. Because all edges of $G$ incident with $x$ are now ordered, subsequent insertions leave $f(x)$ unchanged.
+
+After $v_1, \dots, v_q$ have been processed, every edge of $E(H)$ has been inserted into $\prec_H$ (each edge of $H$ either meets $L$ or has at least one endpoint in $V(G_0) \setminus \{u_1\}$), and every edge $xy \in E(H - u_1)$ satisfies $f(x) \neq f(y)$.
+
+\medskip
+\noindent\textbf{Step 3 (Inserting $e_1 = v u_1$).}
+Let $g_1 \prec_H g_2 \prec_H \dots \prec_H g_{d-1}$ be the $d - 1$ edges of $H$ incident with $u_1$. Consider the $d$ slots for inserting $e_1$ relative to $g_1, \dots, g_{d-1}$:
+\begin{itemize}
+\item Slot $0$: before $g_1$ (hence before all of $E(H)$, to be placed inside the prefix block $E' \cup \{e_1\}$);
+\item Slot $j$ ($1 \le j \le d - 2$): between $g_j$ and $g_{j+1}$ in $\prec_H$;
+\item Slot $d - 1$: after $g_{d-1}$ in $\prec_H$.
+\end{itemize}
+Because $w$ is proper, these $d$ slots yield $d$ pairwise distinct sequences for $u_1$, while $u_1$ has only $d - 1$ neighbours in $H$. Pick a slot $j^* \in \{0, 1, \dots, d - 1\}$ such that the resulting sequence $f(u_1)$ differs from $f(y)$ for every $y \in N_H(u_1)$. Note that placing $e_1$ does not alter $f(x)$ for any $x \in V(H) \setminus \{u_1\}$.
+
+\medskip
+\noindent\textbf{Step 4 (Ordering the prefix block at $v$).}
+We now complete $\prec_H$ to a total order $\prec$ on $E(G)$ by ordering $E'$ (and $e_1$ if $j^* = 0$) before all of $E(H)$:
+
+\begin{itemize}
+\item \textbf{Subcase 4a: $j^* = 0$.} Place all $d$ edges of $E' \cup \{e_1\} = \{e_1, \dots, e_d\}$ before $E(H)$ in any of their $d!$ relative orders. Every such order keeps $e_1$ before $g_1$ (preserving $f(u_1)$) and keeps each $e_i$ ($i \ge 2$) before $E(H)$ (preserving $f(u_i)$). Since $w$ is proper, the $d!$ relative orders produce $d!$ pairwise distinct sequences $f_\prec(v)$. Because $d! > d = |N_G(v)|$ for every $d \ge 3$, at least one order satisfies $f_\prec(v) \neq f_\prec(u_i)$ for all $1 \le i \le d$.
+
+\item \textbf{Subcase 4b: $j^* \ge 1$.} Fix $e_1$ in slot $j^*$ within $\prec_H$, so that $e_1$ follows all of $E'$. Then $f_\prec(u_1), \dots, f_\prec(u_d)$ are all fixed independently of the internal order of $E'$. The $(d - 1)!$ relative orders of $E' = \{e_2, \dots, e_d\}$ before $E(H)$ yield $(d - 1)!$ pairwise distinct sequences for $v$, each ending with $c_1$.
+  \begin{itemize}
+  \item If $d \ge 4$, then $(d - 1)! \ge 6 > d = |N_G(v)|$, so at least one relative order of $E'$ gives $f_\prec(v) \neq f_\prec(u_i)$ for all $1 \le i \le d$.
+  \item If $d = 3$, the two relative orders of $E' = \{e_2, e_3\}$ give the two candidate sequences
+  \[
+  s_1 = (c_2, c_3, c_1) \qquad\text{and}\qquad s_2 = (c_3, c_2, c_1).
+  \]
+  By~\eqref{eq:u2u3}, neither $f_\prec(u_2) = (c_2, c_1, c_3)$ nor $f_\prec(u_3) = (c_3, c_1, c_2)$ belongs to $\{s_1, s_2\}$. Since $f_\prec(u_1)$ can equal at most one of $s_1, s_2$, at least one of the two orders of $E'$ ensures $f_\prec(v) \notin \{f_\prec(u_1), f_\prec(u_2), f_\prec(u_3)\}$.
+  \end{itemize}
+\end{itemize}
+
+In all cases, every edge of $G$ has endpoints with distinct sequences under $\prec$. Hence $w$ is sequentially orderable.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:conj10}]
+Let $G$ be a connected graph with a proper edge colouring $w$. If $|V(G)| = 1$ the statement is vacuous, so assume $|V(G)| \ge 2$. If $G$ has a cut-vertex, then $w$ is sequentially orderable by~\cite[Lemma~4]{GK2026}. If two adjacent vertices of $G$ have distinct sets of incident colours, then $w$ is sequentially orderable by~\cite[Theorem~5]{GK2026}. Otherwise, $G$ is $2$-connected, $d$-regular for some $d \ge 1$, and $w$ uses the same set of $d$ colours at every vertex, so $w$ is a proper $d$-edge-colouring. Since $d = 1$ gives $G = K_2$ and $d = 2$ gives a properly $2$-edge-coloured even cycle, every other connected graph satisfies $d \ge 3$ and is sequentially orderable by Theorem~\ref{thm:main}. For a disconnected graph, concatenate sequentially valid edge orders on its connected components.
+\end{proof}
+
+\noindent\textbf{Remark (Algorithmic complexity).}
+Both Lemma~\ref{lem:cherry} (testing cherries for connectivity) and the spanning-tree insertion in Theorem~\ref{thm:main} are completely constructive and run in polynomial time in $|V(G)|$ for every fixed $d \ge 3$ (note that in Step~4 we need only test at most $d + 1$ permutations of $E'$ or $E' \cup \{e_1\}$, rather than all $(d-1)!$ or $d!$, to find one avoiding the $d$ neighbour sequences). We also implemented the full construction in Python and verified it on classic $2$-connected regular graphs ($K_4$, $K_{3,3}$, $3$-prism, $Q_3$, $Q_4$, truncated $K_4$, $k$-diamond rings for $2 \le k \le 6$, $K_{4,4}$, $K_6$, $K_{5,5}$, $K_8$) as well as over $2{,}000$ randomly generated $2$-connected $d$-regular graphs ($d \in \{3, 4, 5, 6\}$) with proper $d$-edge-colourings, with zero failures. A second, independent implementation (\texttt{verify\_sequential\_orderability.py}) checks every produced edge order directly on $1{,}200$ random $2$-connected $d$-regular graphs ($d \in \{3,4,5,6\}$, built as unions of $d$ disjoint perfect matchings), on random $2$-connected cubic graphs with $2$-edge-cuts (rings of cubic pieces) with arbitrary proper $3$-edge-colourings, and on classic cubic graphs under all colour permutations; it also confirms Lemma~\ref{lem:cherry} by exhaustive search on each tested cubic graph.
+
+\section*{Acknowledgements}
+AI assistants were used while developing and checking this argument. Every statement was checked by the author, and the computations were run independently.
+
+\begin{thebibliography}{9}
+
+\bibitem{GK2026}
+A.~Gorzkowska and J.~Kwa\'sny,
+\emph{Distinguishing adjacent vertices by ordering edges},
+arXiv:2609.11832v1 [math.CO], 10 September 2026.
+
+\bibitem{KLT2004}
+M.~Karo\'nski, T.~{\L}uczak, and A.~Thomason,
+\emph{Edge weights and vertex colours},
+J.~Combin. Theory Ser.~B \textbf{91}(1) (2004), 151--157.
+
+\bibitem{Keusch2024}
+R.~Keusch,
+\emph{A solution to the $1$-$2$-$3$ conjecture},
+J.~Combin. Theory Ser.~B \textbf{166} (2024), 183--202.
+
+\bibitem{SS2013}
+B.~Seamone and B.~Stevens,
+\emph{Sequence variations of the $1$-$2$-$3$ conjecture and irregularity strength},
+Discrete Math. Theor. Comput. Sci. \textbf{15}(1) (2013), 15--28.
+
+\end{thebibliography}
+
+\end{document}

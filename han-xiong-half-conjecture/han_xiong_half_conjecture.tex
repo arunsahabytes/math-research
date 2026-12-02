@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Proof of the Han-Xiong 1/2-Conjecture for Fractional Gaussian Binomial Coefficients},
+  pdfauthor={Arun Saha}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\qbinom}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{q}}
+\newcommand{\TrZ}{\operatorname{Tr}_{\mathbb{Z}}}
+\newcommand{\Tcal}{\mathcal{T}}
+
+\title{\textbf{Proof of the Han--Xiong $\frac{1}{2}$-Conjecture for Fractional Gaussian Binomial Coefficients}}
+\author{Arun Saha\\ \small Independent researcher\\ \small \texttt{arunsaha.work@gmail.com} \quad ORCID: \href{https://orcid.org/0009-0005-2346-4371}{0009-0005-2346-4371}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Han and Xiong (\texttt{arXiv:2606.01919v2}, 2026) extended the Gaussian binomial coefficient $\qbinom{r+k}{k} = (q^{r+1};q)_k / (q;q)_k$ to positive rational $r$ and conjectured (the $\frac{1}{2}$-Conjecture) that its integer trace $\Tcal_{r,k}(q) := \TrZ\bigl(\qbinom{r+k}{k}\bigr) \in \mathbb{Z}[[q]]$ is coefficientwise maximized at $r = 1/2$ for every integer $k \ge 1$.
+Ono (\texttt{arXiv:2608.00323v1}, 2026) proved a support-dominance theorem settling the half-line $r \ge 1/2$, reduced the full conjecture to the primitive unit-fraction inequalities $\Tcal_{1/2,k}(q) \succeq_q \Tcal_{1/(2m),k}(q)$ ($m \ge 2$, $k \ge 2m$), and verified them computationally for $k \le 200$.
+In this paper, we prove the uniform primitive inequality for every $m \ge 2$ and every $k \ge 1$, thereby establishing the Han--Xiong $\frac{1}{2}$-Conjecture for all $r \in \mathbb{Q}_{>0}$ and all $k \ge 1$.
+Our proof pairs each negative difference $R_\ell - L_{m\ell}$ with its two adjacent $1/2$-trace summands $L_{m\ell-1}$ and $L_{m\ell+1}$ using half weights, separates the index $d = k - 2m\ell$ into three regimes via a self-contained proof of $q$-binomial monotonicity, eliminates $k$ and $d$ completely in the asymptotic regime $d \ge s + 2$, and settles the resulting $k$-independent series by elementary inductive partition bounds, exact rational Bernstein positivity certificates for $s \ge 350$, and an exact integer check of the finitely many even $s \le 348$.
+\end{abstract}
+
+\section{Introduction}
+
+For a positive rational number $r$ and an integer $k \ge 0$, define the fractional Gaussian binomial coefficient
+\[
+G_{r,k}(q) := \qbinom{r+k}{k} := \frac{(q^{r+1};q)_k}{(q;q)_k}, \qquad (z;q)_k := \prod_{j=0}^{k-1}(1 - zq^j).
+\]
+Expanding $G_{r,k}(q)$ as a Puiseux series in nonnegative rational powers of $q$, Han and Xiong~\cite{HanXiong2026} defined its \emph{integer trace} $\Tcal_{r,k}(q) := \TrZ(G_{r,k}(q)) \in \mathbb{Z}[[q]]$ by discarding all terms with non-integral exponents. For $F, G \in \mathbb{Q}[[q]]$, we write $F \succeq_q G$ if $[q^n](F - G) \ge 0$ for every integer $n \ge 0$. Han and Xiong posed the following conjecture.
+
+\medskip
+\noindent\textbf{Conjecture 1.1 (Han--Xiong $\frac{1}{2}$-Conjecture~\cite[Conjecture 2.2]{HanXiong2026}, \cite[Conjecture 1.1]{Ono2026}).}
+\emph{For every positive rational number $r$ and every integer $k \ge 1$, we have}
+\begin{equation}\label{eq:conj}
+\Tcal_{1/2, k}(q) \;\succeq_q\; \Tcal_{r, k}(q).
+\end{equation}
+\medskip
+
+Han and Xiong~\cite{HanXiong2026} proved~\eqref{eq:conj} for $k \le 3$, for $r \in \mathbb{Z}_{\ge 1}$, and for $r \in \mathbb{Z}_{\ge 0} + \frac{1}{2}$, and verified $r \in \{1/3, 1/4\}$ for $k \le 150$. Subsequently, Ono~\cite{Ono2026} (with formalization by AxiomProver) proved a cross-denominator support-dominance theorem that settles~\eqref{eq:conj} for all $r \ge 1/2$, verified~\eqref{eq:conj} computationally for all $r \in \mathbb{Q}_{>0}$ and $k \le 200$, and proved the following canonical reduction~\cite[Theorem 1.5 and eq.~(31)]{Ono2026}: Conjecture~1.1 holds for all $r \in \mathbb{Q}_{>0}$ and all $k \ge 1$ if and only if, for every integer $m \ge 2$ and every integer $k \ge 2m$,
+\begin{equation}\label{eq:primitive}
+\sum_{j=0}^{\lfloor k/2 \rfloor} \frac{q^{2j(j+1)}}{(q;q)_{2j}(q;q)_{k-2j}}
+\;\succeq_q\;
+\sum_{\ell=0}^{\lfloor k/(2m) \rfloor} \frac{q^{2m^2\ell^2 + (m+1)\ell}}{(q;q)_{2m\ell}(q;q)_{k-2m\ell}}.
+\end{equation}
+More recently, Andrews and El Bachraoui~\cite{AndrewsElBachraoui2026} used adjacent-pair estimates to prove~\eqref{eq:primitive} in the range $k \le 6m + 2$ (and $(m,k)=(2,15)$), leaving the general all-$k$ problem open (in particular for $m = 2$, i.e., $r = 1/4$).
+
+The main result of this paper is a uniform proof of~\eqref{eq:primitive} for all $m \ge 2$ and all $k \ge 1$.
+
+\begin{theorem}\label{thm:main}
+The inequality~\eqref{eq:primitive} holds for every integer $m \ge 2$ and every integer $k \ge 1$. Consequently, the Han--Xiong $\frac{1}{2}$-Conjecture~\eqref{eq:conj} holds for every positive rational number $r$ and every integer $k \ge 1$.
+\end{theorem}
+
+\section{Local Decomposition and \texorpdfstring{$q$}{q}-Binomial Monotonicity}
+
+We begin with a short, self-contained proof of shifted $q$-binomial monotonicity (cf.\ Butler~\cite{Butler1990}).
+
+\begin{lemma}[Shifted $q$-binomial monotonicity]\label{lem:qbinom}
+For all integers $k \ge 0$, $1 \le j \le \lfloor k/2 \rfloor$, and $0 \le a \le k - 2j + 1$,
+\[
+\qbinom{k}{j} \;\succeq_q\; q^a \qbinom{k}{j-1}.
+\]
+In particular ($a = 0$), $\qbinom{k}{j} \succeq_q \qbinom{k}{j-1}$ for all $1 \le j \le \lfloor k/2 \rfloor$.
+\end{lemma}
+
+\begin{proof}
+We induct on $k$. The claim is vacuous for $k \le 1$, and for $k = 2$ ($j = 1$, $a \in \{0, 1\}$) we have $\qbinom{2}{1} - q^a\qbinom{2}{0} = 1 + q - q^a \succeq_q 0$. For $k \ge 3$, fix $1 \le j \le \lfloor k/2 \rfloor$. Note that $\deg\qbinom{k}{j} - \deg\qbinom{k}{j-1} = j(k-j) - (j-1)(k-j+1) = k - 2j + 1$. Because $\qbinom{k}{r}$ is palindromic of degree $r(k-r)$, reversing the coefficients of $\qbinom{k}{j} - q^a \qbinom{k}{j-1}$ yields $\qbinom{k}{j} - q^{(k-2j+1)-a}\qbinom{k}{j-1}$. Thus it suffices to treat $0 \le a \le k - 2j$ (when $k = 2j$, this covers $a = 0$, and reversal gives $a = 1$).
+
+By the $q$-Pascal identity $\qbinom{k}{r} = \qbinom{k-1}{r} + q^{k-r}\qbinom{k-1}{r-1}$,
+\[
+\qbinom{k}{j} - q^a\qbinom{k}{j-1}
+= \left(\qbinom{k-1}{j} - q^a\qbinom{k-1}{j-1}\right)
++ q^{k-j}\left(\qbinom{k-1}{j-1} - q^{a+1}\qbinom{k-1}{j-2}\right),
+\]
+where $\qbinom{k-1}{-1} := 0$. For the second term, if $j = 1$ it is $q^{k-1} \succeq_q 0$; if $j \ge 2$, then $1 \le j - 1 \le \lfloor(k-1)/2\rfloor$ and $0 \le a + 1 \le (k-1) - 2(j-1) + 1$, so it is $\succeq_q 0$ by the induction hypothesis. For the first term, if $k = 2j$ and $a = 0$, then $\qbinom{2j-1}{j} = \qbinom{2j-1}{j-1}$ so the term vanishes; if $k \ge 2j + 1$, then $1 \le j \le \lfloor(k-1)/2\rfloor$ and $0 \le a \le (k-1) - 2j + 1$, so it is $\succeq_q 0$ by the induction hypothesis.
+\end{proof}
+
+Dividing Lemma~\ref{lem:qbinom} (with $a = 0$) by $(q;q)_k$ and using $\qbinom{k}{r} = \qbinom{k}{k-r}$ immediately gives the denominator comparison we need.
+
+\begin{corollary}\label{cor:denom}
+Let $s \ge 4$ be even and $d \ge 0$, with $k = s + d$.
+\begin{enumerate}
+\item[(a)] If $0 \le d \le s - 2$, then $\dfrac{1}{(q;q)_{s-2}(q;q)_{d+2}} \succeq_q \dfrac{1}{(q;q)_s(q;q)_d}$.
+\item[(b)] If $d \ge s + 2$, then $\dfrac{1}{(q;q)_{s+2}(q;q)_{d-2}} \succeq_q \dfrac{1}{(q;q)_s(q;q)_d}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Since $d \le s - 2$, we have $\qbinom{k}{s-2} = \qbinom{k}{d+2}$ and $\qbinom{k}{s} = \qbinom{k}{d}$. If $d = s - 2$, then $d + 2 = s$ so equality holds. If $d = s - 3$, then $d + 2 = k - (d+1)$ so $\qbinom{k}{d+2} = \qbinom{k}{d+1} \succeq_q \qbinom{k}{d}$ by Lemma~\ref{lem:qbinom}. If $d \le s - 4$, then $d + 2 \le \lfloor k/2 \rfloor$ and two applications of Lemma~\ref{lem:qbinom} give $\qbinom{k}{d+2} \succeq_q \qbinom{k}{d+1} \succeq_q \qbinom{k}{d}$. Dividing by $(q;q)_k$ yields (a).
+(b) Since $d \ge s + 2$, we have $s + 2 \le \lfloor k/2 \rfloor$, so two applications of Lemma~\ref{lem:qbinom} give $\qbinom{k}{s+2} \succeq_q \qbinom{k}{s+1} \succeq_q \qbinom{k}{s}$. Dividing by $(q;q)_k$ yields (b).
+\end{proof}
+
+Now fix $m \ge 2$ and $k \ge 2m$. Set
+\begin{align*}
+L_j(q) &:= \frac{q^{2j(j+1)}}{(q;q)_{2j}(q;q)_{k-2j}} \qquad (0 \le j \le \lfloor k/2 \rfloor), \\
+R_\ell(q) &:= \frac{q^{2m^2\ell^2 + (m+1)\ell}}{(q;q)_{2m\ell}(q;q)_{k-2m\ell}} \qquad (0 \le \ell \le \lfloor k/(2m) \rfloor).
+\end{align*}
+Notice $L_0 = R_0$. For each $1 \le \ell \le \lfloor k/(2m) \rfloor$, write
+\[
+s := 2m\ell \ge 4, \qquad d := k - s \ge 0, \qquad G := (3m+1)\ell = \frac{3}{2}s + \ell, \qquad \Delta := (m-1)\ell = \frac{1}{2}s - \ell,
+\]
+so that $G + \Delta = 2s$. Observe that:
+\begin{align*}
+R_\ell(q) - L_{m\ell}(q) &= \frac{q^{2m^2\ell^2 + (m+1)\ell}\bigl(1 - q^{\Delta}\bigr)}{(q;q)_s(q;q)_d}, \\
+L_{m\ell - 1}(q) &= \frac{q^{2m^2\ell^2 - 2m\ell}}{(q;q)_{s-2}(q;q)_{d+2}}, \\
+L_{m\ell + 1}(q) &= \frac{q^{2m^2\ell^2 + 6m\ell + 4}}{(q;q)_{s+2}(q;q)_{d-2}} \qquad (\text{defined whenever } d \ge 2).
+\end{align*}
+Since $m \ge 2$, the indices $m\ell \pm 1$ never lie in $m\mathbb{Z}$. Moreover, $m - 1$ never equals $m\ell' + 1$ for any $\ell' \ge 1$, while for $\ell \ge 2$ the index $m\ell - 1$ can coincide with $m(\ell - 1) + 1$ only when $m = 2$. Assigning weight $w_\ell = 1$ to $L_{m\ell - 1}$ when $\ell = 1$ (in particular, when $s = 4$), weight $w_\ell = \frac{1}{2}$ to $L_{m\ell - 1}$ when $\ell \ge 2$, and weight $\frac{1}{2}$ to $L_{m\ell + 1}$ (when $d \ge s + 2$) uses every $L_j$ ($j \notin m\mathbb{Z}$) with total weight at most $1$. Factoring out $\frac{1}{2} q^{2m^2\ell^2 - 2m\ell}$ from each local difference yields the following reduction.
+
+\begin{proposition}[Local reduction]\label{prop:local}
+To prove Theorem~\ref{thm:main}, it suffices to establish that for every even integer $s \ge 4$ and every integer $d \ge 0$, setting $G_0 := \frac{3}{2}s + 1$ and $\Delta_0 := \frac{1}{2}s - 1$:
+\begin{enumerate}
+\item[(A)] If $0 \le d \le s + 1$, then
+\begin{equation}\label{eq:A}
+\frac{1}{(q;q)_{s-2}(q;q)_{d+2}} \;\succeq_q\; \frac{2q^{G_0}(1 - q^{\Delta_0})}{(q;q)_s(q;q)_d}.
+\end{equation}
+\item[(B)] If $d \ge s + 2$, then (with $c_4 := 2$ and $c_s := 1$ for even $s \ge 6$)
+\begin{equation}\label{eq:B}
+\frac{c_s}{(q;q)_{s-2}(q;q)_{d+2}} + \frac{q^{4s+4}}{(q;q)_{s+2}(q;q)_{d-2}} \;\succeq_q\; \frac{2q^{G_0}(1 - q^{\Delta_0})}{(q;q)_s(q;q)_d}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any $m \ge 2$ and $\ell \ge 1$ with $2m\ell = s$, we have $G = \frac{3}{2}s + \ell \ge G_0$ and $G + \Delta = G_0 + \Delta_0 = 2s$. Hence
+\[
+\frac{q^{G_0}(1 - q^{\Delta_0}) - q^G(1 - q^{\Delta})}{1 - q}
+= \frac{q^{G_0} - q^G}{1 - q}
+= \sum_{i = G_0}^{G - 1} q^i \;\succeq_q\; 0,
+\]
+so dividing by $(q^2;q)_{s-1}(q;q)_d$ shows $\frac{q^{G_0}(1-q^{\Delta_0})}{(q;q)_s(q;q)_d} \succeq_q \frac{q^G(1-q^{\Delta})}{(q;q)_s(q;q)_d}$.
+Note also that the exponent difference between $L_{m\ell+1}$ and $L_{m\ell-1}$ is $(2m^2\ell^2 + 6m\ell + 4) - (2m^2\ell^2 - 2m\ell) = 8m\ell + 4 = 4s + 4$, and the exponent difference between $R_\ell$ and $L_{m\ell-1}$ is $(3m+1)\ell = G$. Because $s = 4$ occurs only when $m = 2, \ell = 1$ (where $L_{m-1} = L_1$ has full weight $w_1 = 1$, corresponding to $c_4 = 2$ after multiplying by $2$), summing~\eqref{eq:A}--\eqref{eq:B} over $1 \le \ell \le \lfloor k/(2m)\rfloor$ yields~\eqref{eq:primitive}.
+\end{proof}
+
+\section{Proof of Regimes 1 and 2 (\texorpdfstring{$0 \le d \le s + 1$}{0 <= d <= s + 1})}
+
+\begin{proposition}[Regime 1: $0 \le d \le s - 2$]\label{prop:reg1}
+Inequality~\eqref{eq:A} holds for every even $s \ge 4$ and every $0 \le d \le s - 2$.
+\end{proposition}
+
+\begin{proof}
+By Corollary~\ref{cor:denom}(a),
+\[
+\frac{1}{(q;q)_{s-2}(q;q)_{d+2}} - \frac{2q^{G_0}(1 - q^{\Delta_0})}{(q;q)_s(q;q)_d}
+\;\succeq_q\;
+\frac{1}{(q^3;q)_{s-2}(q;q)_d} \cdot \frac{1 - 2q^{G_0}(1 - q^{\Delta_0})}{(1-q)(1-q^2)}.
+\]
+Since $[q^n]\frac{1}{(1-q)(1-q^2)} = \lfloor n/2 \rfloor + 1$ and $\frac{1 - q^{\Delta_0}}{1 - q} = \sum_{i=0}^{\Delta_0 - 1} q^i$, dividing the latter by $1 - q^2$ yields coefficients bounded above by $\lceil \Delta_0 / 2 \rceil$. For $n < G_0$, the second term vanishes; for $n \ge G_0 = \frac{3}{2}s + 1$,
+\[
+\left\lfloor \frac{n}{2} \right\rfloor + 1 \ge \left\lfloor \frac{3s + 2}{4} \right\rfloor + 1 \ge \frac{3s + 3}{4} > \frac{s}{2} = \Delta_0 + 1 \ge 2\left\lceil \frac{\Delta_0}{2} \right\rceil.
+\]
+Hence $\frac{1 - 2q^{G_0}(1 - q^{\Delta_0})}{(1-q)(1-q^2)} \succeq_q 0$, proving~\eqref{eq:A}.
+\end{proof}
+
+\begin{proposition}[Regime 2: $d \in \{s - 1, s, s + 1\}$]\label{prop:reg2}
+Inequality~\eqref{eq:A} holds for every even $s \ge 4$ and every $d \in \{s - 1, s, s + 1\}$.
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+\frac{1}{(q;q)_{s-2}(q;q)_{d+2}} - \frac{2q^{G_0}(1 - q^{\Delta_0})}{(q;q)_s(q;q)_d}
+= \frac{1}{(q^3;q)_{s-2}(q^3;q)_d} \bigl(P(q) - R(q)\bigr),
+\]
+where
+\[
+P(q) := \frac{(1 - q^{s-1})(1 - q^s)}{(1-q)^2(1-q^2)^2},
+\qquad
+R(q) := \frac{2q^{G_0}(1 - q^{\Delta_0})(1 - q^{d+1})(1 - q^{d+2})}{(1-q)^2(1-q^2)^2}.
+\]
+We prove $P(q) - R(q) \succeq_q 0$. First, consider $n \ge 2s + 5$ (for any even $s \ge 4$). Write $P(q) = F(q) \cdot \frac{1}{(1-q)(1-q^2)}$, where $F(q) = \frac{1-q^{s-1}}{1-q}\cdot\frac{1-q^s}{1-q^2} = \sum_{j=0}^{2s-4} c_j q^j$ has nonnegative coefficients symmetric about $j = s - 2$ with $\sum c_j = \frac{s(s-1)}{2}$. For all $n \ge 2s - 4$,
+\[
+[q^n]P(q) = \sum_{j=0}^{2s-4} c_j \left(\left\lfloor\frac{n-j}{2}\right\rfloor + 1\right) \ge \sum_{j=0}^{2s-4} c_j \frac{n - j + 1}{2} = \frac{s(s-1)(n - s + 3)}{4}.
+\]
+For $R(q)$, let $2h$ and $v$ be the even and odd integers in $\{d+1, d+2\}$; since $d \le s + 1$, we have $2h \le s + 2$ (so $h \le \frac{s+2}{2}$) and $v \le s + 3$. Factoring $R(q) = 2q^{G_0} \cdot \frac{1-q^{\Delta_0}}{1-q} \cdot \frac{1-q^{2h}}{1-q^2} \cdot \bigl(\frac{1-q^v}{1-q}\cdot\frac{1}{1-q^2}\bigr)$, the last factor has all coefficients at most $\frac{v+1}{2}$, so for every $n \ge 0$,
+\[
+[q^n]R(q) \le 2 \cdot \Delta_0 \cdot h \cdot \frac{v+1}{2} \le \left(\frac{s}{2} - 1\right)\left(\frac{s+2}{2}\right)(s + 4) = \frac{(s-2)(s+2)(s+4)}{4}.
+\]
+For $n \ge 2s + 5$, we have $s(s-1)(n - s + 3) \ge s(s-1)(s + 8) = s^3 + 7s^2 - 8s > s^3 + 4s^2 - 4s - 16 = (s-2)(s+2)(s+4)$ for all $s \ge 4$, hence $[q^n](P - R) > 0$.
+
+Now consider $G_0 \le n \le 2s + 4$. Let $g_m := [q^m]\frac{1}{(1-q)^2(1-q^2)^2}$. Partial fractions give the exact quasi-polynomial $24g_m = m^3 + 9m^2 + 26m + 24$ for even $m$ and $24g_m = m^3 + 9m^2 + 23m + 15$ for odd $m$; since then $(m+6)^3 - 24g_m \in \{9m^2 + 82m + 192,\ 9m^2 + 85m + 201\}$, we get $\frac{m^3}{24} \le g_m \le \frac{(m+6)^3}{24}$ for all $m \ge 0$. Suppose $s \ge 18$. Then $n - G_0 \le \frac{s}{2} + 3 < s \le d + 1$, so the factor $(1 - q^{d+1})(1 - q^{d+2})$ contributes only $1$ to $[q^n]R(q)$. Hence
+\[
+[q^n]R(q) \le 2 g_{n - G_0} \le \frac{2(n - \frac{3}{2}s + 5)^3}{24},
+\]
+while $[q^n]P(q) = g_n - g_{n-s+1} - g_{n-s} + g_{n-2s+1} \ge \frac{n^3 - 2(n - s + 7)^3}{24}$. Setting $x = n/s \in [\frac{3}{2}, 2 + \frac{4}{s}] \subseteq [\frac{3}{2}, \frac{20}{9}]$, both $(x - \frac{11}{18})/x$ and $(x - \frac{22}{18})/x$ are increasing in $x$, so
+\[
+2\left(\frac{n - s + 7}{n}\right)^3 + 2\left(\frac{n - \frac{3}{2}s + 5}{n}\right)^3
+\le 2\left(\frac{29}{40}\right)^3 + 2\left(\frac{18}{40}\right)^3
+= \frac{60442}{64000} < 1,
+\]
+giving $[q^n](P - R) > 0$ for all $s \ge 18$. For the remaining $7$ even values $s \in \{4, 6, \dots, 16\}$ and $d \in \{s-1, s, s+1\}$ ($21$ pairs), exact integer arithmetic verifies $[q^n](P - R) \ge 0$ for all $0 \le n \le 2s + 5$ (companion script \texttt{verify\_han\_xiong\_half\_conjecture.py}).
+\end{proof}
+
+\section{Proof of Regime 3 (\texorpdfstring{$d \ge s + 2$}{d >= s + 2})}
+
+For $d \ge s + 2$, Corollary~\ref{cor:denom}(b) gives $\frac{1}{(q;q)_{s+2}(q;q)_{d-2}} \succeq_q \frac{1}{(q;q)_s(q;q)_d}$, and $\frac{1}{(q;q)_{d+2}} \succeq_q \frac{1}{(q;q)_d}$. Factoring out $\frac{1}{(q;q)_d}$, inequality~\eqref{eq:B} is implied uniformly in $d$ (and hence in $k$) by the $k$-independent inequality
+\begin{equation}\label{eq:Qs}
+Q_s(q) := \frac{c_s}{(q;q)_{s-2}} + \frac{q^{4s+4}}{(q;q)_s} - \frac{2q^{G_0}(1 - q^{\Delta_0})}{(q;q)_s} \;\succeq_q\; 0
+\end{equation}
+for every even $s \ge 4$ (with $c_4 = 2$ and $c_s = 1$ for $s \ge 6$).
+
+To prove~\eqref{eq:Qs} uniformly for large $s$, we establish three elementary partition bounds by induction. For $r \ge 1$ and $n \ge 0$, let
+\[
+p_r(n) := [q^n]\frac{1}{(q;q)_r}, \qquad q_r(n) := [q^n]\frac{1}{(q^2;q)_{r-1}}, \qquad u_r(n) := [q^n]\frac{1}{(q^3;q)_{r-2}},
+\]
+with $p_r(n) = q_r(n) = u_r(n) = 0$ for $n < 0$, and write $x_+ := \max(x, 0)$.
+
+\begin{lemma}[Elementary partition bounds]\label{lem:part}
+For every integer $n \ge 0$:
+\begin{enumerate}
+\item[(a)] $p_r(n) \ge \dfrac{n^{r-1}}{(r-1)!\,r!}$ for all $r \ge 1$;
+\item[(b)] $q_r(n) \le \dfrac{(n + B_r)^{r-2}}{(r-2)!\,r!}$ for all $r \ge 3$, where $B_r = \frac{r(r+1)}{2}$ (in particular $B_8 = 36$);
+\item[(c)] $u_r(n) \ge \dfrac{(n - 5)_+^{r-3}}{(r-3)!\,(r!/2)}$ for all $r \ge 4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each claim follows by induction on $r$ from the recurrence $f_r(n) = \sum_{j=0}^{\lfloor n/r \rfloor} f_{r-1}(n - rj)$ and monotonicity of $t \mapsto t_+^m$.
+For (a), $p_1(n) = 1$ is immediate; if (a) holds for $r - 1$, then $r\sum_{j=0}^{\lfloor n/r \rfloor}(n - rj)^{r-2} \ge \int_0^n t^{r-2}\,dt = \frac{n^{r-1}}{r-1}$, giving (a) for $r$.
+For (b), $q_3(n) = [q^n]\frac{1}{(1-q^2)(1-q^3)}$ satisfies $q_3(n+6) = q_3(n) + 1$ and $q_3(n) \le \frac{n+6}{6}$ for $0 \le n \le 5$, hence for all $n \ge 0$ (so $B_3 = 6$). If (b) holds for $r - 1$, then $(n - rj + B_{r-1})^{r-2} \le \frac{1}{r}\int_{n-rj+B_{r-1}}^{n-rj+B_{r-1}+r} t^{r-2}\,dt$; summing over $j = 0, \dots, \lfloor n/r \rfloor$ covers disjoint intervals inside $[0, n + B_{r-1} + r] = [0, n + B_r]$, yielding (b) for $r$.
+For (c), $u_4(n) = [q^n]\frac{1}{(1-q^3)(1-q^4)}$ satisfies $u_4(n+12) = u_4(n) + 1$ and $12 u_4(n) \ge (n - 5)_+$ for $0 \le n \le 11$, hence for all $n \ge 0$. If (c) holds for $r - 1$, then $r\sum_{j=0}^{\lfloor n/r \rfloor}(n - rj - 5)_+^{r-4} \ge \int_0^n (t - 5)_+^{r-4}\,dt = \frac{(n - 5)_+^{r-3}}{r-3}$, giving (c) for $r$.
+\end{proof}
+
+\begin{proposition}[Regime 3: $d \ge s + 2$]\label{prop:reg3}
+Inequality~\eqref{eq:Qs} holds for every even $s \ge 4$.
+\end{proposition}
+
+\begin{proof}
+For $s \ge 8$, write $Q_s(q) = \frac{1}{(q^9;q)_{s-8}} \cdot \widetilde{Q}_s(q)$, where
+\[
+\widetilde{Q}_s(q) := \frac{(1 - q^{s-1})(1 - q^s) + q^{4s+4} - 2q^{G_0}(1 - q^{\Delta_0})}{(q;q)_8}.
+\]
+It suffices to show $\widetilde{Q}_s(q) \succeq_q 0$ for all even $s \ge 8$ (and $Q_4(q), Q_6(q) \succeq_q 0$ directly).
+Write $[q^n]\widetilde{Q}_s(q) = T_1(n) + T_2(n) - T_3(n)$ with
+\[
+T_1(n) = [q^n]\frac{1-q^{s-1}}{1-q}\frac{1-q^s}{1-q^2}\frac{1}{(q^3;q)_6},
+\quad
+T_2(n) = p_8(n - 4s - 4),
+\quad
+T_3(n) = 2\sum_{i=0}^{\Delta_0 - 1} q_8(n - G_0 - i).
+\]
+For $n < G_0$, $T_3(n) = 0$ and $T_1(n), T_2(n) \ge 0$. For $n \ge G_0$, applying Lemma~\ref{lem:part} with $r = 8$ and integral comparisons:
+\begin{align*}
+7!\,8!\,T_1(n)
+&\ge 84 \sum_{a=0}^{s-2}\sum_{b=0}^{s/2 - 1} (n - 5 - a - 2b)_+^5
+\ge 42 \int_0^{s-1}\!\int_0^{s-1} (n - 5 - u - v)_+^5\,dv\,du \\
+&= (n - 5)_+^7 - 2(n - s - 4)_+^7 + (n - 2s - 3)_+^7, \\
+7!\,8!\,T_2(n)
+&\ge (n - 4s - 4)_+^7, \\
+7!\,8!\,T_3(n)
+&\le 14 \sum_{i=0}^{\Delta_0 - 1} (n - G_0 + 36 - i)_+^6
+\le 14 \int_0^{\Delta_0} (n - G_0 + 37 - u)_+^6\,du \\
+&= 2\Bigl(\bigl(n - \tfrac{3}{2}s + 36\bigr)_+^7 - (n - 2s + 37)_+^7\Bigr)
+\le 2\Bigl(\bigl(n - \tfrac{3}{2}s + 36\bigr)_+^7 - (n - 2s + 36)_+^7\Bigr).
+\end{align*}
+
+\medskip\noindent\textbf{Case 1: $s \ge 350$.}
+Set $x = n/s \ge \frac{3}{2}$ and $\varepsilon = \frac{1}{350}$. Since $F(X, L) := X_+^7 - 2(X-L)_+^7 + (X-2L)_+^7$ has $\partial_X F \ge 0$ (convexity of $t_+^6$) and $\partial_L F \ge 0$ (monotonicity of $t_+^6$), and $t \mapsto t_+^7 - (t - \frac{1}{2})_+^7$ is increasing, replacing $1/s$ by $\varepsilon$ gives
+\[
+\frac{7!\,8!\,[q^n]\widetilde{Q}_s(q)}{s^7} \;\ge\; \Psi(x),
+\]
+where
+\begin{align*}
+\Psi(x) &:= (x - 5\varepsilon)_+^7 - 2(x - 1 - 4\varepsilon)_+^7 + (x - 2 - 3\varepsilon)_+^7 \\
+&\quad + (x - 4 - 4\varepsilon)_+^7 - 2\Bigl(\bigl(x - \tfrac{3}{2} + 36\varepsilon\bigr)_+^7 - (x - 2 + 36\varepsilon)_+^7\Bigr).
+\end{align*}
+For $x \ge 22$, by the mean value theorem, $2\bigl((x - \frac{3}{2} + 36\varepsilon)^7 - (x - 2 + 36\varepsilon)^7\bigr) \le 7(x - \frac{3}{2} + 36\varepsilon)^6$. Since $\frac{x - \frac{3}{2} + 36\varepsilon}{x - 4 - 4\varepsilon} \le 1 + \frac{2.5 + 40/350}{18 - 4/350} < 1.146$ and $7 \cdot (1.146)^6 < 15.9 < 17.98 < x - 4 - 4\varepsilon$, we have $(x - 4 - 4\varepsilon)^7 > 7(x - \frac{3}{2} + 36\varepsilon)^6$, so $\Psi(x) > 0$ for all $x \ge 22$.
+
+On $[\frac{3}{2}, 22]$, we partition at the breakpoints of $\Psi$ and four additional nodes into the $7$ subintervals listed in Table~\ref{tab:bernstein}. On each subinterval $[a, b]$, $\Psi(x)$ is a degree-$7$ polynomial over $\mathbb{Q}$; expressing $\Psi(a + (b-a)t) = \sum_{i=0}^7 c_i \binom{7}{i} t^i(1-t)^{7-i}$ in the Bernstein basis yields strictly positive exact rational coefficients $c_i > 0$ on every subinterval (verified in exact rational arithmetic in \texttt{verify\_han\_xiong\_half\_conjecture.py}). Hence $\Psi(x) > 0$ for all $x \ge \frac{3}{2}$, proving $\widetilde{Q}_s(q) \succeq_q 0$ for all even $s \ge 350$.
+
+\medskip\noindent\textbf{Case 2: even $s \in [8, 348]$.}
+For any $s \ge 8$ and $n \ge 26s + 300$, we have $\frac{n - \frac{3}{2}s + 36}{n - 4s - 4} \le \frac{24.5s + 336}{22s + 296} \le \frac{336}{296} < 1.136$ and, by the mean value theorem on an interval of length $s/2$, $7!\,8!\,T_3(n) \le 7s\,(n - \frac{3}{2}s + 36)^6$; since $7 \cdot (1.136)^6 < 15.1$ and $15.1s < 22s + 296 \le n - 4s - 4$, we get $(n - 4s - 4)^7 > 7s\,(n - \frac{3}{2}s + 36)^6$, so $T_2(n) > T_3(n)$ analytically for all $n \ge 26s + 300$. For $0 \le n \le 26s + 300$, exact integer arithmetic in \texttt{verify\_han\_xiong\_half\_conjecture.py} verifies $[q^n]\widetilde{Q}_s(q) \ge 0$ for all $171$ even integers $s \in [8, 348]$ (runtime $0.35\,\mathrm{s}$).
+
+\medskip\noindent\textbf{Case 3: $s \in \{4, 6\}$.}
+For $s = 4$ ($c_4 = 2$, $G_0 = 7$, $\Delta_0 = 1$, $4s+4 = 20$), Lemma~\ref{lem:part} gives $p_4(n-20) \ge \frac{(n-20)^3}{6 \cdot 24}$ and $2q_4(n-7) \le \frac{2(n+3)^2}{2 \cdot 24}$, so $p_4(n-20) \ge 2q_4(n-7)$ for all $n \ge 44$; exact integer arithmetic verifies $[q^n]Q_4(q) \ge 2$ for $0 \le n \le 99$.
+For $s = 6$ ($c_6 = 1$, $G_0 = 10$, $\Delta_0 = 2$, $4s+4 = 28$), Lemma~\ref{lem:part} gives $p_6(n-28) \ge \frac{(n-28)^5}{120 \cdot 720}$ and $2(q_6(n-10) + q_6(n-11)) \le \frac{4(n+11)^4}{24 \cdot 720}$, so $p_6(n-28) \ge 2(q_6(n-10) + q_6(n-11))$ for all $n \ge 200$; exact integer arithmetic verifies $[q^n]Q_6(q) \ge 1$ for $0 \le n \le 249$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact rational Bernstein positivity certificates for $\Psi(x)$ on $[\frac{3}{2}, 22]$ ($\varepsilon = \frac{1}{350}$). On every subinterval, all $8$ exact rational Bernstein coefficients $c_0, \dots, c_7$ are strictly positive.}
+\label{tab:bernstein}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Subinterval $[a, b]$ & Exact endpoints & $\min_{0 \le i \le 7} c_i$ (approx.) \\
+\midrule
+$[1.5000,\, 1.8971]$ & $[3/2,\, 332/175]$ & $15.9656 > 0$ \\
+$[1.8971,\, 2.0086]$ & $[332/175,\, 703/350]$ & $83.0213 > 0$ \\
+$[2.0086,\, 4.0114]$ & $[703/350,\, 702/175]$ & $123.4376 > 0$ \\
+$[4.0114,\, 8.0000]$ & $[702/175,\, 8]$ & $10766.09 > 0$ \\
+$[8.0000,\, 12.0000]$ & $[8,\, 12]$ & $214735.98 > 0$ \\
+$[12.0000,\, 17.0000]$ & $[12,\, 17]$ & $86962.60 > 0$ \\
+$[17.0000,\, 22.0000]$ & $[17,\, 22]$ & $1.4486 \times 10^7 > 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Propositions~\ref{prop:reg1}, \ref{prop:reg2} and~\ref{prop:reg3} together establish hypotheses~(A) and~(B) of Proposition~\ref{prop:local} for every even $s \ge 4$ and every $d \ge 0$, proving~\eqref{eq:primitive} for all $m \ge 2$ and $k \ge 1$. By Ono's canonical reduction~\cite[Theorem 1.5]{Ono2026}, Conjecture~1.1 follows for every $r \in \mathbb{Q}_{>0}$ and every $k \ge 1$.
+\end{proof}
+
+\begin{remark}
+While Theorem~\ref{thm:main} proves Conjecture~2.2 of~\cite{HanXiong2026} (and hence its special case Conjecture~2.3 for $r = 1/4$) for all $k \ge 1$, the stronger numerator-positivity conjectures~\cite[Conjectures 6.5 and 6.6]{HanXiong2026} ($H_k(q) \succeq_q 0$ and $U_k(q) \succeq_q 0$ for all $k \ge 19$) are not implied by our method and remain open. Also, our proof uses a short exact integer/rational verification for the finitely many cases $s \le 348$ and the $56$ Bernstein coefficients in Table~\ref{tab:bernstein}, all checked in under one second by \texttt{verify\_han\_xiong\_half\_conjecture.py}.
+\end{remark}
+
+\section*{Code availability}
+The verification script \texttt{verify\_han\_xiong\_half\_conjecture.py} and a second, independently written check \texttt{independent\_check.py} (which recomputes the integer traces from their definition and tests inequalities~\eqref{eq:A}, \eqref{eq:B} and~\eqref{eq:Qs} directly) are available at \url{https://github.com/arunsahabytes/han-xiong-half-conjecture}.
+
+\section*{Acknowledgements}
+AI tools were used to help explore the arguments, draft the manuscript and write the verification scripts. The author checked every step of the proofs and every computation, and takes full responsibility for the content.
+
+\begin{thebibliography}{4}
+\bibitem{AndrewsElBachraoui2026}
+G.~E.~Andrews and M.~El Bachraoui, \emph{Adjacent-pair estimates for the Han--Xiong $1/2$-conjecture}, Ramanujan J. \textbf{71} (2026), Art.~10.
+
+\bibitem{Butler1990}
+L.~M.~Butler, \emph{The $q$-log-concavity of $q$-binomial coefficients}, J. Combin. Theory Ser. A \textbf{54} (1990), 54--63.
+
+\bibitem{HanXiong2026}
+G.-N.~Han and H.~Xiong, \emph{The $1/2$-conjecture for $q$-binomial coefficients with fractional index}, arXiv preprint \href{https://arxiv.org/abs/2606.01919}{arXiv:2606.01919v2} (2026).
+
+\bibitem{Ono2026}
+K.~Ono, \emph{On a conjecture of Han and Xiong for fractional Gaussian binomial coefficients}, arXiv preprint \href{https://arxiv.org/abs/2608.00323}{arXiv:2608.00323v1} (2026).
+\end{thebibliography}
+
+\end{document}

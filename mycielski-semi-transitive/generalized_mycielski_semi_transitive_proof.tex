@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+\definecolor{primary}{RGB}{24,78,119}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={A Short Proof of the Kitaev-Pyatkin Conjecture on Semi-Transitivity of Generalized Mycielski Graphs},
+  pdfauthor={Arun Saha}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{A Short Proof of the Kitaev--Pyatkin Conjecture on Semi-Transitivity of Generalized Mycielski Graphs}}
+\author{Arun Saha\\ \small Independent researcher\\ \small \texttt{arunsaha.work@gmail.com} \quad ORCID: \href{https://orcid.org/0009-0005-2346-4371}{0009-0005-2346-4371}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\mu_t(G)$ denote the $t$-th generalized Mycielski graph of a finite simple graph $G$, where $t \ge 1$.
+Kitaev and Pyatkin (\textit{Discuss.\ Math.\ Graph Theory} 45(4), 2025, 1157--1162) proved Hameed's conjecture that the classical Mycielski graph $\mu_1(G)$ is semi-transitive (equivalently, word-representable) if and only if $G$ is bipartite, and conjectured (Conjecture~8) that the same characterization holds for every $t \ge 2$.
+We prove this conjecture in full for all $t \ge 1$ via an elementary parity-product argument.
+The proof relies on a local invariant---every semi-transitive orientation of an induced $C_4$ or diamond $K_4 - e$ satisfies $\sigma(a,b)\sigma(b,c) = \sigma(a,d)\sigma(d,c)$ across its non-edge $bd$---which telescopes through the $t$ layers of $\mu_t(C_{2k+1})$ to produce the contradiction $+1 = (-1)^{2k+1} = -1$.
+Unlike previous arguments for $t=1$, the proof requires neither casework on vertex colorings nor the source-reorientation theorem, and its non-semi-transitivity part extends immediately to extended generalized Mycielski graphs.
+\end{abstract}
+
+\section{Introduction}
+
+An orientation $\vec{H}$ of a finite simple graph $H$ is \emph{semi-transitive} if it is acyclic and contains no \emph{shortcut}: an acyclic, non-transitive induced subgraph on vertices $\{v_0,v_1,\dots,v_r\}$ ($r \ge 3$) containing a directed path $v_0 \to v_1 \to \dots \to v_r$ together with the arc $v_0 \to v_r$.
+An undirected graph $H$ is \emph{semi-transitive} if it admits a semi-transitive orientation.
+By the foundational characterization of Halld\'orsson, Kitaev, and Pyatkin~\cite{HKP2016}, a graph is semi-transitive if and only if it is \emph{word-representable} (see also~\cite{KitaevLozin2015}).
+In particular, semi-transitivity is hereditary (closed under taking induced subgraphs), and every $3$-colorable graph is semi-transitive.
+
+For a finite simple graph $G = (V, E)$ and an integer $t \ge 1$, the \emph{generalized Mycielski graph} $\mu_t(G)$ is defined as follows~\cite{KitaevPyatkin2025}.
+For each $j \in \{0,1,\dots,t\}$, let $V_j = \{(v,j) : v \in V\}$ be a disjoint copy of $V$, and let $x$ be a new apex vertex.
+Then
+\begin{align*}
+  V(\mu_t(G)) &= V_0 \cup V_1 \cup \dots \cup V_t \cup \{x\}, \\
+  E(\mu_t(G)) &= \{(u,0)(v,0) : uv \in E\}
+                 \;\cup\; \{(u,j-1)(v,j) : uv \in E,\; 1 \le j \le t\}
+                 \;\cup\; \{(v,t)x : v \in V\}.
+\end{align*}
+Since $E$ consists of unordered edges, each edge $uv \in E$ contributes both $(u,j-1)(v,j)$ and $(v,j-1)(u,j)$ for every $1 \le j \le t$.
+When $t=1$, $\mu_1(G)$ is the classical Mycielski graph $\mu(G)$.
+
+Settling a conjecture of Hameed~\cite{Hameed2024}, Kitaev and Pyatkin~\cite{KitaevPyatkin2025} proved that $\mu_1(G)$ is semi-transitive if and only if $G$ is bipartite, and posed the following conjecture for all $t \ge 2$ in the concluding remarks of the published version of their paper (it does not appear in the arXiv preprint).
+
+\begin{conjecture}[Kitaev and Pyatkin~\cite{KitaevPyatkin2025}, Conjecture~8]\label{conj:kp}
+For every $t \ge 2$, the graph $\mu_t(G)$ is semi-transitive if and only if $G$ is a bipartite graph.
+\end{conjecture}
+
+In this note, we confirm Conjecture~\ref{conj:kp} in full and give a unified, completely self-contained proof covering all $t \ge 1$.
+
+\begin{theorem}\label{thm:main}
+For every integer $t \ge 1$ and every finite simple graph $G$, the generalized Mycielski graph $\mu_t(G)$ is semi-transitive if and only if $G$ is bipartite.
+\end{theorem}
+
+\section{The Square--Diamond Parity Lemma}
+
+For any oriented graph $\vec{H}$ and any edge $uv \in E(H)$, define its orientation sign $\sigma(u,v) \in \{+1,-1\}$ by
+\[
+  \sigma(u,v) = \begin{cases}
+    +1 & \text{if } u \to v \text{ in } \vec{H}, \\
+    -1 & \text{if } v \to u \text{ in } \vec{H}.
+  \end{cases}
+\]
+Clearly $\sigma(v,u) = -\sigma(u,v)$ for every edge $uv \in E(H)$.
+
+\begin{lemma}[Square--Diamond Parity Lemma]\label{lem:parity}
+Let $\vec{H}$ be a semi-transitive orientation of a graph $H$.
+Suppose $a,b,c,d \in V(H)$ are four distinct vertices such that $ab, bc, ad, dc \in E(H)$ and $bd \notin E(H)$ (so $\{a,b,c,d\}$ induces either $C_4$ or the diamond $K_4 - bd$).
+Then
+\begin{equation}\label{eq:parity}
+  \sigma(a,b)\,\sigma(b,c) = \sigma(a,d)\,\sigma(d,c).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that \eqref{eq:parity} fails.
+Since both sides lie in $\{+1,-1\}$, one equals $+1$ and the other equals $-1$.
+Because $b$ and $d$ play symmetric roles, we may assume without loss of generality that $\sigma(a,b)\sigma(b,c) = +1$ and $\sigma(a,d)\sigma(d,c) = -1$.
+Moreover, reversing every arc of $\vec{H}$ preserves semi-transitivity and negates $\sigma$, leaving all products $\sigma(u,v)\sigma(v,w)$ unchanged; hence we may assume without loss of generality that
+\[
+  \sigma(a,b) = \sigma(b,c) = +1, \qquad\text{that is,}\qquad a \to b \to c.
+\]
+Note that if $ac \in E(H)$, then acyclicity of $\vec{H}$ forces $a \to c$.
+Since $\sigma(a,d)\sigma(d,c) = -1$, exactly two cases arise:
+\begin{enumerate}
+  \item \emph{$\sigma(a,d) = +1$ and $\sigma(d,c) = -1$ ($a \to d$ and $c \to d$).}
+  Then $a \to b \to c \to d$ is a directed path of length $3$ with arc $a \to d$.
+  Every arc inside $\{a,b,c,d\}$ (including $a \to c$, if present) respects the linear order $a < b < c < d$, so the induced subgraph on $\{a,b,c,d\}$ is acyclic; since $bd \notin E(H)$, it is non-transitive, forming a shortcut.
+
+  \item \emph{$\sigma(a,d) = -1$ and $\sigma(d,c) = +1$ ($d \to a$ and $d \to c$).}
+  Then $d \to a \to b \to c$ is a directed path of length $3$ with arc $d \to c$.
+  Every arc inside $\{d,a,b,c\}$ respects the linear order $d < a < b < c$, so the induced subgraph is acyclic and non-transitive (as $bd \notin E(H)$), again forming a shortcut.
+\end{enumerate}
+Both cases contradict the semi-transitivity of $\vec{H}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+We first settle the odd-cycle case for all $t \ge 1$.
+
+\begin{theorem}\label{thm:oddcycle}
+For every integer $t \ge 1$ and every odd integer $n = 2k + 1 \ge 3$, the generalized Mycielski graph $\mu_t(C_n)$ is not semi-transitive.
+\end{theorem}
+
+\begin{proof}
+Label the vertices of $C_n$ by $\mathbb{Z}_n = \{0,1,\dots,n-1\}$ in cyclic order, with arithmetic in the first coordinate taken modulo $n$.
+Suppose for contradiction that $\mu_t(C_n)$ admits a semi-transitive orientation with orientation sign function $\sigma$.
+For each $j \in \{1,\dots,t\}$, define the layer product
+\[
+  P_j := \prod_{i \in \mathbb{Z}_n} \sigma\big((i-1,j-1),(i,j)\big)\,\sigma\big((i,j),(i+1,j-1)\big) \in \{+1,-1\}.
+\]
+We evaluate $P_1$, relate consecutive layers $P_j$ and $P_{j+1}$, and evaluate $P_t$ by applying Lemma~\ref{lem:parity} to three families of $4$-tuples (summarized in Table~\ref{tab:telescoping}).
+
+\begin{table}[!htbp]
+\centering
+\caption{The three families of $4$-tuples $(a,b,c,d)$ in $\mu_t(C_n)$ ($i \in \mathbb{Z}_n$) and the resulting layer-product identities.}
+\label{tab:telescoping}
+\begin{tabularx}{\linewidth}{@{}lcccclX@{}}
+\toprule
+Layer & $a$ & $b$ & $c$ & $d$ & Non-edge $bd$ & Resulting identity \\
+\midrule
+Bottom ($j=0$) & $(i{-}1,0)$ & $(i,0)$ & $(i{+}1,0)$ & $(i,1)$ & $(i,0)(i,1)$ & $P_1 = +1$ \\
+Middle ($1 \le j < t$) & $(i{-}1,j)$ & $(i,j{-}1)$ & $(i{+}1,j)$ & $(i,j{+}1)$ & $(i,j{-}1)(i,j{+}1)$ & $P_j = P_{j+1}$ \\
+Top ($j=t$) & $(i{-}1,t)$ & $(i,t{-}1)$ & $(i{+}1,t)$ & $x$ & $(i,t{-}1)x$ & $P_t = (-1)^n = -1$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Step 1 (Bottom layer: $P_1 = +1$).}
+For each $i \in \mathbb{Z}_n$, consider the four distinct vertices
+\[
+  a = (i-1,0), \qquad b = (i,0), \qquad c = (i+1,0), \qquad d = (i,1).
+\]
+They are distinct because $n \ge 3$ and $(i,1) \in V_1 \setminus V_0$; the edges $ab, bc, ad, dc$ all belong to $E(\mu_t(C_n))$, while $bd = (i,0)(i,1) \notin E(\mu_t(C_n))$ because $C_n$ has no loops.
+Applying Lemma~\ref{lem:parity} and multiplying over all $i \in \mathbb{Z}_n$ gives
+\begin{align*}
+  P_1
+  &= \prod_{i \in \mathbb{Z}_n} \sigma\big((i-1,0),(i,1)\big)\,\sigma\big((i,1),(i+1,0)\big) \\
+  &= \prod_{i \in \mathbb{Z}_n} \sigma\big((i-1,0),(i,0)\big)\,\sigma\big((i,0),(i+1,0)\big).
+\end{align*}
+Re-indexing the first factor on the right-hand side by $i \mapsto i+1$ yields
+\[
+  P_1 = \prod_{i \in \mathbb{Z}_n} \sigma\big((i,0),(i+1,0)\big)^2 = (+1)^n = +1.
+\]
+
+\textbf{Step 2 (Intermediate layers: $P_j = P_{j+1}$ for $1 \le j \le t-1$).}
+Fix $j \in \{1,\dots,t-1\}$.
+For each $i \in \mathbb{Z}_n$, consider the four distinct vertices
+\[
+  a = (i-1,j), \qquad b = (i,j-1), \qquad c = (i+1,j), \qquad d = (i,j+1).
+\]
+Here $ab, bc, ad, dc \in E(\mu_t(C_n))$, while $bd \notin E(\mu_t(C_n))$ because there are no edges between $V_{j-1}$ and $V_{j+1}$.
+Applying Lemma~\ref{lem:parity} and multiplying over all $i \in \mathbb{Z}_n$ yields
+\begin{align*}
+  \prod_{i \in \mathbb{Z}_n} \sigma\big((i-1,j),(i,j-1)\big)\,\sigma\big((i,j-1),(i+1,j)\big)
+  &= \prod_{i \in \mathbb{Z}_n} \sigma\big((i-1,j),(i,j+1)\big)\,\sigma\big((i,j+1),(i+1,j)\big) \\
+  &= P_{j+1}.
+\end{align*}
+On the left-hand side, re-indexing the first factor by $i \mapsto i+1$ and the second factor by $i \mapsto i-1$ transforms it into
+\[
+  \prod_{i \in \mathbb{Z}_n} \sigma\big((i,j),(i+1,j-1)\big)\,\sigma\big((i-1,j-1),(i,j)\big) = P_j.
+\]
+Hence $P_j = P_{j+1}$ for every $1 \le j \le t-1$.
+
+\textbf{Step 3 (Top layer: $P_t = -1$).}
+For each $i \in \mathbb{Z}_n$, consider the four distinct vertices
+\[
+  a = (i-1,t), \qquad b = (i,t-1), \qquad c = (i+1,t), \qquad d = x.
+\]
+Here $ab, bc, ad, dc \in E(\mu_t(C_n))$, while $bd = (i,t-1)x \notin E(\mu_t(C_n))$ because $x$ is adjacent only to $V_t$.
+Applying Lemma~\ref{lem:parity} and multiplying over all $i \in \mathbb{Z}_n$, the left-hand side equals $P_t$ by the same re-indexing as in Step~2, while the right-hand side is
+\begin{align*}
+  \prod_{i \in \mathbb{Z}_n} \sigma\big((i-1,t),x\big)\,\sigma\big(x,(i+1,t)\big)
+  &= \prod_{i \in \mathbb{Z}_n} \sigma\big((i,t),x\big)\,\sigma\big(x,(i,t)\big) \\
+  &= \prod_{i \in \mathbb{Z}_n} \big(-\sigma\big(x,(i,t)\big)^2\big)
+  = (-1)^n = -1,
+\end{align*}
+since $n = 2k+1$ is odd.
+
+Combining Steps~1--3 produces $+1 = P_1 = P_2 = \dots = P_t = -1$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose first that $G$ is bipartite with bipartition $V = A \cup B$.
+Assign color $1$ to every vertex $(v,j)$ with $v \in A$, color $2$ to every vertex $(v,j)$ with $v \in B$ ($0 \le j \le t$), and color $3$ to the apex $x$.
+Every edge of $\mu_t(G)$ connects vertices of distinct colors.
+Orienting every edge from its smaller-colored endpoint to its larger-colored endpoint yields an acyclic orientation whose longest directed path has length at most $2$ (visiting colors $1 \to 2 \to 3$).
+Since every shortcut contains a directed path of length at least $3$, this orientation is shortcut-free, so $\mu_t(G)$ is semi-transitive.
+
+Conversely, suppose $G$ is not bipartite.
+Then $G$ contains a shortest odd cycle, which is an induced odd cycle $C_n$ ($n = 2k+1 \ge 3$).
+The vertices $\{(v,j) : v \in V(C_n),\; 0 \le j \le t\} \cup \{x\}$ induce a subgraph of $\mu_t(G)$ isomorphic to $\mu_t(C_n)$.
+By Theorem~\ref{thm:oddcycle}, $\mu_t(C_n)$ is not semi-transitive; since semi-transitivity is hereditary under induced subgraphs, $\mu_t(G)$ is not semi-transitive.
+\end{proof}
+
+\begin{remark}[Extended generalized Mycielski graphs]\label{rem:extended}
+The proof of Theorem~\ref{thm:oddcycle} uses only the edges of $\mu_t(C_n)$ together with the non-edges $(i,0)(i,1)$, $(i,j-1)(i,j+1)$ ($1 \le j \le t-1$), and $(i,t-1)x$.
+Consequently, any spanning supergraph $H$ of $\mu_t(G)$ in which $(v,0)(v,1)$, $(v,j-1)(v,j+1)$ ($1 \le j \le t-1$), and $(v,t-1)x$ remain non-edges for all $v \in V(G)$ is also non-semi-transitive whenever $G$ is non-bipartite.
+In particular, when $t=1$, this gives a short proof that the extended Mycielski graph $\mu'(G)$ is not semi-transitive whenever $G$ is non-bipartite, which is one direction of Hameed's classification~\cite{Hameed2024} (Hameed also proved the converse). The same argument shows that the $t$-layer analogue $\mu'_t(G)$, obtained from $\mu_t(G)$ by making every $(u,j-1)$ adjacent to every $(v,j)$ with $u \neq v$ ($1 \le j \le t$), is not semi-transitive whenever $G$ is non-bipartite. We do not address whether $\mu'_t(G)$ is semi-transitive for bipartite $G$ when $t \ge 2$.
+\end{remark}
+
+\section{Computational Verification}
+
+An accompanying standalone Python verification script (\nolinkurl{verify_generalized_mycielski_semi_transitive.py}) independently checks: (i)~Lemma~\ref{lem:parity} exhaustively over all $16$ orientations of $C_4$ ($6$ semi-transitive) and all $32$ orientations of $K_4 - e$ ($10$ semi-transitive); (ii)~the induced non-edge conditions and telescoping edge multiplicities in Steps~1--3 for all $n \in \{3,5,7,9\}$ and $t \in \{1,2,3,4,5\}$; (iii)~by direct exhaustive backtracking (without invoking Lemma~\ref{lem:parity}), that $\mu_t(C_3)$ ($1 \le t \le 4$), $\mu_t(C_5)$ ($1 \le t \le 3$), and $\mu_1(C_7)$ admit no semi-transitive orientation; and (iv)~that the explicit $3$-coloring orientation in the proof of Theorem~\ref{thm:main} is semi-transitive on $\mu_t(G)$ for $G \in \{P_4, C_4, C_6, K_{2,3}, K_{3,3}\}$ and $t \in \{1,2,3\}$.
+
+\section*{Acknowledgements}
+AI tools were used to help explore the argument, draft the manuscript and write the verification script. The author checked every step of the proof and every computation, and takes full responsibility for the content.
+
+{\raggedright
+\begin{thebibliography}{9}
+
+\bibitem{HKP2016}
+M.~M.~Halld\'orsson, S.~Kitaev, and A.~Pyatkin,
+\emph{Semi-transitive orientations and word-representable graphs},
+Discrete Appl.\ Math.\ \textbf{201} (2016), 164--171.
+\href{https://doi.org/10.1016/j.dam.2015.07.033}{doi:10.1016/j.dam.2015.07.033}.
+
+\bibitem{Hameed2024}
+H.~Hameed,
+\emph{On semi-transitivity of (extended) Mycielski graphs},
+Discrete Appl.\ Math.\ \textbf{359} (2024), 83--88.
+\href{https://doi.org/10.1016/j.dam.2024.07.028}{doi:10.1016/j.dam.2024.07.028}.
+
+\bibitem{KitaevLozin2015}
+S.~Kitaev and V.~Lozin,
+\emph{Words and Graphs},
+Monographs in Theoretical Computer Science, Springer, 2015.
+
+\bibitem{KitaevPyatkin2025}
+S.~Kitaev and A.~Pyatkin,
+\emph{A note on Hameed's conjecture on the semi-transitivity of Mycielski graphs},
+Discussiones Mathematicae Graph Theory \textbf{45}(4) (2025), 1157--1162.
+\href{https://doi.org/10.7151/dmgt.2575}{doi:10.7151/dmgt.2575}.
+(Preprint: arXiv:2408.05066, which does not contain Conjecture~8.)
+
+\end{thebibliography}
+}
+
+\end{document}

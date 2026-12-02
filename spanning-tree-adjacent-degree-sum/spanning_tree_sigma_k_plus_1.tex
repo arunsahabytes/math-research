@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+\definecolor{primary}{RGB}{24,74,118}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={A Sharp Degree-Sum Condition on sigma(k+1)(G) for Spanning Trees with Bounded Adjacent Degree Sum},
+  pdfauthor={Arun Saha}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\bfseries A Sharp $\sigma_{k+1}(G)$ Condition for Spanning Trees\\with Bounded Adjacent Degree Sum}
+\author{Arun Saha\\ \small Independent researcher\\ \small \texttt{arunsaha.work@gmail.com} \quad ORCID: \href{https://orcid.org/0009-0005-2346-4371}{0009-0005-2346-4371}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a tree $T$, let $\Delta_2(T) := \max_{uv \in E(T)} \{\deg_T(u) + \deg_T(v)\}$ denote the maximum degree sum of two adjacent vertices in $T$. For a connected graph $G$ of order $n$ and an integer $k \ge 2$, let $\sigma_p(G)$ denote the minimum degree sum of $p$ pairwise non-adjacent vertices of $G$ (with $\sigma_p(G) = +\infty$ if $\alpha(G) < p$). Ha (\href{https://arxiv.org/html/2611.01020v1}{arXiv:2611.01020v1}, 2026) proved that $\sigma_k(G) \ge n - 1$ guarantees a spanning tree $T$ of $G$ with $\Delta_2(T) \le k + 2$, and posed Problem~4.1 asking whether $\sigma_{k+1}(G) \ge \frac{k+1}{k}(n - 2) + 1$ also suffices. We answer Problem~4.1 affirmatively in the slightly stronger form $\sigma_{k+1}(G) > \frac{k+1}{k}(n - 2)$ for all $k \ge 2$. The main new ingredient is a self-contained structural bound (the Heavy-Edge Forest Lemma) showing that for any non-spanning maximal tree $T \subsetneq G$ with $\Delta_2(T) \le k + 2$ (other than $K_{1,k+1}$) and any external vertex $w \in V(G) \setminus V(T)$, the neighborhood $W = N_G(w) \cap V(T)$ satisfies $|W| \le (|V(T)| - 1)/k$. Combining this with the leaf-set bound from Ha's proof of Theorem~1.5 yields the result.
+\end{abstract}
+
+\section{Introduction and Main Result}
+
+All graphs considered here are finite, simple, and undirected. For a graph $G$, let $V(G)$, $E(G)$, $\alpha(G)$, $N_G(v)$, and $\deg_G(v)$ denote its vertex set, edge set, independence number, open neighborhood of $v$, and degree of $v$, respectively. For a positive integer $p$, define
+\[
+  \sigma_p(G) := \min \left\{ \sum_{v \in I} \deg_G(v) : I \subseteq V(G) \text{ is independent},\ |I| = p \right\}
+\]
+when $\alpha(G) \ge p$, and $\sigma_p(G) := +\infty$ when $\alpha(G) < p$.
+
+For a tree $T$, set
+\[
+  \Delta_2^T(x) := \max_{y \in N_T(x)} \{\deg_T(x) + \deg_T(y)\}, \qquad
+  \Delta_2(T) := \max_{xy \in E(T)} \{\deg_T(x) + \deg_T(y)\}.
+\]
+As noted by Ha~\cite{Ha2026}, this invariant directly controls the $(1,2)$-rainbow connection number of a tree via $rc_{1,2}(T) = \Delta_2(T) - 1$~\cite{LiMagnantWeiZhu2016}, and $\Delta_2(T) \le 4$ characterizes Hamiltonian paths (apart from $K_{1,3}$). Extending Win's classical theorem~\cite{Win1975} on spanning $k$-trees, Ha~\cite[Theorem~1.5]{Ha2026} proved that if $G$ is a connected graph of order $n$ and $k \ge 2$ satisfies $\sigma_k(G) \ge n - 1$, then $G$ has a spanning tree $T$ with $\Delta_2(T) \le k + 2$. In Section~4 of~\cite{Ha2026}, Ha posed the following open problem (stated verbatim, where $\Delta_2(G) \le k + 2$ denotes the existence of a spanning tree $T$ of $G$ with $\Delta_2(T) \le k + 2$):
+\begin{quote}
+\emph{``Problem 4.1. Let $G$ be a connected graph with order $n$. If $\sigma_{k+1}(G) \ge \frac{k+1}{k}(n - 2) + 1$, then $\Delta_2(G) \le k + 2$.''}
+\end{quote}
+
+We prove the following slightly sharper statement, which answers Problem~4.1 affirmatively for every integer $k \ge 2$.
+
+\begin{theorem}\label{thm:main}
+Let $k \ge 2$ be an integer and let $G$ be a connected graph of order $n$. If
+\[
+  \sigma_{k+1}(G) > \frac{k + 1}{k}(n - 2)
+\]
+(in particular, if $\sigma_{k+1}(G) \ge \frac{k+1}{k}(n - 2) + 1$), then $G$ contains a spanning tree $T$ with $\Delta_2(T) \le k + 2$. Moreover, $rc_{1,2}(G) \le k + 1$.
+\end{theorem}
+
+The bound $\sigma_{k+1}(G) > \frac{k+1}{k}(n - 2)$ is sharp for every $k \ge 2$: for any integer $m \ge k$, the complete bipartite graph $G = K_{m,\,m(k-1)+2}$ from~\cite[Proposition~2.11]{Ha2026} has order $n = km + 2$, satisfies $\sigma_{k+1}(G) = (k + 1)m = \frac{k+1}{k}(n - 2)$, and admits no spanning tree $T$ with $\Delta_2(T) \le k + 2$.
+
+\paragraph{Provenance and separation of known vs.\ new ingredients.}
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item \emph{Known ingredients from~\cite{Ha2026}:} For a connected graph $G$ having no spanning tree $S$ with $\Delta_2(S) \le k + 2$, choosing a maximal tree $T \subsetneq G$ with $\Delta_2(T) \le k + 2$ minimizing $|L(T)|$ and maximizing $l_T$ yields either Case~1 ($T = K_{1,k+1}$ with independent leaf set $U^*$ of size $k + 1$ such that $|N_G(v) \cap U^*| \le 1$ for every $v \notin V(T)$) or Case~2 (no leaf $u$ has $\Delta_2^T(u) = k + 2$, $N_G(L(T)) \cap (V(G) \setminus V(T)) = \emptyset$, and Claims~2.1--2.10 of~\cite[Section~2.1]{Ha2026} produce an independent set $U \subseteq L(T)$ of size $k$ satisfying $\sum_{u \in U} \deg_G(u) \le |V(T)| - 1$).
+\item \emph{New contributions:} (i)~The Heavy-Edge Forest Lemma (Lemma~\ref{lem:hef}), a self-contained structural bound proving $|N_G(w) \cap V(T)| \le (|V(T)| - 1)/k$ for every external vertex $w \in V(G) \setminus V(T)$ in Case~2; and (ii)~the unified completion of Theorem~\ref{thm:main} (covering both Case~1 and Case~2) and its $(1,2)$-rainbow connection corollary.
+\end{itemize}
+
+\section{The Heavy-Edge Forest Lemma}
+
+Throughout, as in~\cite[Section~2.1]{Ha2026}, a tree $T \subseteq G$ with $\Delta_2(T) \le k + 2$ is called \emph{maximal} if it has maximum order among all such trees, that is, no tree $T'$ in $G$ with $\Delta_2(T') \le k + 2$ satisfies $|V(T')| > |V(T)|$. This is the property used below: the trees $T'$ constructed in the proofs are generally \emph{not} supertrees of $T$, so maximality with respect to inclusion would not suffice.
+
+We call an edge $zu \in E(T)$ \emph{heavy} if $\deg_T(z) + \deg_T(u) = k + 2$.
+
+\begin{lemma}[Heavy-Edge Forest Lemma]\label{lem:hef}
+Let $k \ge 2$ be an integer, let $G$ be a graph, and let $T$ be a maximal tree in $G$ satisfying $\Delta_2(T) \le k + 2$. Assume that no leaf $u \in L(T)$ satisfies $\Delta_2^T(u) = k + 2$, and let $w \in V(G) \setminus V(T)$. Set $W := N_G(w) \cap V(T)$. Then
+\[
+  k\,|W| \le |E(T)| = |V(T)| - 1.
+\]
+\end{lemma}
+
+\begin{proof}
+If $W = \emptyset$, the inequality is trivial, so assume $W \ne \emptyset$. We establish four claims.
+
+\textbf{Claim 1:} $\Delta(T) \le k$.\\
+Suppose for contradiction that some vertex $v \in V(T)$ has $\deg_T(v) \ge k + 1$. Since $\Delta_2(T) \le k + 2$, every neighbor $u \in N_T(v)$ must satisfy $\deg_T(u) \le k + 2 - (k + 1) = 1$, so every neighbor of $v$ is a leaf of $T$. Because $T$ is connected, $T \cong K_{1, \deg_T(v)}$ with $\deg_T(v) = k + 1$, and every leaf $u \in L(T)$ satisfies $\Delta_2^T(u) = 1 + (k + 1) = k + 2$, contradicting the hypothesis.
+
+\textbf{Claim 2:} Every $z \in W$ satisfies $\Delta_2^T(z) = k + 2$ and $\deg_T(z) \ge 2$, and $W$ is an independent set in $T$.\\
+If some $z \in W$ had $\Delta_2^T(z) \le k + 1$, then the tree $T' = T + wz$ would satisfy $\Delta_2(T') \le k + 2$ and $|V(T')| = |V(T)| + 1$, contradicting the maximality of $T$. Hence $\Delta_2^T(z) = k + 2$, and by assumption $z \notin L(T)$, so $\deg_T(z) \ge 2$. Next, suppose two vertices $z_1, z_2 \in W$ are adjacent in $T$. Consider the tree
+\[
+  T' := T + \{w z_1, w z_2\} - z_1 z_2
+\]
+on $|V(T)| + 1$ vertices. Every vertex $v \in V(T)$ has $\deg_{T'}(v) = \deg_T(v)$, while $\deg_{T'}(w) = 2$. Every edge of $T' - w$ retains its degree sum ($\le k + 2$), and by Claim~1 each new edge $w z_i$ ($i \in \{1, 2\}$) has degree sum $2 + \deg_T(z_i) \le 2 + k = k + 2$. Thus $\Delta_2(T') \le k + 2$, contradicting the maximality of $T$.
+
+\textbf{Claim 3:} If two distinct vertices $z_1, z_2 \in W$ share a common neighbor $u \in V(T)$ in $T$, and $\deg_T(z_2) \le k - 1$, then $z_2$ has a heavy neighbor $u' \in N_T(z_2) \setminus \{u\}$.\\
+Consider the tree $T' := T + \{w z_1, w z_2\} - z_1 u$ on $|V(T)| + 1$ vertices. Its vertex degrees are
+\[
+  \deg_{T'}(w) = 2, \quad \deg_{T'}(z_1) = \deg_T(z_1), \quad \deg_{T'}(u) = \deg_T(u) - 1, \quad \deg_{T'}(z_2) = \deg_T(z_2) + 1,
+\]
+with all other vertex degrees unchanged. By maximality of $T$, we have $\Delta_2(T') \ge k + 3$. Since $z_2$ is the only vertex of $V(T)$ whose degree increased, and $\deg_{T'}(w) + \deg_{T'}(z_1) = 2 + \deg_T(z_1) \le k + 2$ by Claim~1, some edge of $T'$ incident to $z_2$ has degree sum at least $k + 3$. This edge cannot be $w z_2$, because $2 + (\deg_T(z_2) + 1) \le 2 + k = k + 2$. It also cannot be $z_2 u$, because
+\[
+  \deg_{T'}(z_2) + \deg_{T'}(u) = (\deg_T(z_2) + 1) + (\deg_T(u) - 1) = \deg_T(z_2) + \deg_T(u) \le k + 2.
+\]
+Hence there exists $u' \in N_T(z_2) \setminus \{u\}$ with $(\deg_T(z_2) + 1) + \deg_T(u') \ge k + 3$, forcing $\deg_T(z_2) + \deg_T(u') = k + 2$.
+
+\textbf{Claim 4:} $k\,|W| \le |E(T)|$.\\
+Partition $W = W_{\mathrm{full}} \sqcup W_{\mathrm{low}}$, where
+\[
+  W_{\mathrm{full}} := \{z \in W : \deg_T(z) = k\}, \qquad
+  W_{\mathrm{low}} := \{z \in W : 2 \le \deg_T(z) \le k - 1\}.
+\]
+Let
+\[
+  U := \bigl\{ u \in V(T) \setminus W : \exists\, z \in W_{\mathrm{low}} \text{ with } zu \in E(T) \text{ and } \deg_T(z) + \deg_T(u) = k + 2 \bigr\},
+\]
+and let $H$ be the bipartite forest (subgraph of $T$) with bipartition $(W_{\mathrm{low}}, U)$ whose edge set consists of all heavy edges between $W_{\mathrm{low}}$ and $U$. Note that every $z \in W_{\mathrm{low}}$ has at least one neighbor in $U$ (by Claim~2, since $\Delta_2^T(z) = k + 2$ and $W$ is independent in $T$), and every $u \in U$ has at least one neighbor in $W_{\mathrm{low}}$ by definition; hence $H$ has no isolated vertices.
+
+Every $u \in U$ satisfies $\deg_T(u) = k + 2 - \deg_T(z) \ge k + 2 - (k - 1) = 3$. Consequently, no vertex of $U$ is adjacent in $T$ to any vertex of $W_{\mathrm{full}}$, since $\deg_T(u) + \deg_T(z') \ge 3 + k = k + 3 > \Delta_2(T)$ for $z' \in W_{\mathrm{full}}$. Since $W$ is independent in $T$, no edge of $T$ joins $W_{\mathrm{full}}$ to $S := W_{\mathrm{low}} \sqcup U$. Letting $E(X)$ denote the set of edges of $T$ with at least one endpoint in $X \subseteq V(T)$, it follows that $E(W_{\mathrm{full}})$ and $E(S)$ are disjoint subsets of $E(T)$. Because $W_{\mathrm{full}}$ is independent in $T$, we have
+\[
+  |E(W_{\mathrm{full}})| = \sum_{z \in W_{\mathrm{full}}} \deg_T(z) = k\,|W_{\mathrm{full}}|.
+\]
+
+Now let $C$ be any connected component of $H$, with bipartition $(W_C, U_C)$. Since $\deg_T(z) + \deg_T(u) = k + 2$ along every edge $zu \in E(C)$ and $C$ is connected, there is an integer $d_C \in \{2, \dots, k - 1\}$ such that $\deg_T(z) = d_C$ for all $z \in W_C$ and $\deg_T(u) = k + 2 - d_C$ for all $u \in U_C$. We claim that $|U_C| \ge |W_C|$:
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item If some $z \in W_C$ has $\deg_H(z) = 1$ with unique heavy neighbor $u \in U_C$, then by Claim~3 the vertex $u$ cannot be adjacent in $T$ to any other vertex of $W$. Thus $\deg_H(u) = 1$, so $C$ is a single edge $zu$ and $|U_C| = |W_C| = 1$.
+\item Otherwise, $\deg_H(z) \ge 2$ for every $z \in W_C$. Since $C$ is a tree,
+\[
+  |W_C| + |U_C| - 1 = |E(C)| = \sum_{z \in W_C} \deg_H(z) \ge 2|W_C|,
+\]
+whence $|U_C| \ge |W_C| + 1 > |W_C|$.
+\end{itemize}
+
+If $S = \emptyset$, then $W_{\mathrm{low}} = \emptyset$ and $|E(T)| \ge |E(W_{\mathrm{full}})| = k|W|$. If $S \ne \emptyset$, then the induced subgraph $T[S]$ is a nonempty forest on $|S| = |W_{\mathrm{low}}| + |U|$ vertices, so $|E(T[S])| \le |W_{\mathrm{low}}| + |U| - 1$. By the handshaking identity $\sum_{v \in S} \deg_T(v) = |E(S)| + |E(T[S])|$, we obtain
+\begin{align*}
+  |E(S)| &= \sum_{v \in S} \deg_T(v) - |E(T[S])| \\
+         &\ge \sum_{C} \bigl(|W_C|\,d_C + |U_C|(k + 2 - d_C)\bigr) - \bigl(|W_{\mathrm{low}}| + |U| - 1\bigr) \\
+         &= 1 + \sum_{C} \bigl(|W_C|(d_C - 1) + |U_C|(k + 1 - d_C)\bigr).
+\end{align*}
+Because $|U_C| \ge |W_C|$ and $k + 1 - d_C \ge 2 > 0$ for every component $C$, each summand satisfies
+\[
+  |W_C|(d_C - 1) + |U_C|(k + 1 - d_C) \ge |W_C|\bigl((d_C - 1) + (k + 1 - d_C)\bigr) = k\,|W_C|.
+\]
+Therefore $|E(S)| \ge 1 + k\,|W_{\mathrm{low}}|$. Combining the disjoint edge sets $E(W_{\mathrm{full}})$ and $E(S)$ yields
+\[
+  |V(T)| - 1 = |E(T)| \ge |E(W_{\mathrm{full}})| + |E(S)| \ge k\,|W_{\mathrm{full}}| + k\,|W_{\mathrm{low}}| = k\,|W|. \qedhere
+\]
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:main}}{the Main Theorem}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose for contradiction that $G$ is a connected graph of order $n$ with $\sigma_{k+1}(G) > \frac{k+1}{k}(n - 2)$ that contains no spanning tree $S$ with $\Delta_2(S) \le k + 2$. Following~\cite[Section~2.1]{Ha2026}, choose a maximal tree $T \subsetneq G$ with $\Delta_2(T) \le k + 2$ minimizing $|L(T)|$, and subject to that maximizing $l_T$ (as defined in~\cite[Section~2.1]{Ha2026}). Since $G$ is connected and $T$ is not spanning, there exist $y \in V(T)$ and $w \in V(G) \setminus V(T)$ with $yw \in E(G)$. We follow the two cases of~\cite[Section~2.1]{Ha2026}.
+
+\textbf{Case 1: Some leaf $u \in L(T)$ satisfies $\Delta_2^T(u) = k + 2$.}\\
+If $u$ is such a leaf with neighbour $x$, then $\deg_T(x) = k + 1$, so every neighbour of $x$ has $T$-degree at most $1$; hence $T \cong K_{1, k+1}$ with centre $b = x$, leaves $U^* = \{u_1, \dots, u_{k+1}\}$ and $|V(T)| = k + 2 < n$, so $n \ge k + 3$. We record two facts (they appear in Subcases~1.1 and~1.2 of~\cite[Section~2.1]{Ha2026}; we give the short arguments here so that they cover all pairs of leaves, including the leaf adjacent to $w$).
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item \emph{$U^*$ is independent in $G$.} If $u_i u_j \in E(G)$, then $T'' := T - b u_j + u_i u_j$ is a tree on $V(T)$ with $\deg_{T''}(b) = k$, $\deg_{T''}(u_i) = 2$, $\deg_{T''}(u_j) = 1$, so its edge degree sums are $k + 2$ ($b u_i$), $3$ ($u_i u_j$) and $k + 1$ (the other edges at $b$). Thus $\Delta_2(T'') \le k + 2$ (as $k \ge 2$), $T''$ is again maximal, and $|L(T'')| = k < |L(T)|$, contradicting the minimality of $|L(T)|$.
+\item \emph{Every $v \in V(G) \setminus V(T)$ satisfies $|N_G(v) \cap U^*| \le 1$.} If $v u_i, v u_j \in E(G)$ with $i \ne j$, then $T' := T + \{u_i v, u_j v\} - b u_i$ is a tree on $|V(T)| + 1$ vertices with $\deg_{T'}(b) = k$, $\deg_{T'}(u_j) = 2$, $\deg_{T'}(v) = 2$, $\deg_{T'}(u_i) = 1$; its edge degree sums are $k + 2$ ($b u_j$), $4$ ($u_j v$), $3$ ($v u_i$) and $k + 1$ (the other edges at $b$), so $\Delta_2(T') \le k + 2$, contradicting the maximality of $T$.
+\end{itemize}
+Thus $\alpha(G) \ge k + 1$ and
+\[
+  \sigma_{k+1}(G) \le \sum_{i=1}^{k+1} \deg_G(u_i)
+  = \sum_{i=1}^{k+1} |N_G(u_i) \cap V(T)| + \sum_{i=1}^{k+1} |N_G(u_i) \setminus V(T)|
+  \le (k + 1) + (n - k - 2) = n - 1.
+\]
+Since $n \ge k + 3$, we have $n - 1 < n - 2 + \frac{n - 2}{k} = \frac{k + 1}{k}(n - 2)$, contradicting $\sigma_{k+1}(G) > \frac{k+1}{k}(n - 2)$.
+
+\textbf{Case 2: No leaf $u \in L(T)$ satisfies $\Delta_2^T(u) = k + 2$.}\\
+By Claims~2.1--2.10 of~\cite[Section~2.1]{Ha2026} (which again use only the maximality of $T$ and the extremal choices of $|L(T)|$ and $l_T$, without invoking $\sigma_k(G)$), there is an independent set $U = \{u_{11}, \dots, u_{1k}\} \subseteq L(T)$ of size $k$ such that $N_G(L(T)) \cap (V(G) \setminus V(T)) = \emptyset$ and
+\[
+  \sum_{u \in U} \deg_G(u) \le |V(T)| - 1.
+\]
+Since $w \in V(G) \setminus V(T)$ has no neighbor in $L(T)$, the set $U \cup \{w\}$ is an independent set of size $k + 1$ in $G$, so $\alpha(G) \ge k + 1$. Set $W := N_G(w) \cap V(T)$. By Lemma~\ref{lem:hef}, $|W| \le \frac{|V(T)| - 1}{k}$, and hence
+\[
+  \deg_G(w) = |W| + |N_G(w) \cap (V(G) \setminus V(T))|
+  \le \frac{|V(T)| - 1}{k} + \bigl(n - |V(T)| - 1\bigr).
+\]
+Summing over all $k + 1$ vertices of $U \cup \{w\}$ gives
+\[
+  \sigma_{k+1}(G) \le \sum_{u \in U} \deg_G(u) + \deg_G(w)
+  \le \bigl(|V(T)| - 1\bigr) + \frac{|V(T)| - 1}{k} + n - |V(T)| - 1
+  = n - 2 + \frac{|V(T)| - 1}{k}.
+\]
+Because $T$ is not a spanning tree, $|V(T)| \le n - 1$, so $|V(T)| - 1 \le n - 2$. Therefore
+\[
+  \sigma_{k+1}(G) \le n - 2 + \frac{n - 2}{k} = \frac{k + 1}{k}(n - 2),
+\]
+contradicting the hypothesis $\sigma_{k+1}(G) > \frac{k+1}{k}(n - 2)$.
+
+Thus $G$ has a spanning tree $T$ with $\Delta_2(T) \le k + 2$. By~\cite{LiMagnantWeiZhu2016} (recalled as Theorem~3.2 and Proposition~3.3 in~\cite{Ha2026}), $rc_{1,2}(G) \le rc_{1,2}(T) = \Delta_2(T) - 1 \le k + 1$.
+\end{proof}
+
+\section{Computational Verification and Limitations}
+
+The companion Python script \nolinkurl{verify_spanning_tree_sigma_k_plus_1.py} verifies:
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item Every step of Lemma~\ref{lem:hef} (Claims~1--4, including $|U_C| \ge |W_C|$ per component of $H$, disjointness of $E(W_{\mathrm{full}})$ and $E(S)$, and $|E(T)| \ge k|W|$) across $4{,}120$ trees (structured caterpillars, spiders, and $4{,}000$ random trees for $k \in \{2, 3, 4, 5, 6\}$).
+\item Sharpness of the threshold $\frac{k+1}{k}(n - 2)$ on $K_{m,\,m(k-1)+2}$ for $(k, m) \in \{(2, 2), (2, 3), (3, 2), \allowbreak (3, 3), (4, 2)\}$, and direct verification of Theorem~\ref{thm:main} on $435$ qualifying connected random graphs (out of $538$ tested) for $k \in \{2, 3, 4\}$.
+\end{itemize}
+A second, independently written script, \nolinkurl{exhaustive_check.py}, verifies Theorem~\ref{thm:main} on \emph{every} connected graph with at most $7$ vertices and $k \in \{2, \dots, 5\}$ ($3{,}339$ graph--$k$ pairs satisfying the hypothesis) and on $1{,}027$ further random graphs with $8$--$10$ vertices; it also checks Lemma~\ref{lem:hef} in a stronger form on every tree with at most $11$ vertices (for every $W$ with $k|W| > |V(T)| - 1$, the graph $T$ plus a new vertex joined to $W$ has a spanning tree with $\Delta_2 \le k + 2$), and the sharpness family for six pairs $(k, m)$.
+
+\paragraph{Limitations and dependencies.}
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item \emph{Dependency on~\cite[Section~2.1]{Ha2026}:} While Lemma~\ref{lem:hef} is entirely self-contained, Case~2 of Theorem~\ref{thm:main} invokes the intermediate leaf-set degree-sum bound $\sum_{u \in U} \deg_G(u) \le |V(T)| - 1$ proved in Claims~2.1--2.10 of~\cite{Ha2026}. Any correction required in those claims would affect Case~2.
+\item \emph{Higher $\sigma_p$ and $(1, m)$-rainbow connection:} Extending the bound to $\sigma_{k+2}(G)$ or addressing Problems~4.2 and~4.3 of~\cite{Ha2026} remains open.
+\end{enumerate}
+
+\section*{Acknowledgements}
+AI tools were used to help explore the argument, draft the manuscript and write the verification scripts. The author checked every step of the proof and every computation, and takes full responsibility for the content.
+
+{\raggedright
+\begin{thebibliography}{9}
+
+\bibitem{Ha2026}
+P.~H.~Ha,
+\emph{Spanning tree with bounded degree sum of two adjacent vertices},
+preprint (2026), \href{https://arxiv.org/html/2611.01020v1}{arXiv:2611.01020v1}.
+
+\bibitem{LiMagnantWeiZhu2016}
+X.~Li, C.~Magnant, M.~Wei, and X.~Zhu,
+\emph{Distance proper connection of graphs},
+preprint (2016), arXiv:1606.06547.
+
+\bibitem{Win1975}
+S.~Win,
+\emph{Existenz von Ger\"usten mit vorgeschriebenem Maximalgrad in Graphen},
+Abh.\ Math.\ Sem.\ Univ.\ Hamburg \textbf{43} (1975), 263--267.
+
+\end{thebibliography}
+}
+
+\end{document}

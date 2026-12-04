@@ -15,7 +15,7 @@ Arun Saha, independent researcher. ORCID [0009-0005-2346-4371](https://orcid.org
 | [Semi-transitivity of generalized Mycielski graphs](mycielski-semi-transitive/) | Kitaev–Pyatkin, Conjecture 8 (*Discuss. Math. Graph Theory* 45(4), 2025) | Proof | [10.5281/zenodo.24615145](https://doi.org/10.5281/zenodo.24615145) | Sent to the authors |
 | [Independent mutual-visibility sets](independent-mutual-visibility/) | Tian–Bujtás–Klavžar, Problems 1–3 ([arXiv:2602.23403](https://arxiv.org/abs/2602.23403)) | Problems 1–2 solved, 3 partial | [10.5281/zenodo.24615576](https://doi.org/10.5281/zenodo.24615576) | Preprint |
 | [The Han–Xiong 1/2-conjecture](han-xiong-half-conjecture/) | Han–Xiong, Conjecture 2.2 ([arXiv:2606.01919](https://arxiv.org/abs/2606.01919)) | Proof | [10.5281/zenodo.24636345](https://doi.org/10.5281/zenodo.24636345) | Sent to the authors |
-| [A sharp σ<sub>k+1</sub> condition for spanning trees with bounded adjacent degree sum](spanning-tree-adjacent-degree-sum/) | Ha, Problem 4.1 ([arXiv:2611.01020](https://arxiv.org/abs/2611.01020)) | Proof (sharp) | pending | Preprint |
+| [A sharp σ<sub>k+1</sub> condition for spanning trees with bounded adjacent degree sum](spanning-tree-adjacent-degree-sum/) | Ha, Problem 4.1 ([arXiv:2611.01020](https://arxiv.org/abs/2611.01020)) | Proof (sharp) | [10.5281/zenodo.24849707](https://doi.org/10.5281/zenodo.24849707) | Preprint |
 
 "Sent to the authors" means I emailed the paper to the authors of the original question; it does not mean they have confirmed it. This column is updated when someone replies.
 

@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Exact Magic-Positivity Index for Base Polytopes of Minimal Matroids},pdfauthor={Arun Saha}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\mindex}{\operatorname{m\text{-}index}}
+
+\title{\textbf{Exact Magic-Positivity Index for Base Polytopes of Minimal Matroids}}
+\author{Arun Saha\\ \small Independent researcher\\ \small \texttt{arunsaha.work@gmail.com} \quad ORCID: \href{https://orcid.org/0009-0005-2346-4371}{0009-0005-2346-4371}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $B(T_{k,n})$ denote the base polytope of the minimal matroid of rank $k$ on $n$ elements, with Ehrhart polynomial $D_{k,n}(x)$. A polynomial $f(x)$ of degree $d$ is \emph{magic positive} if all coefficients in its expansion in the basis $\{x^i(x+1)^{d-i}\}_{i=0}^d$ are nonnegative, and the $m$-index $\mindex(P)$ of an Ehrhart-positive lattice polytope $P$ is the smallest positive integer $\sigma$ such that $L_P(\sigma x)$ is magic positive. Konoike (\href{https://arxiv.org/abs/2504.21395}{\texttt{arXiv:2504.21395}}, Question~5.5) asked whether $\mindex(B(T_{k,n})) = n - k$ for all $1 \le k \le \lfloor n/2 \rfloor$, and Chen, Crigler, Ding, Paquin, and Schennach (\href{https://arxiv.org/abs/2610.32050}{\texttt{arXiv:2610.32050v1}}) established the lower bound for $1 \le k < \lfloor n/2 \rfloor$, the upper bound for fixed $k$ and sufficiently large $n$, and sharpness for $n \le 20$. We prove unconditionally that for every integer $n \ge 2$, every $1 \le k \le n - 1$, and every real number $\sigma > 0$, the dilated Ehrhart polynomial $D_{k,n}(\sigma x)$ is magic positive if and only if $\sigma \ge \max(k, n-k)$. In particular,
+\[
+\mindex\bigl(B(T_{k,n})\bigr) = \max(k, n - k) \qquad (1 \le k \le n - 1),
+\]
+settling Konoike's question affirmatively for all $1 \le k \le \lfloor n/2 \rfloor$ and proving sharpness for all $\lfloor n/2 \rfloor < k \le n - 1$. The proof is completely elementary and rests on an elementary real-root criterion for magic positivity together with a Chu--Vandermonde sign-alternation identity showing that all $n - 1$ roots of $D_{k,n}(x)$ are real and lie in $[-\max(k,n-k), -1]$.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+A real polynomial $f(x)$ of degree $d \ge 0$ admits a unique expansion
+\[
+f(x) = \sum_{i=0}^{d} c_i\,x^i(x+1)^{d-i},
+\]
+and is called \emph{magic positive} if $c_i \ge 0$ for every $0 \le i \le d$. By a theorem of Br\"and\'en (see Ferroni and Higashitani~\cite{FH24} and Konoike~\cite{Kon25}), if the Ehrhart polynomial $L_P(x)$ of a lattice polytope $P$ is magic positive, then its $h^*$-polynomial is real-rooted, and hence log-concave and unimodal. Konoike~\cite{Kon25} showed that if $P$ is Ehrhart positive, then the Ehrhart polynomial $L_{\sigma P}(x) = L_P(\sigma x)$ of its $\sigma$-th dilate is magic positive for all sufficiently large $\sigma$, and defined the \emph{$m$-index}
+\[
+\mindex(P) \coloneqq \min\bigl\{\sigma \in \mathbb{Z}_{>0} : L_P(\sigma x) \text{ is magic positive}\bigr\}.
+\]
+
+Let $T_{k,n}$ denote the minimal matroid of rank $k$ on $n$ elements ($1 \le k \le n - 1$). By Ferroni~\cite{Fer21} (see also~\cite{Kon25,CCDPS26}), the Ehrhart polynomial of its base polytope $B(T_{k,n})$ has degree $n - 1$ and is given by
+\begin{equation}\label{eq:Dkn}
+D_{k,n}(x) = \frac{1}{\binom{n-1}{k-1}} Q_{k,n}(x)\,S_{k,n}(x),
+\end{equation}
+where
+\begin{equation}\label{eq:QS}
+Q_{k,n}(x) \coloneqq \binom{x + n - k}{n - k}, \qquad
+S_{k,n}(x) \coloneqq \sum_{j=0}^{k-1} \binom{n - k - 1 + j}{j}\binom{x + j}{j}.
+\end{equation}
+After computing $\mindex(B(T_{1,n})) = n - 1$ and $\mindex(B(T_{2,n})) = n - 2$, Konoike~\cite[Question~5.5]{Kon25} posed the following question (restated as Question~1 in~\cite{CCDPS26}):
+\begin{quote}
+\emph{``For $1 \le k \le \lfloor n/2 \rfloor$, do we have $\mindex(B(T_{k,n})) = n - k$?''}
+\end{quote}
+Recently, Chen, Crigler, Ding, Paquin, and Schennach~\cite{CCDPS26} proved that $\mindex(B(T_{k,n})) \ge n - k$ for $1 \le k < \lfloor n/2 \rfloor$ (Theorem~1), that for each fixed $k$ the $(n-k)$-th dilate $D_{k,n}((n-k)x)$ is magic positive for all sufficiently large $n$ (Theorem~2), and verified via Maple that for $3 \le n \le 20$ magic positivity holds at $k = \lfloor n/2 \rfloor$ and fails at $k = \lfloor n/2 \rfloor + 1$ (Theorem~3).
+
+We give a short, self-contained proof that settles the exact real and integer magic-positivity thresholds for all $n \ge 2$ and all $1 \le k \le n - 1$.
+
+\begin{theorem}[Exact magic-positivity threshold and $m$-index]\label{thm:main}
+Let $n \ge 2$ and $1 \le k \le n - 1$ be integers, and let $\sigma > 0$ be a real number. Then $D_{k,n}(\sigma x)$ is magic positive if and only if $\sigma \ge \max(k, n - k)$. In particular,
+\[
+\mindex\bigl(B(T_{k,n})\bigr) = \max(k, n - k).
+\]
+\end{theorem}
+
+As immediate consequences of Theorem~\ref{thm:main}:
+\begin{itemize}
+\item For all $n \ge 2$ and all $1 \le k \le \lfloor n/2 \rfloor$, we have $\mindex(B(T_{k,n})) = n - k$, settling Question~5.5 of Konoike~\cite{Kon25} and the open problem of Chen et al.~\cite{CCDPS26} in full (including the boundary case $k = \lfloor n/2 \rfloor$ omitted from Theorem~1 of~\cite{CCDPS26}).
+\item For all $n \ge 3$ and all $\lfloor n/2 \rfloor < k \le n - 1$, we have $\mindex(B(T_{k,n})) = k > n - k$, so $D_{k,n}((n-k)x)$ is not magic positive, extending Theorem~3 of~\cite{CCDPS26} from $n \le 20$ to all $n \ge 3$.
+\end{itemize}
+
+\begin{corollary}[Real-rootedness of $h^*$-polynomials]\label{cor:hstar}
+For every $n \ge 2$, every $1 \le k \le n - 1$, and every integer $\sigma \ge \max(k, n - k)$, the $h^*$-polynomial of the dilated base polytope $\sigma B(T_{k,n})$ is real-rooted, log-concave, and unimodal.
+\end{corollary}
+
+\section{General Real-Root Criterion for Magic Positivity}
+
+Our proof relies on an elementary characterization of magic positivity for real-rooted polynomials with nonpositive roots. Both lemmas below are straightforward and are probably folklore; we include short proofs to keep the note self-contained. The new ingredient is the location of the roots of $D_{k,n}(x)$ (Lemma~\ref{lem:S-roots}).
+
+\begin{lemma}[Root obstruction]\label{lem:obstruction}
+Let $f(x)$ be a nonzero real polynomial of degree $d \ge 1$ and let $\sigma > 0$. If $f(\sigma x)$ is magic positive, then $f$ has no real root strictly less than $-\sigma$.
+\end{lemma}
+
+\begin{proof}
+Write $f(\sigma x) = \sum_{i=0}^{d} c_i x^i(x+1)^{d-i}$ with $c_i \ge 0$, not all zero. For every real $x < -1$, both $-x > 0$ and $-x - 1 > 0$, so
+\[
+(-1)^d f(\sigma x) = \sum_{i=0}^{d} c_i (-x)^i (-x - 1)^{d-i} > 0.
+\]
+Hence $f(\sigma x) \neq 0$ for all $x < -1$; setting $u = \sigma x$ shows $f(u) \neq 0$ for all $u < -\sigma$.
+\end{proof}
+
+\begin{lemma}[Sufficiency for real-rooted polynomials]\label{lem:sufficiency}
+Let $f(x) = c \prod_{i=1}^{d} (x + \rho_i)$ be a real polynomial with $c > 0$ and $0 \le \rho_i \le \sigma$ for all $1 \le i \le d$ (where $\sigma > 0$). Then $f(\sigma x)$ is magic positive.
+\end{lemma}
+
+\begin{proof}
+Each linear factor decomposes in the magic basis as
+\[
+\sigma x + \rho_i = \rho_i(x + 1) + (\sigma - \rho_i)x,
+\]
+whose coefficients $\rho_i \ge 0$ and $\sigma - \rho_i \ge 0$ are nonnegative. Since the product of two magic-positive polynomials of degrees $d_1$ and $d_2$ is magic positive of degree $d_1 + d_2$ (by $x^a(x+1)^{d_1-a} \cdot x^b(x+1)^{d_2-b} = x^{a+b}(x+1)^{d_1+d_2-a-b}$), it follows that $f(\sigma x)$ is magic positive.
+\end{proof}
+
+Combining Lemmas~\ref{lem:obstruction} and~\ref{lem:sufficiency} yields the following clean criterion: if $f(x)$ has positive leading coefficient and only real nonpositive roots, with smallest root $-\rho_{\max} < 0$, then $f(\sigma x)$ is magic positive if and only if $\sigma \ge \rho_{\max}$.
+
+\section{Root Interlacing of \texorpdfstring{$S_{k,n}(x)$}{S\_\{k,n\}(x)} and Proof of Theorem~\ref{thm:main}}
+
+\begin{lemma}[Exact root interlacing of $S_{k,n}$]\label{lem:S-roots}
+Let $n \ge 2$ and $1 \le k \le \lfloor n/2 \rfloor$, and set $m \coloneqq n - k \ge k$. Then $S_{k,n}(x)$ has degree $k - 1$, positive leading coefficient $\binom{n-2}{k-1}/(k-1)!$, and all $k - 1$ of its roots are real, simple, and strictly interlaced with the integers $-1, -2, \dots, -k$:
+\[
+-k < -\rho_{k-1} < -(k-1) < \cdots < -2 < -\rho_1 < -1.
+\]
+\end{lemma}
+
+\begin{proof}
+The case $k = 1$ is vacuous since $S_{1,n}(x) = 1$ has degree $0$. Assume $k \ge 2$. In~\eqref{eq:QS}, the $j$-th summand has degree $j$ with leading coefficient $\binom{m-1+j}{j}/j! > 0$, so $\deg S_{k,n} = k - 1$ with leading coefficient $\binom{m-1+k-1}{k-1}/(k-1)! = \binom{n-2}{k-1}/(k-1)! > 0$.
+
+Now let $r \in \{1, 2, \dots, k\}$ be an integer and evaluate $S_{k,n}(-r)$. By upper negation,
+\[
+\binom{-r + j}{j} = (-1)^j \binom{r - 1}{j},
+\]
+which vanishes for all $j \ge r$. Since $r - 1 \le k - 1$, the sum in~\eqref{eq:QS} truncates at $j = r - 1$:
+\begin{align*}
+S_{k,n}(-r)
+&= \sum_{j=0}^{r-1} (-1)^j \binom{m - 1 + j}{j}\binom{r - 1}{j} \\
+&= \sum_{j=0}^{r-1} \binom{-m}{j}\binom{r - 1}{r - 1 - j} \\
+&= \binom{r - 1 - m}{r - 1}
+ = (-1)^{r-1} \binom{m - 1}{r - 1},
+\end{align*}
+where the second equality uses $\binom{-m}{j} = (-1)^j \binom{m-1+j}{j}$, the third is the Chu--Vandermonde identity, and the last is upper negation again.
+
+Because $m = n - k \ge k \ge r$, we have $0 \le r - 1 \le m - 1$, and therefore $\binom{m-1}{r-1} > 0$ for every $r \in \{1, 2, \dots, k\}$. Consequently, $S_{k,n}(-r)$ alternates strictly in sign as $r$ runs from $1$ to $k$. By the Intermediate Value Theorem, $S_{k,n}(x)$ has at least one root in each of the $k - 1$ disjoint open intervals
+\[
+(-2, -1),\quad (-3, -2),\quad \dots,\quad (-k, -(k-1)).
+\]
+Since $\deg S_{k,n} = k - 1$, this accounts for all $k - 1$ roots of $S_{k,n}(x)$, and every root is real and simple.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First assume $1 \le k \le \lfloor n/2 \rfloor$, so $m = n - k \ge k$ and $\max(k, n-k) = m$. By~\eqref{eq:QS},
+\[
+Q_{k,n}(x) = \binom{x + m}{m} = \frac{1}{m!}\prod_{j=1}^{m}(x + j)
+\]
+has positive leading coefficient and $m$ simple real roots at $-1, -2, \dots, -m$. By Lemma~\ref{lem:S-roots}, $S_{k,n}(x)$ has positive leading coefficient and $k - 1$ simple real roots in $(-k, -1) \subset (-m, 0)$. Hence $D_{k,n}(x) = \binom{n-1}{k-1}^{-1} Q_{k,n}(x) S_{k,n}(x)$ has positive leading coefficient, only real negative roots, and smallest root equal to $-m = -(n-k)$.
+
+By Lemma~\ref{lem:sufficiency}, $D_{k,n}(\sigma x)$ is magic positive for every real $\sigma \ge m$. Conversely, since $D_{k,n}(-m) = 0$, Lemma~\ref{lem:obstruction} implies that $D_{k,n}(\sigma x)$ is not magic positive for any $0 < \sigma < m$. Thus $D_{k,n}(\sigma x)$ is magic positive if and only if $\sigma \ge m = n - k$, and $\mindex(B(T_{k,n})) = n - k$.
+
+Now assume $\lfloor n/2 \rfloor < k \le n - 1$, and set $k' \coloneqq n - k$, so $1 \le k' \le \lfloor n/2 \rfloor$. By matroid duality~\cite{Fer21}, the dual of the minimal matroid $T_{k,n}$ is isomorphic to $T_{n-k, n}$, and the affine unimodular involution $v \mapsto (1, \dots, 1) - v$ on $\mathbb{R}^n$ maps $B(T_{k,n})$ bijectively onto $B(T_{n-k, n})$ while preserving $\mathbb{Z}^n$. Therefore $D_{k,n}(x) = D_{k', n}(x)$ identically as polynomials (which also follows from Ferroni's symmetric $h^*$-polynomial $h^*(B(T_{k,n}); z) = \sum_{r \ge 0} \binom{k-1}{r}\binom{n-k-1}{r} z^r$~\cite[Corollary~1.7]{Fer21}). Applying the first case to $(k', n)$ shows that $D_{k,n}(\sigma x)$ is magic positive if and only if $\sigma \ge n - k' = k = \max(k, n - k)$, and $\mindex(B(T_{k,n})) = k$.
+\end{proof}
+
+\begin{remark}[Computational verification]
+Although Theorem~\ref{thm:main} is proved purely analytically with no computer assistance, an accompanying verification script independently checks: (i) the duality identity $D_{k,n}(x) = D_{n-k, n}(x)$ and symmetric $h^*$-polynomial for all $2 \le n \le 12$, (ii) the Chu--Vandermonde sign-alternation identity for all $2 \le n \le 25$, (iii) strict root interlacing of $S_{k,n}(x)$ for all $4 \le n \le 20$, and (iv) the exact rational magic-basis coefficients confirming $\mindex(B(T_{k,n})) = \max(k, n-k)$ for all $435$ pairs $(k, n)$ with $2 \le n \le 30$ and $1 \le k \le n - 1$. A second, independently written script (exact rational arithmetic, standard library only) rebuilds $T_{k,n}$ as a graphic matroid (a cycle of length $k+1$ with one edge replaced by $n-k$ parallel edges), counts the lattice points of $tB(T_{k,n})$ directly from the rank inequalities and confirms Ferroni's formula~\eqref{eq:Dkn} for all $2 \le n \le 6$, $1 \le k \le n-1$ and $0 \le t \le n$, and confirms $\mindex(B(T_{k,n})) = \max(k, n-k)$ for all $780$ pairs with $2 \le n \le 40$. Both scripts are available at \url{https://github.com/arunsahabytes/math-research/tree/main/minimal-matroid-m-index}.
+\end{remark}
+
+\section*{Acknowledgements}
+AI tools were used to help explore the argument, draft the manuscript and write the verification scripts. The author checked every step of the proof and every computation, and takes full responsibility for the content.
+
+\begin{thebibliography}{4}
+\bibitem{CCDPS26}
+J.~Chen, C.~Crigler, S.~Ding, D.~Paquin, and J.~Schennach,
+\emph{On the magic positivity of the Ehrhart polynomials of dilated base polytope of minimal matroid},
+preprint, October 23, 2026, \href{https://arxiv.org/abs/2610.32050}{\texttt{arXiv:2610.32050v1}} [math.CO].
+
+\bibitem{Fer21}
+L.~Ferroni,
+\emph{On the Ehrhart polynomial of minimal matroids},
+Discrete \& Computational Geometry \textbf{68} (2022), 255--273.
+
+\bibitem{FH24}
+L.~Ferroni and A.~Higashitani,
+\emph{Examples and counterexamples in Ehrhart theory},
+in \emph{Surveys in Combinatorics 2024}, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{493}, Cambridge Univ.\ Press, 2024.
+
+\bibitem{Kon25}
+M.~Konoike,
+\emph{On the magic positivity of Ehrhart polynomials of dilated polytopes},
+preprint, April 30, 2025, \href{https://arxiv.org/abs/2504.21395}{\texttt{arXiv:2504.21395}} [math.CO].
+\end{thebibliography}
+
+\end{document}

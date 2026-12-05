@@ -16,7 +16,7 @@ Arun Saha, independent researcher. ORCID [0009-0005-2346-4371](https://orcid.org
 | [Independent mutual-visibility sets](independent-mutual-visibility/) | Tian–Bujtás–Klavžar, Problems 1–3 ([arXiv:2602.23403](https://arxiv.org/abs/2602.23403)) | Problems 1–2 solved, 3 partial | [10.5281/zenodo.24615576](https://doi.org/10.5281/zenodo.24615576) | Preprint |
 | [The Han–Xiong 1/2-conjecture](han-xiong-half-conjecture/) | Han–Xiong, Conjecture 2.2 ([arXiv:2606.01919](https://arxiv.org/abs/2606.01919)) | Proof | [10.5281/zenodo.24636345](https://doi.org/10.5281/zenodo.24636345) | Sent to the authors |
 | [A sharp σ<sub>k+1</sub> condition for spanning trees with bounded adjacent degree sum](spanning-tree-adjacent-degree-sum/) | Ha, Problem 4.1 ([arXiv:2611.01020](https://arxiv.org/abs/2611.01020)) | Proof (sharp) | [10.5281/zenodo.24849707](https://doi.org/10.5281/zenodo.24849707) | Preprint |
-| [The magic-positivity index of minimal matroid base polytopes](minimal-matroid-m-index/) | Konoike, Question 5.5 ([arXiv:2504.21395](https://arxiv.org/abs/2504.21395)); open problem of Chen et al. ([arXiv:2610.32050](https://arxiv.org/abs/2610.32050)) | Proof (exact value, all n, k) | pending | Preprint |
+| [The magic-positivity index of minimal matroid base polytopes](minimal-matroid-m-index/) | Konoike, Question 5.5 ([arXiv:2504.21395](https://arxiv.org/abs/2504.21395)); open problem of Chen et al. ([arXiv:2610.32050](https://arxiv.org/abs/2610.32050)) | Proof (exact value, all n, k) | [10.5281/zenodo.24856615](https://doi.org/10.5281/zenodo.24856615) | Preprint |
 
 "Sent to the authors" means I emailed the paper to the authors of the original question; it does not mean they have confirmed it. This column is updated when someone replies.
 

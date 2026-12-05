@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24856615.svg)](https://doi.org/10.5281/zenodo.24856615)
+
 # The magic-positivity index of minimal matroid base polytopes
 
 Paper and verification code answering **Question 5.5 of Masato Konoike**, *On the magic positivity of Ehrhart polynomials of dilated polytopes* ([arXiv:2504.21395](https://arxiv.org/abs/2504.21395)), restated as an open problem by Chen, Crigler, Ding, Paquin and Schennach ([arXiv:2610.32050](https://arxiv.org/abs/2610.32050)):
@@ -10,7 +12,7 @@ Here T<sub>k,n</sub> is the minimal matroid of rank k on n elements, B(T<sub>k,n
 
 **How:** the roots of D<sub>k,n</sub> are −1, −2, …, −(n−k) together with k − 1 roots strictly between consecutive integers in (−k, −1). The second part follows from the exact value S<sub>k,n</sub>(−r) = (−1)<sup>r−1</sup>·C(n−k−1, r−1) (Chu–Vandermonde). A real-rooted polynomial with roots in [−σ, 0] is magic positive after dilating by σ, and a root below −σ rules it out; both facts are elementary. The proof is about one page.
 
-- Paper: [`minimal_matroid_m_index.pdf`](minimal_matroid_m_index.pdf) (LaTeX source alongside), 4 pages.
+- Paper: [`minimal_matroid_m_index.pdf`](minimal_matroid_m_index.pdf) (LaTeX source alongside), 4 pages. Preprint on Zenodo: [doi:10.5281/zenodo.24856615](https://doi.org/10.5281/zenodo.24856615)
 - Author: Arun Saha, independent researcher. ORCID: [0009-0005-2346-4371](https://orcid.org/0009-0005-2346-4371)
 
 ## Verification code
